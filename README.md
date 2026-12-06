@@ -17,7 +17,7 @@ Web app instalable en el móvil (pantalla de inicio) que funciona sin conexión.
 
 1. Crea un proyecto en <https://supabase.com>.
 2. En **SQL Editor**, pega y ejecuta `setup/supabase.sql`.
-3. En **Project Settings → API**, copia la **Project URL** y la **anon public key**.
+3. En **Project Settings → API**, copia la **Project URL** y la clave pública (**Publishable key**, o la **anon** de "Legacy API keys").
 4. Pégalas en `config.js` y guarda el cambio.
 
 Sin estos datos el juego funciona igual, pero sin clasificación compartida.

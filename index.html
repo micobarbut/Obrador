@@ -321,7 +321,7 @@ let me=null;try{me=JSON.parse(localStorage.getItem('obrador-player'))}catch(e){}
 if(!me||!me.id||!me.secret)me={id:uuid(),secret:uuid(),name:''};
 const saveMe=()=>{try{localStorage.setItem('obrador-player',JSON.stringify(me))}catch(e){}};saveMe();
 const uid=me.id;
-const hdr=()=>({apikey:SB.k,Authorization:'Bearer '+SB.k,'Content-Type':'application/json'});
+const hdr=()=>{const h={apikey:SB.k,'Content-Type':'application/json'};if(/^eyJ/.test(SB.k))h.Authorization='Bearer '+SB.k;return h};
 function push(){
  if(!SB||!me.name)return;
  const body={p_id:me.id,p_secret:me.secret,p_name:me.name,p_best:prog.best.slice(),p_stars:prog.stars.slice(),p_week:WK,p_week_best:prog.weekBest,p_day:TODAY,p_tries:prog.tries};
