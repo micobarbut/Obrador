@@ -529,13 +529,14 @@ async function shuffle(){
  for(let n=0;n<200;n++){for(let i=ps.length-1;i>0;i--){const j=rnd(i+1);[ps[i],ps[j]]=[ps[j],ps[i]]}ks.forEach((k,i)=>{const [r,c]=P(k);G[r][c]=ps[i]});if(!findMatches().length&&findMove())break}
  sync();await sleep(350);
 }
-async function trySwap(r1,c1,r2,c2){
+const trySwap=(...a)=>trySwap0(...a).catch(recover);
+async function trySwap0(r1,c1,r2,c2){
  if(busy||!inB(r2,c2))return;busy=true;stopHint();setSel(null);
  const a=G[r1][c1],b=G[r2][c2];
  G[r1][c1]=b;G[r2][c2]=a;sync();sfx('swap');await sleep(200);
  if(isCombo(a,b)){moves--;hud();await doCombo(a,r2,c2,b,r1,c1);await cascade();return endTurn()}
  if(!findMatches().length){G[r1][c1]=a;G[r2][c2]=b;sync();sfx('nope');vib(20);[a,b].forEach(p=>{const el=els.get(p.id);if(el)el.classList.add('nope')});await sleep(330);busy=false;armHint();return}
- moves--;hud();await cascade([K(r1,c1),K(r2,c2)]);endTurn();
+ moves--;hud();await cascade([K(r1,c1),K(r2,c2)]);return endTurn();
 }
 const won=()=>!L.weekly&&Object.values(goals.collect).every(n=>n<=0)&&iceLeft()===0&&(!L.target||score>=L.target);
 async function bonus(){
@@ -550,11 +551,17 @@ async function endTurn(){
  if(!findMove()){await shuffle();await cascade()}
  busy=false;armHint();
 }
-async function useBoost(r,c){
+const useBoost=(...a)=>useBoost0(...a).catch(recover);
+async function recover(e){
+ try{console.error(e);sync();hud()}catch(_){}
+ try{if(won()||moves<=0){busy=true;await endTurn();return}}catch(_){}
+ busy=false;armHint();
+}
+async function useBoost0(r,c){
  const b=mode;mode=null;if(!boosts[b]){hud();return}
  boosts[b]--;busy=true;stopHint();sfx('boost');vib(20);
  const fx=[];const set=b==='spoon'?new Set([K(r,c)]):new Set(rowK(r));if(b==='roll')fx.push({k:'row',r});
- hud();await step(set,null,1,fx);await cascade();endTurn();
+ hud();await step(set,null,1,fx);await cascade();return endTurn();
 }
 
 function goalChips(){
@@ -667,7 +674,7 @@ function setSel(v){sel=v;cursor.style.display=v?'block':'none';if(v)cursor.style
 function stopHint(){clearTimeout(hintT);board.querySelectorAll('.hint').forEach(e=>e.classList.remove('hint'))}
 function armHint(){stopHint();hintT=setTimeout(()=>{if(busy)return;const m=findMove();if(!m)return;[G[m[0]][m[1]],G[m[2]][m[3]]].forEach(p=>{const el=els.get(p.id);if(el)el.classList.add('hint')})},5000)}
 
-function modal(html,binds){$('card').innerHTML=html;$('modal').classList.remove('hidden');for(const id in binds)$(id).onclick=binds[id]}
+function modal(html,binds){$('card').innerHTML=html;$('modal').classList.remove('hidden');for(const id in binds){const el=$(id);if(el)el.onclick=binds[id]}}
 const closeModal=()=>$('modal').classList.add('hidden');
 function show(id){$('map').classList.toggle('hidden',id!=='map');$('game').classList.toggle('hidden',id!=='game');window.scrollTo(0,0)}
 function goMap(){closeModal();stopHint();busy=true;renderMap();show('map');setTimeout(()=>{const n=document.querySelector('.lv.next');if(n)n.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},120)}
