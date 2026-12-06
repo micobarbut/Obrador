@@ -116,7 +116,8 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 .rank li:nth-child(1) .pos{background:#ffc145;color:#3b2210}.rank li:nth-child(2) .pos{background:#d9d4cc;color:#3b2210}.rank li:nth-child(3) .pos{background:#d0884a;color:#2e1208}
 .rank .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rank .val{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.rank .empty{display:block;color:var(--mute);text-align:center}
+.rank .empty{display:block;grid-column:1/-1;color:var(--mute);text-align:center}
+.sec,.weekly{scroll-margin-top:calc(env(safe-area-inset-top) + 12px)}
 .foot{color:var(--mute);font-size:14px;margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .foot button{background:none;border:2px solid var(--line);border-radius:99px;padding:8px 14px;min-height:44px;font-size:14px}
 </style>
@@ -162,7 +163,7 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 </ul>
 <p class="sub" style="margin-top:12px">Truco: cambia dos piezas especiales entre sí para hacer un combo mucho más fuerte.</p>
 </section>
-<p class="foot"><span>Juego interno del equipo · versión 1.0</span><span class="opts"><button id="optSnd">Sonido: sí</button><button id="optVib">Vibración: sí</button><button id="reset">Reiniciar progreso</button></span></p>
+<p class="foot"><span>Juego interno del equipo · versión 1.2</span><span class="opts"><button id="optSnd">Sonido: sí</button><button id="optVib">Vibración: sí</button><button id="reset">Reiniciar progreso</button></span></p>
 </main>
 
 <main id="game" class="screen hidden">
@@ -677,7 +678,14 @@ function armHint(){stopHint();hintT=setTimeout(()=>{if(busy)return;const m=findM
 function modal(html,binds){$('card').innerHTML=html;$('modal').classList.remove('hidden');for(const id in binds){const el=$(id);if(el)el.onclick=binds[id]}}
 const closeModal=()=>$('modal').classList.add('hidden');
 function show(id){$('map').classList.toggle('hidden',id!=='map');$('game').classList.toggle('hidden',id!=='game');window.scrollTo(0,0)}
-function goMap(){closeModal();stopHint();busy=true;renderMap();show('map');setTimeout(()=>{const n=document.querySelector('.lv.next');if(n)n.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},120)}
+function goMap(to){
+ closeModal();stopHint();busy=true;renderMap();show('map');
+ if(to==='rank'){
+  tab='week';document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab==='week'));renderRank();
+  if(typeof loadRank==='function')loadRank();
+  setTimeout(()=>{const r=$('rank').closest('section');if(r)r.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})},120);
+ }else setTimeout(()=>{const n=document.querySelector('.lv.next');if(n)n.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},120);
+}
 function play(){closeModal();busy=false;armHint()}
 function begin(){
  closeModal();if(L.weekly){prog.tries=Math.min(MAXT,prog.tries+1);save();push()}
@@ -689,24 +697,24 @@ function begin(){
 function winModal(st){
  const last=li===LEVELS.length-1;confetti();sfx('win');sfx('stars',st);vib([40,60,40,60,120]);
  modal(`<h2>${last?'¡Todos los pedidos listos!':'¡Hornada lista!'}</h2><div class="big-stars">${[0,1,2].map(i=>i<st?'<b>★</b>':'★').join('')}</div><p>${fmt(score)} puntos</p><div class="row">${last?'':'<button class="btn" id="m-next">Siguiente pedido</button>'}<button class="btn ghost" id="m-again">Repetir nivel</button><button class="btn ghost" id="m-map">Volver al mapa</button></div>`,
- {'m-next':()=>startLevel(li+1),'m-again':()=>startLevel(li),'m-map':goMap});
+ {'m-next':()=>startLevel(li+1),'m-again':()=>startLevel(li),'m-map':()=>goMap()});
 }
 function loseModal(){
  sfx('lose');vib([60,80,60]);
  const extra=boosts.plus>0;
  modal(`<h2>Sin movimientos</h2><p>Te ha faltado:</p><div class="goals">${goalChips()}</div><div class="row">${extra?'<button class="btn" id="m-plus">Usar +5 movimientos</button>':''}<button class="btn${extra?' ghost':''}" id="m-again">Reintentar</button><button class="btn ghost" id="m-map">Volver al mapa</button></div>`,
- {'m-plus':()=>{boosts.plus--;moves+=5;hud();play()},'m-again':()=>startLevel(li),'m-map':goMap});
+ {'m-plus':()=>{boosts.plus--;moves+=5;hud();play()},'m-again':()=>startLevel(li),'m-map':()=>goMap()});
 }
 function weeklyModal(){
  const rec=score>prog.weekBest,prev=prog.weekBest;
  if(rec){prog.weekBest=score;save();push();confetti();sfx('win');vib([40,60,40,60,120])}else sfx('end');
  const left=MAXT-prog.tries;
  modal(`<h2>${rec?'¡Nuevo récord personal!':'Reto terminado'}</h2><p style="font-size:34px;color:var(--ink);margin:6px 0">${fmt(score)}</p><p>${rec?(prev?'Superas tu marca anterior de '+fmt(prev)+' puntos.':'Primera marca de la semana registrada.'):'Tu mejor marca esta semana sigue en '+fmt(prev)+' puntos.'}</p>${left>0?'':'<p>Has gastado los '+MAXT+' intentos de hoy. Mañana, más.</p>'}<div class="row">${left>0?'<button class="btn" id="m-again">Volver a intentarlo (te quedan '+left+')</button>':''}<button class="btn${left>0?' ghost':''}" id="m-map">Ver clasificación</button></div>`,
- {'m-again':()=>startLevel('w'),'m-map':goMap});
+ {'m-again':()=>startLevel('w'),'m-map':()=>goMap('rank')});
 }
 function startLevel(i){
  const wk=i==='w';
- if(wk&&prog.tries>=MAXT){show('map');renderMap();busy=true;modal(`<h2>Sin intentos por hoy</h2><p>Has usado tus ${MAXT} intentos del reto. Mañana tendrás ${MAXT} más${prog.weekBest?' y tu mejor marca ('+fmt(prog.weekBest)+') sigue en la clasificación':''}.</p><div class="row"><button class="btn" id="m-map">Volver al mapa</button></div>`,{'m-map':goMap});return}
+ if(wk&&prog.tries>=MAXT){show('map');renderMap();busy=true;modal(`<h2>Sin intentos por hoy</h2><p>Has usado tus ${MAXT} intentos del reto. Mañana tendrás ${MAXT} más${prog.weekBest?' y tu mejor marca ('+fmt(prog.weekBest)+') sigue en la clasificación':''}.</p><div class="row"><button class="btn" id="m-map">Ver clasificación</button></div>`,{'m-map':()=>goMap('rank')});return}
  prevG=[];li=wk?-1:i;L=wk?WEEKLY:LEVELS[i];R=wk?mb(hash('obrador'+WK)):Math.random;
  moves=L.moves;score=0;goals={collect:{...(L.collect||{})}};boosts=wk?{spoon:1,roll:1,plus:0}:{spoon:2,roll:1,plus:1};
  const title=wk?'Reto semanal':'Nivel '+(i+1);mode=null;busy=true;stopHint();setSel(null);
@@ -717,7 +725,7 @@ function startLevel(i){
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){let t;do t=pick();while((c>=2&&G[r][c-1].t===t&&G[r][c-2].t===t)||(r>=2&&G[r-1][c].t===t&&G[r-2][c].t===t));G[r][c]=np(t)}
  }while(!findMove());
  $('lvlName').textContent=title;show('game');hud();
- modal(`<h2>${title}</h2><div class="goals">${goalChips()}</div><p>${goalText()}</p><div class="row"><button class="btn" id="m-go">Empezar</button><button class="btn ghost" id="m-map">Volver al mapa</button></div>`,{'m-go':begin,'m-map':goMap});
+ modal(`<h2>${title}</h2><div class="goals">${goalChips()}</div><p>${goalText()}</p><div class="row"><button class="btn" id="m-go">Empezar</button><button class="btn ghost" id="m-map">Volver al mapa</button></div>`,{'m-go':begin,'m-map':()=>goMap()});
 }
 const XS=[22,50,78,50],GAP=100,CH=80,ly=i=>130+i*GAP+Math.floor(i/10)*CH;
 function deco(i){const L=LEVELS[i];if(L.collect)return sym(+Object.keys(L.collect)[0]);if(L.target)return sym(6);return '<svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="16" fill="#cdeeff" stroke="#fff" stroke-width="6"/><path d="M30 40l40 20M38 66l24-32" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>'}
@@ -746,7 +754,7 @@ $('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b&&!
 $('reset').onclick=()=>modal('<h2>¿Reiniciar?</h2><p>Se borrarán las estrellas de todos los niveles en este navegador.</p><div class="row"><button class="btn" id="m-yes">Sí, reiniciar</button><button class="btn ghost" id="m-no">Cancelar</button></div>',
  {'m-yes':()=>{prog.stars=LEVELS.map(()=>0);save();renderMap();closeModal()},'m-no':closeModal});
 $('back').onclick=()=>{if(busy)return;busy=true;stopHint();
- modal('<h2>¿Salir del nivel?</h2><p>'+(L.weekly?'Perderás este intento del reto.':'Perderás el progreso de esta partida.')+'</p><div class="row"><button class="btn" id="m-stay">Seguir jugando</button><button class="btn ghost" id="m-map">Salir al mapa</button></div>',{'m-stay':play,'m-map':goMap})};
+ modal('<h2>¿Salir del nivel?</h2><p>'+(L.weekly?'Perderás este intento del reto.':'Perderás el progreso de esta partida.')+'</p><div class="row"><button class="btn" id="m-stay">Seguir jugando</button><button class="btn ghost" id="m-map">Salir al mapa</button></div>',{'m-stay':play,'m-map':()=>goMap()})};
 document.querySelectorAll('.bo').forEach(btn=>btn.onclick=()=>{
  if(busy)return;const b=btn.dataset.b;if(!(boosts[b]>0))return;
  if(b==='plus'){boosts.plus--;moves+=5;toast('+5 movimientos');sfx('boost');hud();return}
@@ -807,7 +815,11 @@ let deferred=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!isStand){$('install').classList.remove('hidden');$('instBtn').classList.remove('hidden');$('instHint').textContent=''}});
 $('instBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('install').classList.add('hidden')};
 if(!isStand&&/iphone|ipad|ipod/i.test(navigator.userAgent)){$('install').classList.remove('hidden');$('instHint').textContent='Para instalarlo en el iPhone: abre esta página en Safari, pulsa Compartir y luego «Añadir a pantalla de inicio».'}
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+ const had=!!navigator.serviceWorker.controller;let reloaded=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded&&!$('map').classList.contains('hidden')){reloaded=true;location.reload()}});
+ navigator.serviceWorker.register('sw.js').then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});
+}
 $('sndBtn').onclick=()=>{OPT.snd=!OPT.snd;saveOpt();optUI();if(OPT.snd)sfx('click')};
 $('optSnd').onclick=()=>{OPT.snd=!OPT.snd;saveOpt();optUI();if(OPT.snd)sfx('click')};
 $('optVib').onclick=()=>{OPT.vib=!OPT.vib;saveOpt();optUI();vib(30)};
