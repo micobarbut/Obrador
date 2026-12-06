@@ -32,6 +32,8 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 .safe-top{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:15;pointer-events:none;box-shadow:0 6px 10px -4px #0008}
 .screen{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:max(14px,calc(env(safe-area-inset-top) + 14px)) max(14px,env(safe-area-inset-right)) max(28px,calc(env(safe-area-inset-bottom) + 16px)) max(14px,env(safe-area-inset-left))}
 .install{margin:0 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.install p{margin:0;color:var(--mute);font-size:15px}
+.code{margin:-4px 0 12px;font-size:14px;color:var(--mute)}.code b{font-size:17px;letter-spacing:3px;color:var(--gold);font-variant-numeric:tabular-nums}
+.err{color:#ff8fa3;font-size:15px;min-height:22px;margin:8px 0 0!important}
 .who{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;color:var(--mute)}.who b{color:var(--ink)}.who button{background:none;border:2px solid var(--line);border-radius:99px;padding:6px 14px;min-height:40px;font-size:14px}
 .field{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#2e1910;color:var(--ink);margin-top:10px}.field:focus{outline:3px solid var(--gold);outline-offset:1px}
 .hidden{display:none!important}
@@ -143,7 +145,8 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 </section>
 <section class="sec">
 <h2>Clasificación</h2>
-<p class="who">Juegas como <b id="meName">sin nombre</b><button id="chgName">Cambiar nombre</button></p>
+<p class="who">Juegas como <b id="meName">sin nombre</b><button id="chgName">Cambiar nombre</button><button id="recover">Recuperar jugador</button></p>
+<p class="code" id="meCode" hidden></p>
 <div class="tabs" role="tablist"><button class="on" data-tab="week" role="tab">Esta semana</button><button data-tab="all" role="tab">General</button></div>
 <ol class="rank" id="rank"><li><span class="empty">Cargando clasificación…</span></li></ol>
 <p class="sub" id="rankNote" style="margin-top:10px">Tu nombre y tus puntuaciones los ve todo el equipo. El progreso se guarda en este dispositivo.</p>
@@ -163,7 +166,7 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 </ul>
 <p class="sub" style="margin-top:12px">Truco: cambia dos piezas especiales entre sí para hacer un combo mucho más fuerte.</p>
 </section>
-<p class="foot"><span>Juego interno del equipo · versión 1.2</span><span class="opts"><button id="optSnd">Sonido: sí</button><button id="optVib">Vibración: sí</button><button id="reset">Reiniciar progreso</button></span></p>
+<p class="foot"><span>Juego interno del equipo · versión 1.3</span><span class="opts"><button id="optSnd">Sonido: sí</button><button id="optVib">Vibración: sí</button><button id="reset">Reiniciar progreso</button></span></p>
 </main>
 
 <main id="game" class="screen hidden">
@@ -378,10 +381,11 @@ if(!me||!me.id||!me.secret)me={id:uuid(),secret:uuid(),name:''};
 const saveMe=()=>{try{localStorage.setItem('obrador-player',JSON.stringify(me))}catch(e){}};saveMe();
 const uid=me.id;
 const hdr=()=>{const h={apikey:SB.k,'Content-Type':'application/json'};if(/^eyJ/.test(SB.k))h.Authorization='Bearer '+SB.k;return h};
+const rpc=(fn,body)=>fetch(SB.u+'/rest/v1/rpc/'+fn,{method:'POST',headers:hdr(),body:JSON.stringify(body)}).then(async r=>{const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw{status:r.status,msg:String((j&&j.message)||t)};return j});
 function push(){
- if(!SB||!me.name)return;
+ if(!SB||!me.name||me.taken)return;
  const body={p_id:me.id,p_secret:me.secret,p_name:me.name,p_best:prog.best.slice(),p_stars:prog.stars.slice(),p_week:WK,p_week_best:prog.weekBest,p_day:TODAY,p_tries:prog.tries};
- wq=wq.then(()=>fetch(SB.u+'/rest/v1/rpc/submit_score',{method:'POST',headers:hdr(),body:JSON.stringify(body)})).then(r=>{if(r&&!r.ok)throw 0;loadRank()}).catch(()=>note('No se ha podido enviar tu puntuación. Se reintentará en la próxima partida.'));
+ wq=wq.then(()=>rpc('submit_score',body)).then(()=>{loadRank();if(!me.code)fetchCode().then(showMe)}).catch(e=>{if(e&&/name_taken/.test(e.msg)){me.taken=true;saveMe();showMe()}else note('No se ha podido enviar tu puntuación. Se reintentará en la próxima partida.')});
 }
 const note=t=>{$('rankNote').textContent=t};
 
@@ -790,14 +794,62 @@ function renderRank(){
  draw();
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));renderRank()});
-$('playWeek').onclick=()=>{if(SB&&!me.name)askName(()=>startLevel('w'));else startLevel('w')};
+$('playWeek').onclick=()=>{if(SB&&(!me.name||me.taken))askName(()=>startLevel('w'));else startLevel('w')};
 function askName(then){
- modal(`<h2>¿Cómo te llamas?</h2><p>Es el nombre que verá el equipo en la clasificación.</p><input class="field" id="m-name" maxlength="24" autocomplete="nickname" placeholder="Tu nombre o apodo"><div class="row"><button class="btn" id="m-ok">Guardar</button><button class="btn ghost" id="m-no">Cancelar</button></div>`,
- {'m-ok':()=>{const v=$('m-name').value.trim().replace(/\s+/g,' ').slice(0,24);if(!v){$('m-name').focus();return}me.name=v;saveMe();showMe();closeModal();push();if(then)then()},'m-no':closeModal});
+ modal(`<h2>${me.taken?'Ese nombre ya tiene dueño':'¿Cómo te llamas?'}</h2><p>${me.taken?'Si eres tú en otro móvil, pulsa «Soy yo» y usa tu código. Si no, elige otro nombre.':'Es el nombre que verá el equipo en la clasificación. Cada nombre es único.'}</p><input class="field" id="m-name" maxlength="24" autocomplete="nickname" placeholder="Tu nombre o apodo"><p class="err" id="m-err"></p><div class="row"><button class="btn" id="m-ok">Guardar</button><button class="btn ghost" id="m-rec">Soy yo: tengo un código</button><button class="btn ghost" id="m-no">Cancelar</button></div>`,
+ {'m-ok':async()=>{
+   const v=$('m-name').value.trim().replace(/\s+/g,' ').slice(0,24);if(!v){$('m-name').focus();return}
+   if(!SB){me.name=v;saveMe();showMe();closeModal();if(then)then();return}
+   const b=$('m-ok');b.disabled=true;$('m-err').textContent='Comprobando…';
+   try{
+    const r=await rpc('claim_name',{p_id:me.id,p_secret:me.secret,p_name:v});
+    if(r==='taken'){$('m-err').textContent='«'+v+'» ya lo usa otro jugador. Si eres tú, pulsa «Soy yo».';b.disabled=false;return}
+    if(r!=='ok'){$('m-err').textContent='No se ha podido guardar ese nombre. Prueba con otro.';b.disabled=false;return}
+    me.name=v;me.taken=false;saveMe();await fetchCode();showMe();closeModal();push();if(then)then();
+   }catch(e){$('m-err').textContent='Sin conexión. Inténtalo de nuevo en un momento.';b.disabled=false}
+  },
+  'm-rec':()=>askRecover(then),'m-no':closeModal});
  $('m-name').value=me.name||'';setTimeout(()=>$('m-name').focus(),50);
 }
-function showMe(){$('meName').textContent=me.name||'sin nombre'}
+function askRecover(then){
+ modal(`<h2>Recuperar jugador</h2><p>Escribe tu nombre y el código de 6 letras que aparece en tu otro móvil, debajo de «Juegas como».</p><input class="field" id="m-rn" maxlength="24" placeholder="Tu nombre"><input class="field" id="m-rc" maxlength="9" placeholder="Código (p. ej. K7PM3Q)" autocapitalize="characters" autocomplete="off"><p class="err" id="m-err"></p><div class="row"><button class="btn" id="m-ok">Recuperar</button><button class="btn ghost" id="m-no">Cancelar</button></div>`,
+ {'m-ok':async()=>{
+   const n=$('m-rn').value.trim(),c=$('m-rc').value.replace(/[^a-z0-9]/gi,'').toUpperCase();if(!n||!c){$('m-err').textContent='Escribe el nombre y el código.';return}
+   const b=$('m-ok');b.disabled=true;$('m-err').textContent='Comprobando…';
+   try{
+    const r=await rpc('restore_player',{p_name:n,p_code:c});
+    if(!r||!r.id){$('m-err').textContent='Nombre o código incorrectos.';b.disabled=false;return}
+    me={id:r.id,secret:r.secret,name:r.name,code:r.code,taken:false};saveMe();
+    LEVELS.forEach((_,i)=>{prog.best[i]=Math.max(prog.best[i],+(r.best||[])[i]||0);prog.stars[i]=Math.max(prog.stars[i],Math.min(3,+(r.stars||[])[i]||0))});
+    if(r.week===WK)prog.weekBest=Math.max(prog.weekBest,+r.week_best||0);
+    if(r.day===TODAY)prog.tries=Math.max(prog.tries,Math.min(MAXT,+r.tries||0));
+    save();renderMap();showMe();push();
+    modal(`<h2>¡Hola de nuevo!</h2><p>Ya juegas como <b id="m-who"></b> en este móvil, con tu progreso y tus intentos de hoy.</p><div class="row"><button class="btn" id="m-go2">Seguir</button></div>`,{'m-go2':()=>{closeModal();if(then)then()}});$('m-who').textContent=me.name;
+   }catch(e){$('m-err').textContent='Sin conexión. Inténtalo de nuevo en un momento.';b.disabled=false}
+  },'m-no':closeModal});
+ $('m-rn').value=me.name||'';
+}
+async function fetchCode(){
+ if(!SB||!me.name)return;
+ try{
+  const c=await rpc('my_code',{p_id:me.id,p_secret:me.secret});
+  if(c){me.code=c;saveMe();return}
+  if(me.taken)return;
+  const r=await rpc('claim_name',{p_id:me.id,p_secret:me.secret,p_name:me.name});
+  if(r==='taken')me.taken=true;
+  else if(r==='ok'){const c2=await rpc('my_code',{p_id:me.id,p_secret:me.secret});if(c2)me.code=c2}
+  saveMe();
+ }catch(e){}
+}
+function showMe(){
+ $('meName').textContent=me.name?(me.name+(me.taken?' (ocupado)':'')):'sin nombre';
+ const el=$('meCode');
+ if(me.code&&!me.taken){el.hidden=false;el.textContent='';el.append('Tu código: ');const b=document.createElement('b');b.textContent=me.code;el.append(b,' · guárdalo para jugar en otro móvil sin perder tu progreso.')}
+ else if(me.taken){el.hidden=false;el.textContent='Ese nombre lo usa otro jugador: cámbialo o pulsa «Recuperar jugador» si eres tú.'}
+ else el.hidden=true;
+}
 $('chgName').onclick=()=>askName();
+$('recover').onclick=()=>askRecover();
 async function loadRank(){
  if(!SB){rankMsg('La clasificación del equipo se activará pronto.');return}
  const get=q=>fetch(SB.u+'/rest/v1/leaderboard?'+q,{headers:hdr()}).then(r=>{if(!r.ok)throw 0;return r.json()});
@@ -807,7 +859,7 @@ async function loadRank(){
  }catch(e){if(weekDocs===null)rankMsg('No se puede conectar con la clasificación. Puedes seguir jugando.')}
 }
 function initOnline(){
- showMe();loadRank();if(SB&&me.name&&sum(prog.best)+prog.weekBest>0)push();
+ showMe();loadRank();if(SB&&me.name){fetchCode().then(()=>{showMe();if(!me.taken&&sum(prog.best)+prog.weekBest>0)push()})}
  setInterval(()=>{if(!document.hidden&&!$('map').classList.contains('hidden'))loadRank()},30000);
 }
 const isStand=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
