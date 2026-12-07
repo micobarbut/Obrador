@@ -106,6 +106,35 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 .buy:disabled{background:#5a3a2a;color:#a58a74;box-shadow:none;cursor:default}.buy:disabled .wh{opacity:.5}
 .item.got{animation:bump .4s}
 .gain{display:inline-flex;align-items:center;gap:6px;background:#2e1910;border-radius:99px;padding:6px 14px;color:var(--gold);font-weight:700;font-size:18px;margin-top:4px;animation:starpop .5s .9s backwards}
+.vitrina{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px;margin:0 0 18px;box-shadow:0 6px 0 #1c0e08}
+.vitrina .rk{display:flex;flex-direction:column;line-height:1.15}.vitrina .rk small{font-size:12px;color:var(--mute)}.vitrina .rk b{font-size:18px;color:var(--gold)}.vitrina .rk span{font-size:12px;color:var(--mute)}
+.shelf,.gshelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.slot{aspect-ratio:1;border-radius:10px;background:#2e1910;display:grid;place-items:center}.slot svg{width:86%;height:86%;filter:brightness(0) opacity(.3)}
+.slot.won{background:radial-gradient(circle,#6b4a12,#2e1910 70%)}.slot.won svg,.goldf svg,.gitem svg{filter:sepia(1) saturate(3.2) hue-rotate(-6deg) brightness(1.12) contrast(1.05) drop-shadow(0 0 6px #ffd76a)}
+.vitrina .btn{grid-column:1/-1}
+@media(max-width:380px){.vitrina{grid-template-columns:1fr}}
+.goldL{position:fixed;inset:0;z-index:28;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 38%,#6b3a12,#2a1407 55%,#120804);padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
+.goldL .rays{position:absolute;left:50%;top:38%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;background:repeating-conic-gradient(#ffd76a26 0 8deg,transparent 8deg 18deg);animation:spin 24s linear infinite;-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%)}
+.gstage{position:relative;max-width:420px;width:100%;text-align:center}
+.gitem{position:relative;width:min(50vw,210px);aspect-ratio:1;margin:0 auto 10px;border-radius:50%;overflow:hidden}
+.gitem svg{width:100%;height:100%}
+.gitem::after{content:'';position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,#fff9 50%,transparent 60%);transform:translateX(-120%)}
+.goldL h2{margin:0 0 8px;font-size:clamp(24px,7vw,32px);line-height:1.15;color:#ffd76a;text-shadow:0 3px 0 #7a4a08,0 0 20px #ffb34788}
+.goldL p{margin:0 0 14px;color:#f6e3c4;font-size:16px}
+.goldL .gnote{font-size:14px;color:var(--mute);margin:12px 0 0}
+.gshelf{max-width:300px;margin:0 auto}.gshelf .slot.new{animation:newslot 1s 1.6s ease-in-out 3}
+@keyframes newslot{50%{transform:scale(1.25);box-shadow:0 0 16px #ffd76a}}
+.grank{display:inline-flex;flex-direction:column;margin-top:14px;padding:8px 22px;border-radius:14px;background:linear-gradient(135deg,#ffd76a,#e9a530);color:#3b2210;box-shadow:0 4px 0 #7a4a08}
+.grank small{font-size:12px;font-weight:500}.grank b{font-size:20px}
+.goldL .row{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.goldL.play .gitem{animation:gin 1.2s cubic-bezier(.2,1.5,.4,1) both,gfloat 3s 1.2s ease-in-out infinite}
+.goldL.play .gitem::after{animation:gshine 2.4s 1.1s ease-in-out infinite}
+.goldL.play h2,.goldL.play p,.goldL.play .gshelf,.goldL.play .grank,.goldL.play .row{animation:gup .6s backwards}
+.goldL.play h2{animation-delay:.9s}.goldL.play #gSub{animation-delay:1.2s}.goldL.play .gshelf{animation-delay:1.4s}.goldL.play .grank{animation-delay:1.7s}.goldL.play .gnote,.goldL.play .row{animation-delay:2s}
+@keyframes gin{0%{transform:scale(0) rotate(-200deg);opacity:0}60%{transform:scale(1.15) rotate(10deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes gfloat{50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes gshine{0%{transform:translateX(-120%)}50%,100%{transform:translateX(120%)}}
+@keyframes gup{from{opacity:0;transform:translateY(14px)}}
 .truckL{position:fixed;inset:0;z-index:25;background:radial-gradient(ellipse at 50% 70%,#3a1e1288,#120804cc);overflow:hidden;cursor:pointer}
 .truckL .road{position:absolute;left:0;right:0;top:calc(50% + 70px);height:26px;background:repeating-linear-gradient(90deg,#fff4e455 0 30px,transparent 30px 60px) center/100% 4px no-repeat,#2b1a12;box-shadow:0 -2px 0 #5a3520}
 .tk{position:absolute;left:50%;top:calc(50% + 83px);width:min(56vw,220px);margin-left:calc(min(56vw,220px) / -2);transform:translateX(-130vw)}
@@ -155,6 +184,7 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 <header class="hero">
 <h1>Obrador</h1>
 <p>Junta tres o más productos iguales, completa el pedido del día y saca la hornada antes de quedarte sin movimientos.</p>
+<div class="vitrina"><div class="rk"><small>Tu rango</small><b id="rankName">Aprendiz</b><span id="roundLbl">Vuelta 1</span></div><div class="shelf" id="shelf"></div><button class="btn hidden" id="newRound">Empezar nueva vuelta</button></div>
 <div class="install hidden" id="install"><button class="btn hidden" id="instBtn">Instalar en el móvil</button><p id="instHint"></p></div>
 <div class="showcase">
 <div><svg viewBox="0 0 100 100"><use href="#p0"/></svg>Croissant</div>
@@ -200,7 +230,7 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 </ul>
 <p class="sub" style="margin-top:12px">Truco: cambia dos piezas especiales entre sí para hacer un combo mucho más fuerte.</p>
 </section>
-<p class="foot"><span>Juego interno del equipo · versión 1.8</span><span class="opts"><button id="optSnd">Sonido: sí</button><button id="optVib">Vibración: sí</button><button id="reset">Reiniciar progreso</button></span></p>
+<p class="foot"><span>Juego interno del equipo · versión 1.9</span><span class="opts"><button id="optSnd">Sonido: sí</button><button id="optVib">Vibración: sí</button><button id="reset">Reiniciar progreso</button></span></p>
 <p class="copy">© <span class="yr">2026</span> Mono Barbudo Creations</p>
 </main>
 
@@ -305,6 +335,7 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 <p class="copy">© <span class="yr">2026</span> Mono Barbudo Creations</p>
 </main>
 
+<div id="goldL" class="goldL hidden" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="rays"></div><div class="gstage"><div class="gitem" id="gItem"></div><h2 id="gTitle"></h2><p id="gSub"></p><div class="gshelf" id="gShelf"></div><div class="grank" id="gRank"></div><p class="gnote">La nueva vuelta empieza en el nivel 1 y es un poco más difícil.</p><div class="row"><button class="btn" id="gGo">Empezar nueva vuelta</button><button class="btn ghost" id="gLater">Más tarde</button></div></div></div>
 <div id="truckL" class="truckL hidden" aria-hidden="true"><div class="road"></div><div class="tk" id="tk"><div class="tk-in"><img class="tk-img" src="img/camion.png" alt="" width="360" height="264" decoding="async"><i class="puff"></i><i class="puff p2"></i></div></div><p class="tk-skip">Toca para saltar</p></div>
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
 <style>
@@ -396,18 +427,18 @@ const LEVELS=[
  {moves:26,types:ALL,collect:{5:15},ice:I('xs',2)},
  {moves:22,types:ALL,collect:{1:20,2:20}},
  {moves:28,types:ALL,ice:I('half',2)},
- {moves:18,types:ALL,target:7500},
+ {moves:18,types:ALL,target:7000},
  {moves:28,types:ALL,collect:{4:20},ice:I('diamond',2)},
  {moves:26,types:ALL,collect:{0:15,1:15,2:15,3:15}},
  {moves:30,types:ALL,collect:{5:15},ice:I('full',1)},
- {moves:20,types:ALL,target:9000},
+ {moves:20,types:ALL,target:8000},
  {moves:34,types:ALL,collect:{0:20},ice:I('full',2)}
 ];
-LEVELS.forEach(L=>{L.stars=L.target?[L.target,Math.round(L.target*1.4/100)*100,Math.round(L.target*1.8/100)*100]:[L.moves*120,L.moves*220,L.moves*330]});
+LEVELS.forEach(L=>{L.stars=L.target?[L.target,Math.round(L.target*1.25/100)*100,Math.round(L.target*1.5/100)*100]:[L.moves*120,L.moves*220,L.moves*330]});
 const KEY='obrador-match3';
 const WEEKLY={moves:20,types:ALL,weekly:true,stars:[3000,5000,7000]};
-let prog={stars:LEVELS.map(()=>0),best:LEVELS.map(()=>0),week:WK,weekBest:0,day:TODAY,tries:0,wheat:30,inv:{spoon:0,roll:0,plus:0}};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0))}}catch(e){}
+let prog={stars:LEVELS.map(()=>0),best:LEVELS.map(()=>0),week:WK,weekBest:0,day:TODAY,tries:0,wheat:30,inv:{spoon:0,roll:0,plus:0},golds:0,round:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0)}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
 // Reinicio puntual del reto para todo el equipo: cambia este valor para volver a dar los intentos de hoy
 const RESET_ID='2026-12-07a';
@@ -424,7 +455,7 @@ const hdr=()=>{const h={apikey:SB.k,'Content-Type':'application/json'};if(/^eyJ/
 const rpc=(fn,body)=>fetch(SB.u+'/rest/v1/rpc/'+fn,{method:'POST',headers:hdr(),body:JSON.stringify(body)}).then(async r=>{const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw{status:r.status,msg:String((j&&j.message)||t)};return j});
 function push(){
  if(!SB||!me.name||me.taken)return;
- const body={p_id:me.id,p_secret:me.secret,p_name:me.name,p_best:prog.best.slice(),p_stars:prog.stars.slice(),p_week:WK,p_week_best:prog.weekBest,p_day:TODAY,p_tries:prog.tries,p_wheat:prog.wheat,p_inv:[prog.inv.spoon,prog.inv.roll,prog.inv.plus]};
+ const body={p_id:me.id,p_secret:me.secret,p_name:me.name,p_best:prog.best.slice(),p_stars:prog.stars.slice(),p_week:WK,p_week_best:prog.weekBest,p_day:TODAY,p_tries:prog.tries,p_wheat:prog.wheat,p_inv:[prog.inv.spoon,prog.inv.roll,prog.inv.plus],p_golds:prog.golds,p_round:prog.round};
  wq=wq.then(()=>rpc('submit_score',body)).then(()=>{loadRank();if(!me.code)fetchCode().then(showMe)}).catch(e=>{if(e&&/name_taken/.test(e.msg)){me.taken=true;saveMe();showMe()}else note('No se ha podido enviar tu puntuación. Se reintentará en la próxima partida.')});
 }
 const note=t=>{$('rankNote').textContent=t};
@@ -522,6 +553,7 @@ function drawFx(fx){
 }
 async function step(set,spawns,mult,fx=[]){
  const before=score,ib=ice.flat().reduce((a,b)=>a+b,0),removed=collect(set,mult,spawns,fx);drawFx(fx);
+ if(L.target&&!L.weekly&&!L.hit&&score>=L.target){L.hit=true;setTimeout(()=>toast('¡Meta! Sigue sumando'),300)}
  const kd=new Set(fx.map(f=>f.k));
  if(kd.has('c')){sfx('rainbow');vib([20,30,40])}else if(kd.has('b')){sfx('bomb');vib([30,30,60])}else if(kd.has('row')||kd.has('col')){sfx('line');vib(25)}else{sfx('match',mult);vib(10)}
  if(spawns&&spawns.size)sfx('special');if(ice.flat().reduce((a,b)=>a+b,0)<ib)sfx('ice');
@@ -583,7 +615,7 @@ async function trySwap0(r1,c1,r2,c2){
  if(!findMatches().length){G[r1][c1]=a;G[r2][c2]=b;sync();sfx('nope');vib(20);[a,b].forEach(p=>{const el=els.get(p.id);if(el)el.classList.add('nope')});await sleep(330);busy=false;armHint();return}
  moves--;hud();await cascade([K(r1,c1),K(r2,c2)]);return endTurn();
 }
-const won=()=>!L.weekly&&Object.values(goals.collect).every(n=>n<=0)&&iceLeft()===0&&(!L.target||score>=L.target);
+const won=()=>!L.weekly&&Object.values(goals.collect).every(n=>n<=0)&&iceLeft()===0&&(!L.target||(score>=L.target&&moves<=0));
 async function bonus(){
  if(moves>0){toast('¡Horno a tope!');await sleep(600)}
  while(moves>0){const ks=cells(p=>p.t<6&&!p.s);if(!ks.length)break;const [r,c]=P(ks[rnd(ks.length)]);G[r][c].s=rnd(2)?'h':'v';moves--;sync();hud();sfx('ding',L.moves-moves);await sleep(110)}
@@ -591,7 +623,11 @@ async function bonus(){
 }
 async function endTurn(){
  hud();
- if(won()){busy=true;await bonus();const st=score>=L.stars[2]?3:score>=L.stars[1]?2:1;const first=!prog.stars[li];const gain=earn(first?10+st*4:st);prog.stars[li]=Math.max(st,prog.stars[li]);prog.best[li]=Math.max(score,prog.best[li]);save();push();await truck();winModal(st,gain);return}
+ if(won()){busy=true;await bonus();const st=score>=L.stars[2]?3:score>=L.stars[1]?2:1;const first=!prog.stars[li];const gain=earn(first?10+st*4:st);prog.stars[li]=Math.max(st,prog.stars[li]);prog.best[li]=Math.max(score,prog.best[li]);
+  const goldNow=li===LEVELS.length-1&&first&&prog.golds<6&&prog.golds<=prog.round;if(goldNow)prog.golds++;
+  save();push();await truck();
+  if(goldNow){const go=await goldShow(prog.golds-1);if(go)newRound();goMap();return}
+  winModal(st,gain);return}
  if(moves<=0){busy=true;if(L.weekly)weeklyModal();else loseModal();return}
  if(!findMove()){await shuffle();await cascade()}
  busy=false;armHint();
@@ -677,6 +713,7 @@ function sfx(k,x=0){
   case 'boost':tone(523,.1,{type:'triangle',v:.12});tone(784,.16,{type:'triangle',v:.12,at:.08});tone(1046,.2,{v:.08,at:.16});break;
   case 'start':tone(392,.12,{type:'triangle',v:.12});tone(523,.12,{type:'triangle',v:.12,at:.1});tone(784,.25,{type:'triangle',v:.13,at:.2});break;
   case 'ding':tone(SC[x%SC.length],.12,{type:'triangle',v:.08});break;
+  case 'gold':[523,659,784,1046,1318,1568,2093].forEach((n,i)=>tone(n,.35,{at:i*.09,type:'triangle',v:.12}));[1046,1318,1568,2093].forEach(n=>tone(n,1.2,{at:.7,v:.06,type:'sine'}));noise(1.2,{f:7000,type:'highpass',v:.05,at:.6});break;
   case 'win':[523,659,784,1046].forEach((n,i)=>tone(n,.28,{at:i*.11,type:'triangle',v:.14}));[1046,1318,1568].forEach(n=>tone(n,.7,{at:.48,v:.07,type:'triangle'}));break;
   case 'stars':for(let i=0;i<x;i++){tone([880,1108,1318][i],.3,{at:.55+i*.35,v:.13});tone([1760,2217,2637][i],.2,{at:.55+i*.35,v:.04})}break;
   case 'honk':tone(440,.16,{type:'square',v:.07});tone(554,.16,{type:'square',v:.06});tone(440,.22,{type:'square',v:.07,at:.22});tone(554,.22,{type:'square',v:.06,at:.22});break;
@@ -707,9 +744,9 @@ function tick(){
 }
 function popScore(r,c,g){const d=document.createElement('div');d.className='pscore';d.textContent='+'+fmt(g);d.style.left=(c+.5)*12.5+'%';d.style.top=(r+.5)*12.5+'%';board.appendChild(d);setTimeout(()=>d.remove(),950)}
 function shake(){const t=$('tray');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}
-function confetti(){
+function confetti(cols){
  if(RM)return;const cv=$('conf'),cx=cv.getContext('2d'),d=devicePixelRatio||1,W=innerWidth,H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
- const ps=Array.from({length:150},(_,i)=>({x:Math.random()*W,y:-20-Math.random()*H*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:Math.random()*6,vr:(Math.random()-.5)*.3,w:4+Math.random()*5,col:SPR[i%6]}));
+ const ps=Array.from({length:150},(_,i)=>({x:Math.random()*W,y:-20-Math.random()*H*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:Math.random()*6,vr:(Math.random()-.5)*.3,w:4+Math.random()*5,col:(cols||SPR)[i%(cols||SPR).length]}));
  const t0=performance.now();
  const f=t=>{cx.clearRect(0,0,W,H);for(const p of ps){p.x+=p.vx+Math.sin((t+p.r*300)/400)*.7;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.col;cx.fillRect(-p.w,-p.w/3,p.w*2,p.w*.66);cx.restore()}
   if(t-t0<3400)requestAnimationFrame(f);else cx.clearRect(0,0,W,H)};
@@ -743,6 +780,7 @@ function winModal(st,gain=0){
  const last=li===LEVELS.length-1;confetti();sfx('win');sfx('stars',st);vib([40,60,40,60,120]);
  modal(`<h2>${last?'¡Todos los pedidos listos!':'¡Hornada lista!'}</h2><div class="big-stars">${[0,1,2].map(i=>i<st?'<b>★</b>':'★').join('')}</div><p>${fmt(score)} puntos · pedido entregado</p>${gain?`<div class="gain">${WHEAT}+${gain} espigas</div>`:''}<div class="row">${last?'':'<button class="btn" id="m-next">Siguiente pedido</button>'}<button class="btn ghost" id="m-again">Repetir nivel</button><button class="btn ghost" id="m-map">Volver al mapa</button></div>`,
  {'m-next':()=>startLevel(li+1),'m-again':()=>startLevel(li),'m-map':()=>goMap()});
+ if(last&&pending()){const r=document.createElement('button');r.className='btn';r.textContent='Empezar nueva vuelta';r.onclick=()=>{closeModal();askNewRound();goMap()};$('card').querySelector('.row').prepend(r)}
 }
 function loseModal(){
  sfx('lose');vib([60,80,60]);
@@ -763,7 +801,7 @@ function weeklyModal(){
 function startLevel(i){
  const wk=i==='w';
  if(wk&&prog.tries>=MAXT){show('map');renderMap();busy=true;modal(`<h2>Sin intentos por hoy</h2><p>Has usado tus ${MAXT} intentos del reto. Mañana habrá un tablero nuevo y ${MAXT} intentos más${prog.weekBest?' y tu mejor marca ('+fmt(prog.weekBest)+') sigue en la clasificación':''}.</p><div class="row"><button class="btn" id="m-map">Ver clasificación</button></div>`,{'m-map':()=>goMap('rank')});return}
- prevG=[];li=wk?-1:i;L=wk?WEEKLY:LEVELS[i];R=wk?mb(hash('obrador'+WK)):Math.random;
+ prevG=[];li=wk?-1:i;L=wk?{...WEEKLY}:lv(i);R=wk?mb(hash('obrador'+WK)):Math.random;
  moves=L.moves;score=0;goals={collect:{...(L.collect||{})}};boosts=wk?{spoon:1,roll:1,plus:0}:{spoon:1,roll:0,plus:0};
  const title=wk?'Reto del día':'Nivel '+(i+1);mode=null;busy=true;stopHint();setSel(null);
  for(const el of els.values())el.remove();els.clear();iceEls.flat().forEach(e=>e.remove());
@@ -829,6 +867,52 @@ async function truck(){
  lay.classList.add('hidden');lay.onclick=null;anims.forEach(a=>{try{a.cancel()}catch(e){}});
  document.querySelectorAll('.fly').forEach(f=>f.remove());els.forEach(e=>e.style.opacity='');
 }
+// ---------- Oro, rangos y vueltas ----------
+const GOLD_ORDER=[3,0,4,1,2,5];
+const GOLD_NAMES=['el Pan','el Croissant','la Napolitana','la Cookie','el Muffin','el Dónut'];
+const RANKS=['Aprendiz','Ayudante de obrador','Oficial','Oficial de primera','Encargado de obrador','Jefe de obrador','MAESTRO OBRADOR'];
+const rankName=()=>RANKS[Math.min(prog.golds,6)];
+const pending=()=>prog.golds>prog.round||(prog.golds>=6&&prog.stars[LEVELS.length-1]>0);
+// Cada vuelta: algo menos de movimientos y pedidos algo más grandes (tope a la 6.ª vuelta)
+function lv(i){
+ const b=LEVELS[i],d=Math.min(prog.round,6),L={...b};
+ L.moves=Math.max(12,Math.round(b.moves*(1-.05*d)));
+ if(b.collect){L.collect={};for(const t in b.collect)L.collect[t]=Math.ceil(b.collect[t]*(1+.1*d))}
+ if(b.target)L.target=Math.ceil(b.target*(1+.08*d)/100)*100;
+ L.stars=L.target?[L.target,Math.round(L.target*1.25/100)*100,Math.round(L.target*1.5/100)*100]:[L.moves*120,L.moves*220,L.moves*330];
+ return L;
+}
+function renderVitrina(){
+ $('rankName').textContent=rankName();
+ $('roundLbl').textContent='Vuelta '+(prog.round+1)+(prog.round?' · dificultad +'+Math.min(prog.round,6):'');
+ $('shelf').innerHTML=GOLD_ORDER.map((t,k)=>`<div class="slot${k<prog.golds?' won':''}" title="${GOLD_NAMES[k].split(' ')[1]} de Oro">${sym(t)}</div>`).join('');
+ const p=pending();$('newRound').classList.toggle('hidden',!p);
+ if(p)$('newRound').textContent=prog.golds>=6&&prog.round>=prog.golds?'Empezar otra vuelta':'Empezar nueva vuelta como '+RANKS[Math.min(prog.golds,6)];
+}
+function newRound(){
+ prog.round=prog.round+1;prog.stars=LEVELS.map(()=>0);prog.best=LEVELS.map(()=>0);
+ save();push();renderMap();window.scrollTo(0,0);sfx('start');
+}
+function askNewRound(){
+ modal(`<h2>¿Nueva vuelta?</h2><p>Los 50 pedidos vuelven a empezar desde el nivel 1, un poco más difíciles: menos movimientos y pedidos más grandes. Conservas tus espigas, tus objetos y tus productos de oro.</p><div class="row"><button class="btn" id="m-ok">Empezar nueva vuelta</button><button class="btn ghost" id="m-no">Ahora no</button></div>`,
+ {'m-ok':()=>{closeModal();newRound()},'m-no':closeModal});
+}
+$('newRound').onclick=askNewRound;
+function goldShow(k){
+ return new Promise(res=>{
+  const lay=$('goldL'),t=GOLD_ORDER[k],master=prog.golds>=6;
+  $('gItem').innerHTML=sym(t);
+  $('gTitle').textContent='¡¡Has conseguido '+GOLD_NAMES[k]+' de Oro!!';
+  $('gSub').textContent=master?'¡Ya tienes todos los productos de oro! Eres MAESTRO OBRADOR.':'Consigue todos los productos para convertirte en el MAESTRO OBRADOR';
+  $('gShelf').innerHTML=GOLD_ORDER.map((tt,j)=>`<div class="slot${j<prog.golds?' won':''}${j===k?' new':''}">${sym(tt)}</div>`).join('');
+  $('gRank').innerHTML='';const sm=document.createElement('small');sm.textContent='Nuevo rango';const b=document.createElement('b');b.textContent=rankName();$('gRank').append(sm,b);
+  $('gGo').textContent='Empezar nueva vuelta';
+  lay.classList.remove('hidden');lay.classList.remove('play');void lay.offsetWidth;lay.classList.add('play');
+  sfx('gold');vib([60,40,60,40,200]);setTimeout(()=>confetti(['#ffd76a','#ffe9a8','#f2b233','#fff6d6','#c98a2a','#ffffff']),700);
+  const done=go=>{lay.classList.add('hidden');lay.classList.remove('play');res(go)};
+  $('gGo').onclick=()=>done(true);$('gLater').onclick=()=>done(false);
+ });
+}
 const XS=[22,50,78,50],GAP=100,CH=80,ly=i=>130+i*GAP+Math.floor(i/10)*CH;
 function deco(i){const L=LEVELS[i];if(L.collect)return sym(+Object.keys(L.collect)[0]);if(L.target)return sym(6);return '<svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="16" fill="#cdeeff" stroke="#fff" stroke-width="6"/><path d="M30 40l40 20M38 66l24-32" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>'}
 function drawTrail(){
@@ -840,6 +924,7 @@ function drawTrail(){
 }
 const tro=new ResizeObserver(drawTrail);tro.observe($('levels'));
 function renderMap(){
+ renderVitrina();
  const tot=prog.stars.reduce((a,b)=>a+b,0);
  $('total').textContent=`${tot} de ${LEVELS.length*3} estrellas`;
  {const d=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});$('wkLabel').textContent=d[0].toUpperCase()+d.slice(1)}renderShop();$('wkBest').textContent=prog.weekBest?fmt(prog.weekBest)+' puntos':'sin jugar';
@@ -887,7 +972,7 @@ function renderRank(){
  const draw=()=>{ol.textContent='';docs.forEach((d,i)=>{const v=d,li=document.createElement('li');if(d.id===uid)li.className='me';
   const pos=document.createElement('span');pos.className='pos';pos.textContent=i+1;
   const nm=document.createElement('span');nm.className='nm';nm.textContent=(String(d.name||'')||'Anónimo')+(d.id===uid?' (tú)':'');
-  const val=document.createElement('span');val.className='val';val.textContent=tab==='week'?fmt(+v.week_best||0):'★ '+(+v.total_stars||0)+' · '+fmt(+v.total||0);
+  const val=document.createElement('span');val.className='val';val.textContent=tab==='week'?fmt(+v.week_best||0):((+v.golds||0)?(+v.golds)+' oro'+((+v.golds)>1?'s':'')+' · ':'')+'★ '+(+v.total_stars||0)+' · '+fmt(+v.total||0);
   li.append(pos,nm,val);ol.append(li)})};
  draw();
 }
@@ -923,6 +1008,7 @@ function askRecover(then){
     if(r.day===TODAY)prog.tries=Math.max(prog.tries,Math.min(MAXT,+r.tries||0));
     if(r.wheat!==undefined)prog.wheat=Math.max(prog.wheat,+r.wheat||0);
     if(Array.isArray(r.inv))['spoon','roll','plus'].forEach((b,i)=>prog.inv[b]=Math.max(prog.inv[b]||0,+r.inv[i]||0));
+    if(r.golds!==undefined){prog.golds=Math.max(prog.golds,Math.min(6,+r.golds||0));prog.round=Math.max(prog.round,+r.round||0)}
     save();renderMap();showMe();push();
     modal(`<h2>¡Hola de nuevo!</h2><p>Ya juegas como <b id="m-who"></b> en este móvil, con tu progreso y tus intentos de hoy.</p><div class="row"><button class="btn" id="m-go2">Seguir</button></div>`,{'m-go2':()=>{closeModal();if(then)then()}});$('m-who').textContent=me.name;
    }catch(e){$('m-err').textContent='Sin conexión. Inténtalo de nuevo en un momento.';b.disabled=false}
@@ -954,7 +1040,7 @@ async function loadRank(){
  if(!SB){rankMsg('La clasificación del equipo se activará pronto.');return}
  const get=q=>fetch(SB.u+'/rest/v1/leaderboard?'+q,{headers:hdr()}).then(r=>{if(!r.ok)throw 0;return r.json()});
  try{
-  const [w,a]=await Promise.all([get('select=id,name,week_best&week=eq.'+encodeURIComponent(WK)+'&week_best=gt.0&order=week_best.desc&limit=20'),get('select=id,name,total,total_stars&rank=gt.0&order=rank.desc&limit=20')]);
+  const [w,a]=await Promise.all([get('select=id,name,week_best&week=eq.'+encodeURIComponent(WK)+'&week_best=gt.0&order=week_best.desc&limit=20'),get('select=id,name,total,total_stars,golds&rank=gt.0&order=rank.desc&limit=20')]);
   weekDocs=Array.isArray(w)?w:[];allDocs=Array.isArray(a)?a:[];renderRank();
  }catch(e){if(weekDocs===null)rankMsg('No se puede conectar con la clasificación. Puedes seguir jugando.')}
 }
