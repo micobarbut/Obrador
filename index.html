@@ -135,6 +135,18 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 @keyframes gfloat{50%{transform:translateY(-8px) rotate(3deg)}}
 @keyframes gshine{0%{transform:translateX(-120%)}50%,100%{transform:translateX(120%)}}
 @keyframes gup{from{opacity:0;transform:translateY(14px)}}
+.tutbtn{width:100%;margin:-6px 0 18px}
+.tutbox{display:none;background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:10px 14px;margin:12px 0 10px}
+.tutbox .tuth{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.tutbox .tuth b{color:var(--gold);font-size:18px}.tutbox .tuth span{font-size:13px;color:var(--mute)}
+.tutbox p{margin:4px 0 0;font-size:16px;line-height:1.4}.tutbox .btn{width:100%;margin-top:10px}
+#game.tut .tutbox{display:block}#game.tut .goals,#game.tut .score{display:none}
+.tmark{position:absolute;left:0;top:0;width:12.5%;height:12.5%;z-index:3;pointer-events:none;border-radius:10px;box-shadow:inset 0 0 0 3px var(--gold),0 0 14px 2px #ffc145aa;animation:pulse 1s ease-in-out infinite}
+.tmark.row{width:100%}
+#finger{position:absolute;left:0;top:0;width:12.5%;height:12.5%;z-index:7;pointer-events:none;display:none}#finger svg{width:60%;height:60%;margin:20%}
+.bo.tutpulse{outline:3px solid var(--gold);animation:beat .9s infinite}
+.tutpieces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:10px 0}.tutpieces svg{width:100%;aspect-ratio:1}
+.giftrow{display:flex;justify-content:center;gap:8px;margin:10px 0}.giftrow .ic{width:52px;height:52px;border-radius:12px;background:#2e1910;display:grid;place-items:center}.giftrow .ic svg{width:36px;height:36px}
+.tutsum{text-align:left;margin:10px 0 0;padding-left:18px;color:var(--mute);font-size:15px;display:grid;gap:6px}.tutsum b{color:var(--ink)}
 .truckL{position:fixed;inset:0;z-index:25;background:radial-gradient(ellipse at 50% 70%,#3a1e1288,#120804cc);overflow:hidden;cursor:pointer}
 .truckL .road{position:absolute;left:0;right:0;top:calc(50% + 70px);height:26px;background:repeating-linear-gradient(90deg,#fff4e455 0 30px,transparent 30px 60px) center/100% 4px no-repeat,#2b1a12;box-shadow:0 -2px 0 #5a3520}
 .tk{position:absolute;left:50%;top:calc(50% + 83px);width:min(56vw,220px);margin-left:calc(min(56vw,220px) / -2);transform:translateX(-130vw)}
@@ -185,6 +197,7 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 <h1>Obrador</h1>
 <p>Junta tres o más productos iguales, completa el pedido del día y saca la hornada antes de quedarte sin movimientos.</p>
 <div class="vitrina"><div class="rk"><small>Tu rango</small><b id="rankName">Aprendiz</b><span id="roundLbl">Vuelta 1</span></div><div class="shelf" id="shelf"></div><button class="btn hidden" id="newRound">Empezar nueva vuelta</button></div>
+<button class="btn ghost tutbtn" id="tutBtn">¿Cómo se juega? Ver tutorial</button>
 <div class="install hidden" id="install"><button class="btn hidden" id="instBtn">Instalar en el móvil</button><p id="instHint"></p></div>
 <div class="showcase">
 <div><svg viewBox="0 0 100 100"><use href="#p0"/></svg>Croissant</div>
@@ -230,7 +243,7 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 </ul>
 <p class="sub" style="margin-top:12px">Truco: cambia dos piezas especiales entre sí para hacer un combo mucho más fuerte.</p>
 </section>
-<p class="foot"><span>Juego interno del equipo · versión 1.9</span><span class="opts"><button id="optSnd">Sonido: sí</button><button id="optVib">Vibración: sí</button><button id="reset">Reiniciar progreso</button></span></p>
+<p class="foot"><span>Juego interno del equipo · versión 2.0</span><span class="opts"><button id="optSnd">Sonido: sí</button><button id="optVib">Vibración: sí</button><button id="reset">Reiniciar progreso</button></span></p>
 <p class="copy">© <span class="yr">2026</span> Mono Barbudo Creations</p>
 </main>
 
@@ -323,9 +336,10 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 <div class="lvl" id="lvlName">Nivel 1</div>
 <div class="moves"><b id="moves">0</b><span>movs.</span></div>
 </div>
+<div class="tutbox" id="tutBox"><div class="tuth"><b id="tutT"></b><span id="tutN"></span></div><p id="tutX"></p><button class="btn hidden" id="tutGo">Siguiente</button></div>
 <div class="goals" id="goals"></div>
 <div class="score"><div class="bar" id="bar"><i id="fill"></i><em>★</em><em>★</em><em>★</em></div><span id="score">0</span></div>
-<div class="tray" id="tray"><div class="board" id="board"><div id="cursor"></div><canvas id="fxc"></canvas><div id="toast"></div></div></div>
+<div class="tray" id="tray"><div class="board" id="board"><div id="cursor"></div><div id="finger" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#fff" fill-opacity=".9" stroke="#ff6f91" stroke-width="4"/><circle cx="20" cy="20" r="5" fill="#ff6f91"/></svg></div><canvas id="fxc"></canvas><div id="toast"></div></div></div>
 <div class="boosts">
 <button class="bo" data-b="spoon" aria-label="Cuchara: quita una pieza"><svg id="ico-spoon" viewBox="0 0 48 48"><ellipse cx="16" cy="15" rx="9" ry="12" transform="rotate(-40 16 15)" fill="#e0a868" stroke="#8a5a2b" stroke-width="2.5"/><path d="M23 22l18 18" stroke="#c58a4f" stroke-width="5" stroke-linecap="round"/></svg><i>2</i></button>
 <button class="bo" data-b="roll" aria-label="Amasador: limpia una fila"><svg id="ico-roll" viewBox="0 0 48 48"><g transform="rotate(-30 24 24)"><rect x="11" y="17" width="26" height="14" rx="5" fill="#e7b678" stroke="#8a5a2b" stroke-width="2.5"/><path d="M3 24h8M37 24h8" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/></g></svg><i>1</i></button>
@@ -438,8 +452,10 @@ LEVELS.forEach(L=>{L.stars=L.target?[L.target,Math.round(L.target*1.25/100)*100,
 const KEY='obrador-match3';
 const WEEKLY={moves:20,types:ALL,weekly:true,stars:[3000,5000,7000]};
 let prog={stars:LEVELS.map(()=>0),best:LEVELS.map(()=>0),week:WK,weekBest:0,day:TODAY,tries:0,wheat:30,inv:{spoon:0,roll:0,plus:0},golds:0,round:0};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0)}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0);prog.gift1=!!s.gift1;prog.tutDone=!!s.tutDone}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
+// Regalo de bienvenida (una vez por jugador): 2 cucharas, 1 amasador y 1 +5
+let giftNow=false;if(!prog.gift1){prog.inv.spoon+=2;prog.inv.roll+=1;prog.inv.plus+=1;prog.gift1=true;giftNow=true;save()}
 // Reinicio puntual del reto para todo el equipo: cambia este valor para volver a dar los intentos de hoy
 const RESET_ID='2026-12-07a';
 try{if(localStorage.getItem('obrador-reset')!==RESET_ID){prog.tries=0;prog.weekBest=0;localStorage.setItem('obrador-reset',RESET_ID);save()}}catch(e){}
@@ -608,7 +624,9 @@ async function shuffle(){
 }
 const trySwap=(...a)=>trySwap0(...a).catch(recover);
 async function trySwap0(r1,c1,r2,c2){
- if(busy||!inB(r2,c2))return;busy=true;stopHint();setSel(null);
+ if(busy||!inB(r2,c2))return;
+ if(L.tut&&!tutOK(r1,c1,r2,c2)){[G[r1][c1],G[r2][c2]].forEach(p=>{const el=p&&els.get(p.id);if(el){el.classList.remove('nope');void el.offsetWidth;el.classList.add('nope')}});sfx('nope');setSel(null);return}
+ busy=true;stopHint();setSel(null);
  const a=G[r1][c1],b=G[r2][c2];
  G[r1][c1]=b;G[r2][c2]=a;sync();sfx('swap');await sleep(200);
  if(isCombo(a,b)){moves--;hud();await doCombo(a,r2,c2,b,r1,c1);await cascade();return endTurn()}
@@ -623,6 +641,7 @@ async function bonus(){
 }
 async function endTurn(){
  hud();
+ if(L.tut){tutSuccess();return}
  if(won()){busy=true;await bonus();const st=score>=L.stars[2]?3:score>=L.stars[1]?2:1;const first=!prog.stars[li];const gain=earn(first?10+st*4:st);prog.stars[li]=Math.max(st,prog.stars[li]);prog.best[li]=Math.max(score,prog.best[li]);
   const goldNow=li===LEVELS.length-1&&first&&prog.golds<6&&prog.golds<=prog.round;if(goldNow)prog.golds++;
   save();push();await truck();
@@ -639,6 +658,7 @@ async function recover(e){
  busy=false;armHint();
 }
 async function useBoost0(r,c){
+ if(L.tut){const st=tutStep();if(st.boost!==mode||(st.tgt&&(r!==st.tgt[0]||(st.tgt[1]>=0&&c!==st.tgt[1])))){sfx('nope');return}}
  const b=mode;mode=null;if(!(avail(b)>0)){hud();return}
  use1(b);busy=true;stopHint();sfx('boost');vib(20);
  const fx=[];const set=b==='spoon'?new Set([K(r,c)]):new Set(rowK(r));if(b==='roll')fx.push({k:'row',r});
@@ -662,6 +682,7 @@ function goalText(){
  const s=p.join(' y ');return s[0].toUpperCase()+s.slice(1)+' en '+L.moves+' movimientos.';
 }
 function hud(){
+ if(L&&L.tut){$('moves').textContent='∞';$('moves').parentElement.classList.remove('low');document.querySelectorAll('.bo').forEach(btn=>{const b=btn.dataset.b;btn.querySelector('i').textContent=avail(b);btn.disabled=!(avail(b)>0);btn.classList.toggle('on',mode===b)});$('tip').textContent=mode==='spoon'?'Toca la pieza marcada':mode==='roll'?'Toca una pieza de la fila marcada':'';return}
  $('moves').textContent=moves;$('score').textContent=fmt(score);
  const top=L.stars[2];$('fill').style.width=Math.min(100,score/top*100)+'%';
  document.querySelectorAll('#bar em').forEach((e,i)=>{e.style.left=Math.min(96,L.stars[i]/top*100)+'%';e.classList.toggle('on',score>=L.stars[i])});
@@ -761,6 +782,7 @@ function modal(html,binds){$('card').innerHTML=html;$('modal').classList.remove(
 const closeModal=()=>$('modal').classList.add('hidden');
 function show(id){$('map').classList.toggle('hidden',id!=='map');$('game').classList.toggle('hidden',id!=='game');window.scrollTo(0,0)}
 function goMap(to){
+ $('game').classList.remove('tut');board.querySelectorAll('.tmark').forEach(e=>e.remove());$('finger').style.display='none';
  closeModal();stopHint();busy=true;renderMap();show('map');
  if(to==='rank'){
   tab='week';document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab==='week'));renderRank();
@@ -799,6 +821,7 @@ function weeklyModal(){
  {'m-again':()=>startLevel('w'),'m-map':()=>goMap('rank')});
 }
 function startLevel(i){
+ $('game').classList.remove('tut');board.querySelectorAll('.tmark').forEach(e=>e.remove());$('finger').style.display='none';
  const wk=i==='w';
  if(wk&&prog.tries>=MAXT){show('map');renderMap();busy=true;modal(`<h2>Sin intentos por hoy</h2><p>Has usado tus ${MAXT} intentos del reto. Mañana habrá un tablero nuevo y ${MAXT} intentos más${prog.weekBest?' y tu mejor marca ('+fmt(prog.weekBest)+') sigue en la clasificación':''}.</p><div class="row"><button class="btn" id="m-map">Ver clasificación</button></div>`,{'m-map':()=>goMap('rank')});return}
  prevG=[];li=wk?-1:i;L=wk?{...WEEKLY}:lv(i);R=wk?mb(hash('obrador'+WK)):Math.random;
@@ -819,7 +842,7 @@ const BDESC={spoon:'Quita la pieza que elijas.',roll:'Limpia una fila entera.',p
 const BIX={spoon:0,roll:1,plus:2};
 const BICON={spoon:'<svg viewBox="0 0 48 48">'+$('ico-spoon').innerHTML+'</svg>',roll:'<svg viewBox="0 0 48 48">'+$('ico-roll').innerHTML+'</svg>',plus:'<span class="plus">+5</span>'};
 const WHEAT='<svg class="wh" viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg>';
-const avail=b=>(boosts[b]||0)+(L&&L.weekly?0:(prog.inv[b]||0));
+const avail=b=>(boosts[b]||0)+(L&&(L.weekly||L.tut)?0:(prog.inv[b]||0));
 function use1(b){if(boosts[b]>0)boosts[b]--;else{prog.inv[b]=Math.max(0,(prog.inv[b]||0)-1);save();push()}}
 function earn(n){if(n<=0)return 0;prog.wheat=Math.min(100000,prog.wheat+n);save();return n}
 function renderShop(){
@@ -913,6 +936,75 @@ function goldShow(k){
   $('gGo').onclick=()=>done(true);$('gLater').onclick=()=>done(false);
  });
 }
+// ---------- Tutorial guiado ----------
+const C0=0; // croissant: pieza protagonista del tutorial
+const TUT=[
+ {info:1,t:'Bienvenido al obrador',x:'Mueve un producto a una casilla de al lado para juntar <b>tres o más iguales en línea</b>. Así se recogen y completas el pedido. Vamos a practicar paso a paso.'},
+ {t:'Junta tres',x:'Arrastra el croissant marcado hacia abajo para juntar tres en línea.',cells:[[4,2,0],[4,3,0],[3,4,0]],mv:[3,4,4,4],ok:'¡Perfecto! Tres o más iguales en línea se recogen. Cada pedido te pide recoger unos productos concretos.'},
+ {t:'Cuatro en línea',x:'Ahora junta cuatro croissants en línea.',cells:[[4,1,0],[4,2,0],[4,4,0],[3,3,0]],mv:[3,3,4,3],ok:'¡Has hecho un Rodillo! Aparece al juntar 4 en línea: es la pieza con flechas.'},
+ {t:'Usa el Rodillo',x:'Junta el Rodillo con otros dos croissants para activarlo.',cells:[[4,2,0],[4,3,0,'h'],[5,4,0]],mv:[5,4,4,4],ok:'El Rodillo limpia toda su fila, o toda la columna si sus flechas son verticales.'},
+ {t:'Forma de L',x:'Junta cinco croissants en forma de L.',cells:[[2,2,0],[3,2,0],[4,1,0],[4,3,0],[4,4,0]],mv:[4,1,4,2],ok:'¡Un Horno! Aparece al juntar 5 en forma de L o de T: es la pieza con el anillo de fuego.'},
+ {t:'Usa el Horno',x:'Junta el Horno con otros dos croissants.',cells:[[4,3,0,'b'],[4,4,0],[3,5,0]],mv:[3,5,4,5],ok:'El Horno explota y se lleva todo lo que tiene alrededor.'},
+ {t:'Cinco en línea',x:'Junta cinco croissants en línea recta.',cells:[[4,1,0],[4,2,0],[4,4,0],[4,5,0],[3,3,0]],mv:[3,3,4,3],ok:'¡Bandeja arcoíris! Aparece al juntar 5 en línea recta.'},
+ {t:'Usa la Bandeja arcoíris',x:'Cambia la Bandeja arcoíris por la pieza que tiene a su derecha.',cells:[[4,3,6]],mv:[4,3,4,4],ok:'La Bandeja se lleva todas las piezas de ese tipo de todo el tablero.'},
+ {t:'Combina especiales',x:'Cambia entre sí el Rodillo y el Horno.',cells:[[4,3,0,'h'],[4,4,5,'b']],mv:[4,3,4,4],ok:'Dos especiales juntos hacen un combo enorme. ¡Es la mejor forma de limpiar el tablero!'},
+ {t:'Masa congelada',x:'Las casillas azules tienen masa congelada. Haz una combinación encima para descongelarla.',cells:[[4,2,0],[4,3,0],[3,4,0]],ice:[[4,2,1],[4,3,1],[4,4,1],[1,1,2],[1,2,2]],mv:[3,4,4,4],ok:'¡Descongelada! La masa más blanca es doble y necesita dos golpes. Algunos pedidos piden descongelarla toda.'},
+ {t:'La Cuchara',x:'Pulsa la Cuchara de abajo y después toca la pieza marcada.',boost:'spoon',tgt:[3,3],ok:'La Cuchara quita la pieza que quieras sin gastar movimientos.'},
+ {t:'El Amasador',x:'Pulsa el Amasador y toca cualquier pieza de la fila marcada.',boost:'roll',tgt:[5,-1],ok:'El Amasador limpia una fila entera sin gastar movimientos.'},
+ {t:'+5 movimientos',x:'Pulsa el botón +5.',boost:'plus',ok:'Suma cinco movimientos. Guárdalo para cuando estés a punto de terminar un pedido.'},
+ {info:2,t:'¡Ya sabes jugar!'}
+];
+let ti=0,fingerA=null;
+const tutStep=()=>TUT[ti]||{};
+function tutOK(r1,c1,r2,c2){const m=tutStep().mv;if(!m)return false;return(r1===m[0]&&c1===m[1]&&r2===m[2]&&c2===m[3])||(r1===m[2]&&c1===m[3]&&r2===m[0]&&c2===m[1])}
+function tutMarks(){
+ board.querySelectorAll('.tmark').forEach(e=>e.remove());if(fingerA){fingerA.cancel();fingerA=null}$('finger').style.display='none';
+ document.querySelectorAll('.bo').forEach(b=>b.classList.remove('tutpulse'));
+ const st=tutStep(),mk=(r,c,row)=>{const d=document.createElement('div');d.className='tmark'+(row?' row':'');d.style.transform=tf(r,row?0:c);board.appendChild(d)};
+ if(st.mv){mk(st.mv[0],st.mv[1]);mk(st.mv[2],st.mv[3]);
+  if(!RM){const f=$('finger');f.style.display='block';fingerA=f.animate([{transform:tf(st.mv[0],st.mv[1]),opacity:0},{transform:tf(st.mv[0],st.mv[1]),opacity:1,offset:.15},{transform:tf(st.mv[2],st.mv[3]),opacity:1,offset:.65},{transform:tf(st.mv[2],st.mv[3]),opacity:0}],{duration:1500,iterations:Infinity})}}
+ if(st.boost){document.querySelector(`.bo[data-b="${st.boost}"]`).classList.add('tutpulse');if(st.tgt)mk(st.tgt[0],st.tgt[1],st.tgt[1]<0)}
+}
+function tutText(title,html,btn){
+ $('tutT').textContent=title;$('tutX').innerHTML=html;$('tutN').textContent=Math.max(1,Math.min(ti,TUT.length-2))+' / '+(TUT.length-2);
+ const b=$('tutGo');b.classList.toggle('hidden',!btn);if(btn){b.textContent=btn}
+}
+function tutLoad(k){
+ ti=k;const st=tutStep();
+ if(st.info===1){modal(`<h2>${st.t}</h2><div class="tutpieces">${[0,1,2,3,4,5].map(sym).join('')}</div><p>${st.x}</p><div class="row"><button class="btn" id="m-go">Empezar</button><button class="btn ghost" id="m-map">Ahora no</button></div>`,{'m-go':()=>{closeModal();tutLoad(1)},'m-map':()=>goMap()});return}
+ if(st.info===2){tutFinish();return}
+ for(const el of els.values())el.remove();els.clear();
+ R=mb(hash('obrador-tutorial-'+k));
+ G=Array.from({length:N},(_,r)=>Array.from({length:N},(_,c)=>np([1,2,3,4,5][(r+2*c)%5])));
+ (st.cells||[]).forEach(([r,c,t,s])=>{G[r][c]=np(t,s||'')});
+ ice=Array.from({length:N},()=>Array(N).fill(0));(st.ice||[]).forEach(([r,c,v])=>{ice[r][c]=v});renderIce();
+ boosts={spoon:1,roll:1,plus:1};moves=99;mode=null;setSel(null);
+ const sm=new Map();for(let r=0;r<N;r++)for(let c=0;c<N;c++)sm.set(G[r][c].id,r-N);
+ busy=true;sync(sm,(r,c)=>c*25+(N-1-r)*15);hud();
+ tutText(st.t,st.x,null);
+ setTimeout(()=>{els.forEach(e=>e.style.transitionDelay='');busy=false;tutMarks()},RM?50:700);
+}
+function tutSuccess(){
+ busy=true;tutMarks();board.querySelectorAll('.tmark').forEach(e=>e.remove());$('finger').style.display='none';if(fingerA){fingerA.cancel();fingerA=null}
+ document.querySelectorAll('.bo').forEach(b=>b.classList.remove('tutpulse'));
+ const st=tutStep();sfx('special');vib(15);
+ tutText('¡Bien hecho!',st.ok,ti>=TUT.length-2?'Terminar':'Siguiente');
+}
+function tutFinish(){
+ const first=!prog.tutDone;prog.tutDone=true;const gain=first?earn(20):0;save();push();
+ $('game').classList.remove('tut');
+ modal(`<h2>¡Ya sabes jugar!</h2><ul class="tutsum"><li><b>Pedidos:</b> completa el objetivo antes de quedarte sin movimientos. Más puntos, más estrellas.</li><li><b>Reparto:</b> al terminar, el camión se lleva la hornada y ganas espigas de trigo.</li><li><b>Tienda:</b> cambia espigas por cucharas, amasadores y +5 movimientos.</li><li><b>Reto del día:</b> el mismo tablero para todo el equipo, 3 intentos al día y ranking.</li><li><b>Oro:</b> termina el nivel 50 para ganar un producto de oro y subir de rango hasta MAESTRO OBRADOR.</li></ul>${gain?`<div class="gain">${WHEAT}+${gain} espigas por completar el tutorial</div>`:''}<div class="row"><button class="btn" id="m-go">Ir a los pedidos</button></div>`,{'m-go':()=>goMap()});
+ confetti();sfx('win');
+}
+function startTutorial(){
+ li=-2;L={tut:true,moves:99,types:ALL,collect:{},stars:[1,2,3]};score=0;goals={collect:{}};prevG=[];stopHint();
+ iceEls.flat().forEach(e=>e.remove());ice=Array.from({length:N},()=>Array(N).fill(0));
+ iceEls=ice.map((row,r)=>row.map((_,c)=>{const d=document.createElement('div');d.style.transform=tf(r,c);board.appendChild(d);return d}));
+ for(const el of els.values())el.remove();els.clear();G=Array.from({length:N},()=>Array(N).fill(null));
+ $('lvlName').textContent='Tutorial';$('game').classList.add('tut');show('game');hud();tutLoad(0);
+}
+$('tutGo').onclick=()=>{if(ti>=TUT.length-2)tutLoad(TUT.length-1);else tutLoad(ti+1)};
+$('tutBtn').onclick=startTutorial;
 const XS=[22,50,78,50],GAP=100,CH=80,ly=i=>130+i*GAP+Math.floor(i/10)*CH;
 function deco(i){const L=LEVELS[i];if(L.collect)return sym(+Object.keys(L.collect)[0]);if(L.target)return sym(6);return '<svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="16" fill="#cdeeff" stroke="#fff" stroke-width="6"/><path d="M30 40l40 20M38 66l24-32" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>'}
 function drawTrail(){
@@ -944,7 +1036,8 @@ $('back').onclick=()=>{if(busy)return;busy=true;stopHint();
  modal('<h2>¿Salir del nivel?</h2><p>'+(L.weekly?'Perderás este intento del reto.':'Perderás el progreso de esta partida.')+'</p><div class="row"><button class="btn" id="m-stay">Seguir jugando</button><button class="btn ghost" id="m-map">Salir al mapa</button></div>',{'m-stay':play,'m-map':()=>goMap()})};
 document.querySelectorAll('.bo').forEach(btn=>btn.onclick=()=>{
  if(busy)return;const b=btn.dataset.b;if(!(avail(b)>0))return;
- if(b==='plus'){use1('plus');moves+=5;toast('+5 movimientos');sfx('boost');hud();return}
+ if(L.tut&&tutStep().boost!==b){sfx('nope');return}
+ if(b==='plus'){use1('plus');moves+=5;toast('+5 movimientos');sfx('boost');hud();if(L.tut)tutSuccess();return}
  mode=mode===b?null:b;setSel(null);hud();
 });
 function at(e){const b=board.getBoundingClientRect(),s=b.width/N,c=Math.floor((e.clientX-b.left)/s),r=Math.floor((e.clientY-b.top)/s);return inB(r,c)?[r,c]:null}
@@ -1066,6 +1159,9 @@ optUI();
 document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
 renderMap();
 initOnline();
+if(giftNow)setTimeout(()=>{const nuevo=!prog.tutDone&&!prog.stars.some(v=>v>0);
+ modal(`<h2>${nuevo?'¡Bienvenido al obrador!':'¡Tienes un regalo!'}</h2><div class="giftrow">${['spoon','spoon','roll','plus'].map(b=>`<div class="ic">${BICON[b]}</div>`).join('')}</div><p>2 cucharas, 1 amasador y 1 +5 movimientos ya están en tu tienda para usarlos en los pedidos.${nuevo?' ¿Aprendes a jugar en dos minutos?':' Y hay un tutorial nuevo por si quieres repasar cómo funciona cada pieza.'}</p><div class="row"><button class="btn" id="m-go">${nuevo?'Empezar tutorial':'Ver tutorial'}</button><button class="btn ghost" id="m-no">${nuevo?'Ahora no':'Seguir'}</button></div>`,
+ {'m-go':()=>{closeModal();startTutorial()},'m-no':closeModal})},700);
 })();
 </script>
 </body>
