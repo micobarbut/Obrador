@@ -41,12 +41,13 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 .btn.ghost{background:transparent;box-shadow:none;border:2px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Fondo por rango: texturas oscuras y de bajo contraste */
-body[data-th="0"]{--bg:#f7efdd;background-color:#f7efdd;background-image:url(img/fondos/r0-espigas.jpg);background-size:256px 256px}
-body[data-th="1"]{--bg:#f7f0e2;background-color:#f7f0e2;background-image:url(img/fondos/r1-masa.jpg);background-size:300px 300px}
-body[data-th="2"]{--bg:#f9ecec;background-color:#f9ecec;background-image:url(img/fondos/r2-merengue.jpg);background-size:280px 280px}
-body[data-th="3"]{--bg:#dce9d7;background-color:#dce9d7;background-image:url(img/fondos/r3-azulejo.jpg);background-size:300px 300px}
+body[data-th="0"]{--bg:#e4cfb3;background-color:#e4cfb3;background-image:url(img/fondos/r0-espigas.jpg);background-size:440px 440px}
+body[data-th="1"]{--bg:#e5d2bb;background-color:#e5d2bb;background-image:url(img/fondos/r1-masa.jpg);background-size:440px 440px}
+body[data-th="2"]{--bg:#ead9c9;background-color:#ead9c9;background-image:url(img/fondos/r2-merengue.jpg);background-size:440px 440px}
+body[data-th="3"]{--bg:#dcc9af;background-color:#dcc9af;background-image:url(img/fondos/r3-azulejo.jpg);background-size:440px 440px}
 /* Fondos claros: el texto que va directamente sobre el fondo pasa a marrón del panadero */
-body.lt{--mute:#7a5238;--line:#48261766}
+body.lt{--card:#7a4e33;--line:#48261766}
+body.lt .secH span,body.lt .copy,body.lt .pts{color:#6b4430}
 body.lt::before{background:radial-gradient(ellipse 90% 55% at 50% -8%,#ffffff80,transparent 70%)}
 body.lt::after{display:none}
 body.lt .logo{text-shadow:0 3px 0 #482617;-webkit-text-stroke:1.5px #482617;paint-order:stroke fill}
@@ -323,14 +324,14 @@ body[data-th="6"]{--bg:#1e1916;background-color:#1e1916;background-image:repeati
 .goal svg{width:38px;height:38px}.goal b{font-size:20px;font-weight:600}.goal.done b{color:#8ef06b}
 .iceico{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#e6f7ff,#9fd8f5);box-shadow:inset 0 0 0 2px #fff;margin:4px}
 .pts{font-size:13px;color:var(--mute);padding:10px 0 10px 9px}
-.score{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.bar{flex:1;height:12px;background:#1d0f09;border-radius:99px;position:relative}
+.score{width:100%;width:min(100%,max(300px,calc(100dvh - 310px)));margin:4px auto 16px;padding:0 4px}
+.bar{height:20px;background:#1d0f09;border-radius:99px;position:relative;box-shadow:inset 0 2px 3px #0008}
 .bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:99px;width:0;transition:width .4s;overflow:hidden;box-shadow:0 0 10px #ff6f9166}
 .bar i::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff8 50%,transparent 70%);background-size:200% 100%;animation:sheen 2.2s linear infinite}
 @keyframes sheen{from{background-position:150% 0}to{background-position:-50% 0}}
-.bar em{position:absolute;top:50%;transform:translate(-50%,-52%);font-style:normal;font-size:20px;color:#7a5440;line-height:1}
+.bar em{position:absolute;top:50%;transform:translate(-50%,-52%);font-style:normal;font-size:34px;color:#7a5440;line-height:1;text-shadow:0 2px 0 #1c0e08;-webkit-text-stroke:1.5px #1c0e08}
 .bar em.on{color:var(--gold);text-shadow:0 0 8px #ffc14599}
-#score{font-weight:600;min-width:70px;text-align:right;white-space:nowrap}
+#score{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-size:14px;font-weight:700;line-height:1;color:#fff;text-shadow:0 1px 2px #000c;font-variant-numeric:tabular-nums;pointer-events:none}
 .tray{background:linear-gradient(160deg,#ddcbb2,#b39a7e 45%,#9c8268);padding:9px;border-radius:20px;box-shadow:inset 0 2px 0 #f0e2cd,inset 0 -3px 0 #7d654f,0 8px 0 #1c0e08,0 18px 30px #0007;width:100%;width:min(100%,max(300px,calc(100dvh - 310px)));margin:0 auto}
 .board::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;box-shadow:inset 0 3px 10px #5a3a1f55}
 .board{position:relative;aspect-ratio:1;overflow:hidden;border-radius:12px;background:conic-gradient(#f7e9d2 25%,#ecd5b0 0 50%,#f7e9d2 0 75%,#ecd5b0 0) 0 0/25% 25%;touch-action:none}
@@ -390,7 +391,7 @@ body[data-th="6"]{--bg:#1e1916;background-color:#1e1916;background-image:repeati
 @keyframes bump{40%{transform:scale(1.15)}}
 .moves.low{background:var(--pink);color:#fff;animation:beat 1s infinite}
 @keyframes beat{50%{transform:scale(1.08)}}
-.bar em{transition:color .3s,transform .3s}.bar em.on{transform:translate(-50%,-52%) scale(1.25)}
+.bar em{transition:color .3s,transform .3s}.bar em.on{transform:translate(-50%,-52%) scale(1.15)}
 .tray{transition:box-shadow .4s}
 .tray.hot{box-shadow:inset 0 2px 0 #d8c3a8,0 8px 0 #1c0e08,0 0 34px 6px #ff8a3d88}
 </style>
@@ -402,7 +403,7 @@ body[data-th="6"]{--bg:#1e1916;background-color:#1e1916;background-image:repeati
 </div>
 <div class="tutbox" id="tutBox"><div class="tuth"><b id="tutT"></b><span id="tutN"></span></div><p id="tutX"></p><button class="btn hidden" id="tutGo">Siguiente</button></div>
 <div class="goals" id="goals"></div>
-<div class="score"><div class="bar" id="bar"><i id="fill"></i><em>★</em><em>★</em><em>★</em></div><span id="score">0</span></div>
+<div class="score"><div class="bar" id="bar"><i id="fill"></i><span id="score">0</span><em>★</em><em>★</em><em>★</em></div></div>
 <div class="tray" id="tray"><div class="board" id="board"><div id="cursor"></div><div id="finger" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#fff" fill-opacity=".9" stroke="#ff6f91" stroke-width="4"/><circle cx="20" cy="20" r="5" fill="#ff6f91"/></svg></div><canvas id="fxc"></canvas><div id="toast"></div></div></div>
 <div class="boosts">
 <button class="bo" data-b="spoon" aria-label="Cuchara: quita una pieza"><svg id="ico-spoon" viewBox="0 0 48 48"><ellipse cx="16" cy="15" rx="9" ry="12" transform="rotate(-40 16 15)" fill="#e0a868" stroke="#8a5a2b" stroke-width="2.5"/><path d="M23 22l18 18" stroke="#c58a4f" stroke-width="5" stroke-linecap="round"/></svg><i>2</i></button>
@@ -449,7 +450,7 @@ body[data-th="6"]{--bg:#1e1916;background-color:#1e1916;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.2</p>
+<p class="sub ver">Juego interno del equipo · versión 3.3</p>
 </div>
 </div>
 </div>
@@ -794,8 +795,11 @@ function goalText(){
 function hud(){
  if(L&&L.tut){$('moves').textContent='∞';$('moves').parentElement.classList.remove('low');document.querySelectorAll('.bo').forEach(btn=>{const b=btn.dataset.b;btn.querySelector('i').textContent=avail(b);btn.disabled=!(avail(b)>0);btn.classList.toggle('on',mode===b)});$('tip').textContent=mode==='spoon'?'Toca la pieza marcada':mode==='roll'?'Toca una pieza de la fila marcada':'';return}
  $('moves').textContent=moves;$('score').textContent=fmt(score);
- const top=L.stars[2];$('fill').style.width=Math.min(100,score/top*100)+'%';
- document.querySelectorAll('#bar em').forEach((e,i)=>{e.style.left=Math.min(96,L.stars[i]/top*100)+'%';e.classList.toggle('on',score>=L.stars[i])});
+ // estrellas repartidas a partes iguales; el relleno avanza por tramos hasta cada una
+ const SP=[31.3,62.6,94],st=L.stars;let fr;
+ if(score<st[0])fr=score/st[0]*SP[0];else if(score<st[1])fr=SP[0]+(score-st[0])/(st[1]-st[0])*(SP[1]-SP[0]);else if(score<st[2])fr=SP[1]+(score-st[1])/(st[2]-st[1])*(SP[2]-SP[1]);else fr=100;
+ $('fill').style.width=Math.min(100,fr)+'%';
+ document.querySelectorAll('#bar em').forEach((e,i)=>{e.style.left=SP[i]+'%';e.classList.toggle('on',score>=st[i])});
  const vals=Object.keys(goals.collect).map(t=>goals.collect[t]).concat(L.ice?[iceLeft()]:[]);
  $('goals').innerHTML=goalChips();
  if(!L.weekly){const ch=$('goals').children;vals.forEach((v,i)=>{if(prevG[i]!==undefined&&prevG[i]!==v&&ch[i])ch[i].classList.add('bump')})}prevG=vals;
@@ -1401,7 +1405,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.2';
+const APP_V='3.3';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
