@@ -47,7 +47,6 @@ body[data-th="3"]{--bg:#2d1b15;background-color:#2d1b15;background-image:linear-
 body[data-th="4"]{--bg:#232120;background-color:#232120;background-image:radial-gradient(circle at 30% 40%,#ffffff0c 1px,transparent 1.6px),radial-gradient(circle at 70% 80%,#ffffff09 1px,transparent 1.6px),radial-gradient(circle at 50% 10%,#00000030 2px,transparent 3px);background-size:23px 23px,37px 37px,53px 53px}
 body[data-th="5"]{--bg:#25201d;background-color:#25201d;background-image:linear-gradient(115deg,transparent 40%,#ffffff07 42%,transparent 46%),linear-gradient(35deg,transparent 55%,#ffffff06 57%,transparent 60%),linear-gradient(160deg,transparent 20%,#ffffff05 22%,transparent 25%);background-size:420px 420px,300px 300px,520px 520px}
 body[data-th="6"]{--bg:#1e1916;background-color:#1e1916;background-image:repeating-linear-gradient(45deg,#ffc14512 0 1px,transparent 1px 30px),repeating-linear-gradient(-45deg,#ffc14512 0 1px,transparent 1px 30px);background-size:auto}
-.maptruck{position:absolute;width:74px;margin-left:-37px;z-index:2;pointer-events:none;filter:drop-shadow(0 4px 3px #0007);animation:bob 2.6s ease-in-out infinite}
 .levels .lv{z-index:1}
 </style>
 </head>
@@ -89,12 +88,12 @@ body[data-th="6"]{--bg:#1e1916;background-color:#1e1916;background-image:repeati
 .chap{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:1;white-space:nowrap;background:linear-gradient(135deg,#ff6f91,#ff9a5a);color:#2e1208;font-weight:700;font-size:16px;padding:6px 18px;border-radius:99px;box-shadow:0 4px 0 #1c0e08}
 .chap small{font-weight:500;opacity:.75;margin-left:6px}
 .levels svg.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.lv{position:absolute;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;border:4px solid #fff3;background:radial-gradient(circle at 35% 30%,#ff9bb3,var(--pink) 55%,#d9456b);box-shadow:0 6px 0 #a3304f,0 10px 18px #0006;font-size:25px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;transition:transform .15s}
+.lv{position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;border:4px solid #fff3;background:radial-gradient(circle at 35% 30%,#ff9bb3,var(--pink) 55%,#d9456b);box-shadow:0 6px 0 #a3304f,0 10px 18px #0006;font-size:25px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;transition:transform .15s}
 .lv:active{transform:scale(.94)}
 .lv .st{font-size:11px;letter-spacing:1px;margin-top:4px}
 .lv.done{background:radial-gradient(circle at 35% 30%,#ffe7a3,var(--gold) 55%,#e39a1a);color:#3b2210;box-shadow:0 6px 0 #a8730f,0 10px 18px #0006}
 .lv:disabled{background:#4d2f21;box-shadow:0 6px 0 #24130b;color:#8d6e5a;cursor:default;border-color:#ffffff10}
-.lv .deco{position:absolute;width:40px;height:40px;top:50%;margin-top:-20px;pointer-events:none;animation:bob 3.4s ease-in-out infinite}
+.lv .deco{position:absolute;width:34px;height:34px;top:50%;margin-top:-17px;pointer-events:none;animation:bob 3.4s ease-in-out infinite}
 .how{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .how li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:8px 12px 8px 8px}
 .how b{color:var(--gold);font-weight:600}
@@ -426,7 +425,7 @@ body[data-th="6"]{--bg:#1e1916;background-color:#1e1916;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 2.7</p>
+<p class="sub ver">Juego interno del equipo · versión 2.8</p>
 </div>
 </div>
 </div>
@@ -455,7 +454,7 @@ body[data-th="6"]{--bg:#1e1916;background-color:#1e1916;background-image:repeati
 </g>
 </g>
 </svg></div><p class="tk-skip">Toca para continuar</p></div>
-<div id="truckL" class="truckL hidden" aria-hidden="true"><div class="road"></div><div class="tk" id="tk"><div class="tk-in"><img class="tk-img" src="img/camion.png" alt="" width="360" height="264" decoding="async"><i class="puff"></i><i class="puff p2"></i></div></div><p class="tk-skip">Toca para saltar</p></div>
+<div id="truckL" class="truckL hidden" aria-hidden="true"><div class="tk" id="tk"><div class="tk-in"><img class="tk-img" src="img/camion.png" alt="" width="360" height="264" decoding="async"><i class="puff"></i><i class="puff p2"></i></div></div><p class="tk-skip">Toca para saltar</p></div>
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
 <style>
 .modal{position:fixed;inset:0;background:#120804cc;display:grid;place-items:center;z-index:20;padding:20px}
@@ -1235,48 +1234,23 @@ function startTutorial(){
 $('tutGo').onclick=()=>{if(ti>=TUT.length-2)tutLoad(TUT.length-1);else tutLoad(ti+1)};
 $('tutBtn').onclick=startTutorial;
 // ---------- Mapa: ruta de reparto ----------
-const GAP=104,CH=80,ly=i=>235+i*GAP+Math.floor(i/10)*CH;
+const GAP=78,CH=62,ly=i=>118+i*GAP+Math.floor(i/10)*CH;
 const lx=i=>Math.max(16,Math.min(84,50+27*Math.sin(i*.82+.6)+9*Math.sin(i*2.07+1.3)));
 const PN=i=>prog.round*LEVELS.length+i+1;            // número de pedido continuo entre vueltas
 const CN=k=>prog.round*CHAPTERS.length+k+1;          // número de capítulo continuo
 const XS={length:0};
 const hrand=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 function deco(i){const L=lv(i);if(L.collect)return sym(+Object.keys(L.collect)[0]);if(L.target)return sym(6);return '<svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="16" fill="#cdeeff" stroke="#fff" stroke-width="6"/><path d="M30 40l40 20M38 66l24-32" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>'}
-// Paisaje sobrio por capítulo
-const SCN=[
- (x,y,v)=>v<.5?`<g transform="translate(${x} ${y})"><rect x="-16" y="-8" width="32" height="22" fill="#a8927a" stroke="#4a3a2e" stroke-width="2"/><path d="M-20-8 0-24 20-8z" fill="#7a5a48" stroke="#4a3a2e" stroke-width="2" stroke-linejoin="round"/><rect x="-4" y="2" width="8" height="12" fill="#5a4436"/></g>`:`<g transform="translate(${x} ${y})"><rect x="-3" y="0" width="6" height="15" rx="2" fill="#6b4e3a" stroke="#3d2c20" stroke-width="1.5"/><circle cx="0" cy="-8" r="13" fill="#5c6a4c" stroke="#3d4733" stroke-width="2"/><circle cx="-6" cy="-2" r="8" fill="#55623f" stroke="#3d4733" stroke-width="2"/><circle cx="7" cy="-3" r="7" fill="#617050" stroke="#3d4733" stroke-width="2"/><circle cx="-3" cy="-13" r="3.5" fill="#7d8a66"/></g>`,
- (x,y,v)=>v<.5?`<g transform="translate(${x} ${y})" stroke="#8a7646" stroke-width="2.5" stroke-linecap="round">${[-14,-7,0,7,14].map(d=>`<path d="M${d} 12V-6"/><ellipse cx="${d}" cy="-9" rx="2.6" ry="5" fill="#a8925c"/>`).join('')}</g>`:`<g transform="translate(${x} ${y})"><rect x="-18" y="-6" width="36" height="20" fill="#9a7f66" stroke="#4a3a2e" stroke-width="2"/><path d="M-22-6 0-22 22-6z" fill="#8a4f3e" stroke="#4a3a2e" stroke-width="2" stroke-linejoin="round"/></g>`,
- (x,y,v)=>`<g transform="translate(${x} ${y})"><rect x="-2.5" y="6" width="5" height="9" fill="#5e4636"/><path d="M0-22 12-2H6L14 10H-14L-6-2H-12z" fill="#4c5a45" stroke="#33402f" stroke-width="2" stroke-linejoin="round"/></g>`,
- (x,y,v)=>v<.5?`<g transform="translate(${x} ${y})"><rect x="-18" y="-16" width="36" height="30" fill="#b3a08c" stroke="#4a3a2e" stroke-width="2"/><path d="M-20-16h40v8h-40z" fill="#a8706e"/><path d="M-12-16v8M-4-16v8M4-16v8M12-16v8" stroke="#d9c7b5" stroke-width="3"/><rect x="-12" y="0" width="10" height="14" fill="#5a4436"/><rect x="2" y="0" width="10" height="8" fill="#c9b48a"/></g>`:`<g transform="translate(${x} ${y})"><path d="M0 14V-14" stroke="#4a3a2e" stroke-width="3"/><circle cx="0" cy="-16" r="5" fill="#d9c08a" stroke="#4a3a2e" stroke-width="2"/></g>`,
- (x,y,v)=>{const h=30+Math.round(v*24);return `<g transform="translate(${x} ${y})"><rect x="-14" y="${14-h}" width="28" height="${h}" fill="#7a7068" stroke="#3d3632" stroke-width="2"/>${Array.from({length:Math.floor(h/10)},(_,r)=>`<rect x="-9" y="${18-h+r*10}" width="6" height="5" fill="#c9b48a" opacity=".7"/><rect x="3" y="${18-h+r*10}" width="6" height="5" fill="#c9b48a" opacity=".55"/>`).join('')}</g>`}
-];
 function drawTrail(){
  const el=$('levels'),W=el.clientWidth,sv=el.querySelector('svg.trail');if(!W||!sv)return;
- const n=LEVELS.length,pts=[[W*lx(0)/100,ly(0)-170],...LEVELS.map((_,i)=>[W*lx(i)/100,ly(i)]),[W*lx(n-1)/100,ly(n-1)+80]];
+ const n=LEVELS.length,pts=[[W*lx(0)/100,ly(0)],...LEVELS.map((_,i)=>[W*lx(i)/100,ly(i)])];
  const path=(a,b)=>{let d=`M${pts[a][0].toFixed(1)} ${pts[a][1].toFixed(1)}`;
   for(let i=a;i<b;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
    d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}return d};
  const all=path(0,pts.length-1);
  let nx=LEVELS.findIndex((_,i)=>!(prog.stars[i]>0));if(nx<0)nx=n-1;
- let scen='';
- for(let i=0;i<n;i++){
-  const x=lx(i),ch=Math.floor(i/10);
-  for(let k=0;k<2;k++){
-   const v=hrand(i,k),side=(x<50?1:-1)*(k?-1:1),sx=x+side*(30+v*10);
-   if(sx<5||sx>95)continue;
-   const yy=ly(i)+(k?46:-24)+(v-.5)*20;
-   if(Math.abs(sx-lx(i+ (k?1:0)))<22)continue;
-   scen+=SCN[ch%SCN.length](W*sx/100,yy,v);
-  }
- }
- const bk=`<g transform="translate(${pts[0][0]} ${pts[0][1]+18})"><rect x="-30" y="-26" width="60" height="40" rx="4" fill="#c9b49a" stroke="#4a3a2e" stroke-width="2.5"/><path d="M-36-26h72l-6-14h-60z" fill="#a8706e" stroke="#4a3a2e" stroke-width="2.5" stroke-linejoin="round"/><path d="M-26-40v14M-14-40v14M-2-40v14M10-40v14M22-40v14" stroke="#e9d9c4" stroke-width="4"/><rect x="-8" y="-6" width="16" height="20" fill="#5a4436"/><text x="0" y="-12" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="9" font-weight="700" fill="#4a2a18">OBRADOR</text></g>`;
- sv.innerHTML=`<g opacity=".95">${scen}</g>${bk}
-<path d="${all}" stroke="#120804" stroke-opacity=".55" stroke-width="46" fill="none" stroke-linecap="round" transform="translate(0 4)"/>
-<path d="${all}" stroke="#7d7066" stroke-width="42" fill="none" stroke-linecap="round"/>
-<path d="${all}" stroke="#4b423c" stroke-width="35" fill="none" stroke-linecap="round"/>
-<path d="${all}" stroke="#f3e6cf" stroke-opacity=".55" stroke-width="3" stroke-dasharray="14 13" fill="none"/>
-<path d="${path(0,nx+1)}" stroke="#ffc145" stroke-width="7" fill="none" stroke-linecap="round" stroke-opacity=".9" style="filter:drop-shadow(0 0 6px #ffc145aa)"/>`;
- const t=el.querySelector('.maptruck');if(t){t.style.left=lx(nx)+'%';t.style.top=(ly(nx)-104)+'px'}
+ sv.innerHTML=`<path d="${all}" stroke="#ffc145" stroke-opacity=".28" stroke-width="5" stroke-dasharray="2 11" fill="none" stroke-linecap="round"/>
+<path d="${path(0,nx+1)}" stroke="#ffc145" stroke-width="6" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 6px #ffc145aa)"/>`;
 }
 const tro=new ResizeObserver(drawTrail);tro.observe($('levels'));
 function renderMap(){
@@ -1287,8 +1261,8 @@ function renderMap(){
  const left=MAXT-prog.tries;$('wkTries').textContent=left+' de '+MAXT;$('wkDots').innerHTML=Array.from({length:MAXT},(_,i)=>`<i class="${i<prog.tries?'used':''}"></i>`).join('');
  $('playWeek').disabled=left<=0;$('playWeek').textContent=left>0?'Jugar reto':'Vuelve mañana';
  const nx=LEVELS.findIndex((_,i)=>!prog.stars[i]&&(i===0||prog.stars[i-1]>0));
- const lv=$('levels');lv.style.height=(ly(LEVELS.length-1)+110)+'px';
- lv.innerHTML='<svg class="trail" aria-hidden="true"></svg>'+CHAPTERS.map((n,k)=>`<div class="chap" style="top:${ly(k*10)-84}px">${n}<small>${PN(k*10)}–${PN(k*10+9)}</small></div>`).join('')+'<img class="maptruck" src="img/camion.png" alt="">'+LEVELS.map((_,i)=>{const s=prog.stars[i],open=i===0||prog.stars[i-1]>0,x=lx(i),side=x>50?'right:calc(100% + 12px)':'left:calc(100% + 12px)';
+ const lv=$('levels');lv.style.height=(ly(LEVELS.length-1)+60)+'px';
+ lv.innerHTML='<svg class="trail" aria-hidden="true"></svg>'+CHAPTERS.map((n,k)=>`<div class="chap" style="top:${ly(k*10)-70}px">${n}<small>${PN(k*10)}–${PN(k*10+9)}</small></div>`).join('')+LEVELS.map((_,i)=>{const s=prog.stars[i],open=i===0||prog.stars[i-1]>0,x=lx(i),side=x>50?'right:calc(100% + 12px)':'left:calc(100% + 12px)';
   return `<button class="lv${s?' done':''}${i===nx?' next':''}" style="left:${x}%;top:${ly(i)}px" data-i="${i}" ${open?'':'disabled'} aria-label="Pedido ${PN(i)}">${PN(i)}<span class="st">${open?'★'.repeat(s)+'☆'.repeat(3-s):'···'}</span><span class="deco" style="${side};animation-delay:-${i*.4}s;opacity:${open?1:.35}">${deco(i)}</span></button>`}).join('');
  drawTrail();
 }
@@ -1417,7 +1391,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='2.7';
+const APP_V='2.8';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
