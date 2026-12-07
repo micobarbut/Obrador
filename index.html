@@ -215,61 +215,69 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 .rank .val{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rank .empty{display:block;grid-column:1/-1;color:var(--mute);text-align:center}
 .sec,.weekly{scroll-margin-top:calc(env(safe-area-inset-top) + 12px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 14px}
+.logo{margin:0;font-size:clamp(30px,9vw,40px);line-height:1;font-weight:700;color:var(--gold);text-shadow:0 3px 0 #1c0e08}
+.chips{display:flex;align-items:center;gap:6px}
+.chip{display:flex;align-items:center;gap:5px;min-height:40px;border:0;border-radius:99px;background:var(--card);padding:4px 12px 4px 6px;font-size:14px;font-weight:600;box-shadow:0 3px 0 #1c0e08;max-width:150px}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip b{color:var(--gold);font-size:16px}
+.chip .ci{width:28px;height:28px;flex:none}
+@media(max-width:400px){#chipRank span{display:none}#chipRank{padding:4px 6px}}
+.banner{width:100%;margin:0 0 12px;border:0;border-radius:16px;padding:12px 16px;min-height:50px;background:linear-gradient(135deg,#ffd76a,#e9a530);color:#3b2210;font-weight:700;font-size:16px;box-shadow:0 4px 0 #7a4a08}
+.next{position:relative;display:grid;grid-template-columns:92px 1fr;gap:6px 14px;align-items:center;padding:16px;border-radius:24px;background:linear-gradient(140deg,#ff7a95,#ff9a5a 60%,#ffc145);color:#2e1208;box-shadow:0 8px 0 #1c0e08,0 16px 30px #0006;overflow:hidden}
+.next::before{content:'';position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:#fff3}
+.next-ic{width:92px;height:92px;border-radius:22px;background:#fff6;display:grid;place-items:center;box-shadow:inset 0 2px 0 #fff8}
+.next-ic svg{width:84%;height:84%;animation:bob 3s ease-in-out infinite}
+.next-tx{display:flex;flex-direction:column;line-height:1.15;position:relative}
+.next-tx small{font-size:13px;font-weight:600;opacity:.75}.next-tx b{font-size:30px;font-weight:700}.next-tx span{font-size:15px;font-weight:500;margin-top:3px}
+.next-go{grid-column:1/-1;min-height:54px;font-size:20px;background:#2e1910;color:var(--gold);box-shadow:0 4px 0 #120804;margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 6px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px 10px;border:0;border-radius:18px;background:var(--card);box-shadow:0 4px 0 #1c0e08;text-align:center;min-height:118px}
+.tile:active,.chip:active{transform:translateY(2px)}
+.tile b{font-size:15px;font-weight:600;line-height:1.1}.tile small{font-size:13px;color:var(--mute);line-height:1.2}
+.ti{width:48px;height:48px;border-radius:14px;display:grid;place-items:center}.ti svg{width:36px;height:36px}
+.t1{background:#ff6f9133}.t2{background:#ffc14533}.t3{background:#5ad1ff26}
+.tutlink{display:block;width:100%;margin:10px 0 0;background:none;border:2px dashed var(--line);border-radius:14px;min-height:46px;color:var(--gold);font-weight:600;font-size:15px}
+.secH{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 6px}.secH h2{margin:0;font-size:22px;font-weight:600}.secH span{color:var(--mute);font-size:15px}
+.sheet{position:fixed;inset:0;z-index:18;background:#120804b8;display:flex;align-items:flex-end;justify-content:center}
+.sheet-card{width:100%;max-width:560px;max-height:88dvh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:16px 16px max(24px,calc(env(safe-area-inset-bottom) + 16px));box-shadow:0 -10px 30px #0008;animation:sheetup .32s cubic-bezier(.2,.9,.3,1)}
+@keyframes sheetup{from{transform:translateY(100%)}}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.sheet-h h2{margin:0;font-size:24px;color:var(--gold)}
+.view{display:none}.view.on{display:block}
+.sheet .weekly{margin:0}
+.wallet.big{display:inline-flex;font-size:16px;padding:8px 18px 8px 12px;margin-bottom:6px}.wallet.big b{font-size:26px}.wallet.big .wh{width:28px;height:28px}
+.setlist{display:grid;gap:8px;margin-top:12px}
+.setlist button{min-height:50px;border:0;border-radius:14px;background:var(--card);text-align:left;padding:0 16px;font-size:16px;font-weight:500}
+.ver{margin-top:14px;text-align:center}
+.sheet .vitrina{margin:0 0 10px}
 .copy{margin:22px 0 0;text-align:center;font-size:13px;color:var(--mute);opacity:.8;letter-spacing:.3px}
 .foot{color:var(--mute);font-size:14px;margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .foot button{background:none;border:2px solid var(--line);border-radius:99px;padding:8px 14px;min-height:44px;font-size:14px}
 </style>
-<header class="hero">
-<h1>Obrador</h1>
-<p>Junta tres o más productos iguales, completa el pedido del día y saca la hornada antes de quedarte sin movimientos.</p>
-<div class="vitrina"><div class="rk"><small>Tu rango</small><b id="rankName">Aprendiz</b><span id="roundLbl">Vuelta 1</span></div><div class="shelf" id="shelf"></div><button class="btn hidden" id="newRound">Empezar nueva vuelta</button></div>
-<button class="btn ghost tutbtn" id="tutBtn">¿Cómo se juega? Ver tutorial</button>
-<div class="install hidden" id="install"><button class="btn hidden" id="instBtn">Instalar en el móvil</button><p id="instHint"></p></div>
-<div class="showcase">
-<div><svg viewBox="0 0 100 100"><use href="#p0"/></svg>Croissant</div>
-<div><svg viewBox="0 0 100 100"><use href="#p1"/></svg>Cookie</div>
-<div><svg viewBox="0 0 100 100"><use href="#p2"/></svg>Muffin</div>
-<div><svg viewBox="0 0 100 100"><use href="#p3"/></svg>Barra</div>
-<div><svg viewBox="0 0 100 100"><use href="#p4"/></svg>Napolitana</div>
-<div><svg viewBox="0 0 100 100"><use href="#p5"/></svg>Dónut</div>
+<header class="top">
+<h1 class="logo">Obrador</h1>
+<div class="chips">
+<button class="chip" id="chipRank" aria-label="Tu rango y productos de oro"><svg class="ci goldf" viewBox="0 0 100 100" aria-hidden="true"><use href="#p0"/></svg><span id="rankChip">Aprendiz</span></button>
+<button class="chip" id="chipWheat" aria-label="Espigas: abrir la tienda"><svg class="wh" viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg><b id="wheatTop">0</b></button>
+<button class="ico" id="openSet" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="#fff4e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div>
 </header>
-<section class="weekly">
-<div><h2>Reto del día</h2>
-<p>Un tablero nuevo cada día, el mismo para todo el equipo. 20 movimientos y 3 intentos: gana quien más puntos haga. Se renueva a medianoche.</p>
-<p class="wk"><span id="wkLabel">Hoy</span> · Tu mejor: <b id="wkBest">—</b></p>
-<p class="wk">Intentos hoy: <span id="wkTries">3 de 3</span><span class="dots" id="wkDots"></span></p></div>
-<button class="btn" id="playWeek">Jugar reto</button>
+<div class="install hidden" id="install"><button class="btn hidden" id="instBtn">Instalar en el móvil</button><p id="instHint"></p></div>
+<button class="banner hidden" id="newRoundHome"></button>
+<section class="next">
+<div class="next-ic" id="nextIc"></div>
+<div class="next-tx"><small id="nextChap">Capítulo 1 · El obrador</small><b id="nextName">Pedido 1</b><span id="nextGoal"></span></div>
+<button class="btn next-go" id="nextGo">Jugar</button>
 </section>
-<section class="shop sec">
-<div class="shop-h"><h2>Tienda del obrador</h2><div class="wallet"><svg class="wh" viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg><b id="wheat">0</b><span>espigas</span></div></div>
-<p class="sub">Gana espigas completando pedidos (cuantas más estrellas, más espigas) y jugando el reto del día. Los objetos comprados se usan en los pedidos, no en el reto.</p>
-<div class="items" id="shopItems"></div>
-</section>
+<div class="tiles">
+<button class="tile" data-sheet="reto"><span class="ti t1"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#p6"/></svg></span><b>Reto del día</b><small id="tReto">3 intentos</small></button>
+<button class="tile" data-sheet="tienda"><span class="ti t2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg></span><b>Tienda</b><small id="tShop">0 espigas</small></button>
+<button class="tile" data-sheet="ranking"><span class="ti t3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V14h5v7M9.5 21V9h5v12M16 21v-9h5v9" fill="#ffc145" stroke="#7a4a08" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 2.8l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="#fff6c8"/></svg></span><b>Ranking</b><small id="tRank">Hoy</small></button>
+</div>
+<button class="tutlink hidden" id="tutBtn">¿Primera vez? Aprende a jugar en 2 minutos</button>
 <section class="sec">
-<h2>Clasificación</h2>
-<p class="who">Juegas como <b id="meName">sin nombre</b><button id="chgName">Cambiar nombre</button><button id="recover">Recuperar jugador</button></p>
-<p class="code" id="meCode" hidden></p>
-<div class="tabs" role="tablist"><button class="on" data-tab="week" role="tab">Hoy</button><button data-tab="all" role="tab">General</button></div>
-<ol class="rank" id="rank"><li><span class="empty">Cargando clasificación…</span></li></ol>
-<p class="sub" id="rankNote" style="margin-top:10px">Tu nombre y tus puntuaciones los ve todo el equipo. El progreso se guarda en este dispositivo.</p>
-</section>
-<section class="sec">
-<h2>Pedidos del día</h2>
-<p class="sub" id="total">0 de 30 estrellas</p>
+<div class="secH"><h2>Pedidos</h2><span id="total">0 de 150 ★</span></div>
 <div class="levels" id="levels"></div>
 </section>
-<section class="sec">
-<h2>Piezas especiales</h2>
-<ul class="how">
-<li><div class="mini s-h"><svg viewBox="0 0 100 100"><use href="#p1"/></svg></div><span><b>Rodillo</b> · junta 4 en línea. Al explotar limpia toda la fila o la columna.</span></li>
-<li><div class="mini s-b"><svg viewBox="0 0 100 100"><use href="#p5"/></svg></div><span><b>Horno</b> · junta 5 en L o en T. Explota y se lleva todo lo que tiene alrededor.</span></li>
-<li><div class="mini"><svg viewBox="0 0 100 100"><use href="#p6"/></svg></div><span><b>Bandeja arcoíris</b> · junta 5 en línea. Cámbiala por una pieza y se lleva todas las de ese tipo.</span></li>
-<li><div class="mini" style="background:#d7f0ff"><svg viewBox="0 0 100 100"><use href="#p0"/></svg></div><span><b>Masa congelada</b> · haz combinaciones encima para descongelarla. Algunas casillas necesitan dos golpes.</span></li>
-</ul>
-<p class="sub" style="margin-top:12px">Truco: cambia dos piezas especiales entre sí para hacer un combo mucho más fuerte.</p>
-</section>
-<p class="foot"><span>Juego interno del equipo · versión 2.3</span><span class="opts"><button id="optSnd">Sonido: sí</button><button id="optVib">Vibración: sí</button><button id="reset">Reiniciar progreso</button></span></p>
 <p class="copy">© <span class="yr">2026</span> Mono Barbudo Creations</p>
 </main>
 
@@ -375,6 +383,46 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 <p class="copy">© <span class="yr">2026</span> Mono Barbudo Creations</p>
 </main>
 
+<div id="sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+<div class="sheet-card">
+<div class="sheet-h"><h2 id="sheetT"></h2><button class="ico" id="sheetX" aria-label="Cerrar"><svg viewBox="0 0 24 24" stroke="#fff4e4" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="view" data-view="reto">
+<div class="weekly">
+<div><p>Un tablero nuevo cada día, el mismo para todo el equipo. 20 movimientos y 3 intentos: gana quien más puntos haga.</p>
+<p class="wk"><span id="wkLabel">Hoy</span> · Tu mejor: <b id="wkBest">—</b></p>
+<p class="wk">Intentos hoy: <span id="wkTries">3 de 3</span><span class="dots" id="wkDots"></span></p></div>
+<button class="btn" id="playWeek">Jugar reto</button>
+</div>
+</div>
+<div class="view" data-view="tienda">
+<div class="wallet big"><svg class="wh" viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg><b id="wheat">0</b><span>espigas</span></div>
+<p class="sub">Gana espigas completando pedidos y jugando el reto del día. Los objetos se usan en los pedidos, no en el reto.</p>
+<div class="items" id="shopItems"></div>
+</div>
+<div class="view" data-view="ranking">
+<div class="tabs" role="tablist"><button class="on" data-tab="week" role="tab">Hoy</button><button data-tab="all" role="tab">General</button></div>
+<ol class="rank" id="rank"><li><span class="empty">Cargando clasificación…</span></li></ol>
+<p class="sub" id="rankNote" style="margin-top:10px">Tu nombre y tus puntuaciones los ve todo el equipo.</p>
+</div>
+<div class="view" data-view="rango">
+<div class="vitrina"><div class="rk"><small>Tu rango</small><b id="rankName">Aprendiz</b><span id="roundLbl">Vuelta 1</span></div><div class="shelf" id="shelf"></div><button class="btn hidden" id="newRound">Empezar nueva vuelta</button></div>
+<p class="sub">Termina el pedido 50 para ganar un producto de oro y subir de rango. Con los seis serás MAESTRO OBRADOR.</p>
+</div>
+<div class="view" data-view="ajustes">
+<p class="who">Juegas como <b id="meName">sin nombre</b></p>
+<p class="code" id="meCode" hidden></p>
+<div class="setlist">
+<button id="chgName">Cambiar nombre</button>
+<button id="recover">Recuperar jugador en este móvil</button>
+<button id="tutBtn2">Ver el tutorial</button>
+<button id="optSnd">Sonido: sí</button>
+<button id="optVib">Vibración: sí</button>
+<button id="reset">Reiniciar progreso</button>
+</div>
+<p class="sub ver">Juego interno del equipo · versión 2.4</p>
+</div>
+</div>
+</div>
 <div id="goldL" class="goldL hidden" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="rays"></div><div class="gstage"><div class="gitem" id="gItem"></div><h2 id="gTitle"></h2><p id="gSub"></p><div class="gshelf" id="gShelf"></div><div class="grank" id="gRank"></div><p class="gnote">La nueva vuelta empieza en el pedido 1 y es un poco más difícil.</p><div class="row"><button class="btn" id="gGo">Empezar nueva vuelta</button><button class="btn ghost" id="gLater">Más tarde</button></div></div></div>
 <div id="angryL" class="angryL hidden" aria-hidden="true"><div class="bubble" id="angryB"></div><div class="baker" id="baker"><svg viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bkS" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffe1c4"/><stop offset="1" stop-color="#eeaa80"/></radialGradient><linearGradient id="bkW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6ddd0"/></linearGradient></defs>
 <g class="b-all">
@@ -756,19 +804,24 @@ const saveOpt=()=>{try{localStorage.setItem('obrador-opts',JSON.stringify(OPT))}
 let AC=null,MG=null;
 function ac(){
  if(!OPT.snd)return null;
- if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.7;const cp=AC.createDynamicsCompressor();MG.connect(cp).connect(AC.destination)}catch(e){AC=null}}
- if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});
+ if(!AC||AC.state==='closed'){try{AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.7;const cp=AC.createDynamicsCompressor();MG.connect(cp).connect(AC.destination)}catch(e){AC=null}}
+ // Safari deja el audio «suspended» o «interrupted» al bloquear el móvil, cambiar de app o recibir una llamada
+ if(AC&&AC.state!=='running'){try{AC.resume().catch(()=>{})}catch(e){}}
  return AC;
 }
-document.addEventListener('pointerdown',()=>{ac()},{capture:true});
+// Safari solo desbloquea el audio con un toque completo: se intenta en cada gesto con un sonido mudo
+function unlockAudio(){const a=ac();if(!a)return;try{const b=a.createBuffer(1,1,22050),src=a.createBufferSource();src.buffer=b;src.connect(a.destination);src.start(0)}catch(e){}}
+['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running'){try{AC.resume().catch(()=>{})}catch(e){}}});
+window.addEventListener('pageshow',()=>{if(AC&&AC.state!=='running'){try{AC.resume().catch(()=>{})}catch(e){}}});
 function tone(f,d,o={}){
- const a=ac();if(!a)return;const t=a.currentTime+(o.at||0),os=a.createOscillator(),g=a.createGain();
+ const a=ac();if(!a||a.state!=='running')return;const t=a.currentTime+(o.at||0),os=a.createOscillator(),g=a.createGain();
  os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.v||.15,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
  os.connect(g).connect(MG);os.start(t);os.stop(t+d+.03);
 }
 function noise(d,o={}){
- const a=ac();if(!a)return;const t=a.currentTime+(o.at||0),n=Math.ceil(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);
+ const a=ac();if(!a||a.state!=='running')return;const t=a.currentTime+(o.at||0),n=Math.ceil(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);
  for(let i=0;i<n;i++)ch[i]=Math.random()*2-1;
  const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();src.buffer=b;f.type=o.type||'bandpass';f.frequency.setValueAtTime(o.f||1200,t);if(o.to)f.frequency.exponentialRampToValueAtTime(o.to,t+d);
  g.gain.setValueAtTime(o.v||.2,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(f).connect(g).connect(MG);src.start(t);src.stop(t+d+.02);
@@ -842,11 +895,9 @@ function show(id){$('map').classList.toggle('hidden',id!=='map');$('game').class
 function goMap(to){
  $('game').classList.remove('tut');board.querySelectorAll('.tmark').forEach(e=>e.remove());$('finger').style.display='none';
  closeModal();stopHint();busy=true;renderMap();show('map');
- if(to==='rank'){
-  tab='week';document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab==='week'));renderRank();
-  if(typeof loadRank==='function')loadRank();
-  setTimeout(()=>{const r=$('rank').closest('section');if(r)r.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})},120);
- }else setTimeout(()=>{const n=document.querySelector('.lv.next');if(n)n.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},120);
+ closeSheet();
+ if(to==='rank'){window.scrollTo(0,0);openSheet('ranking')}
+ else setTimeout(()=>{const n=document.querySelector('.lv.next');if(n)n.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},120);
 }
 function play(){closeModal();busy=false;armHint()}
 function begin(){
@@ -879,6 +930,7 @@ function weeklyModal(){
  {'m-again':()=>startLevel('w'),'m-map':()=>goMap('rank')});
 }
 function startLevel(i){
+ closeSheet();
  $('game').classList.remove('tut');board.querySelectorAll('.tmark').forEach(e=>e.remove());$('finger').style.display='none';
  const wk=i==='w';
  if(wk&&prog.tries>=MAXT){show('map');renderMap();busy=true;modal(`<h2>Sin intentos por hoy</h2><p>Has usado tus ${MAXT} intentos del reto. Mañana habrá un tablero nuevo y ${MAXT} intentos más${prog.weekBest?' y tu mejor marca ('+fmt(prog.weekBest)+') sigue en la clasificación':''}.</p><div class="row"><button class="btn" id="m-map">Ver clasificación</button></div>`,{'m-map':()=>goMap('rank')});return}
@@ -958,7 +1010,7 @@ const avail=b=>(boosts[b]||0)+(L&&(L.weekly||L.tut)?0:(prog.inv[b]||0));
 function use1(b){if(boosts[b]>0)boosts[b]--;else{prog.inv[b]=Math.max(0,(prog.inv[b]||0)-1);save();push()}}
 function earn(n){if(n<=0)return 0;prog.wheat=Math.min(100000,prog.wheat+n);save();return n}
 function renderShop(){
- $('wheat').textContent=fmt(prog.wheat);
+ $('wheat').textContent=fmt(prog.wheat);if($('wheatTop')){$('wheatTop').textContent=fmt(prog.wheat);$('tShop').textContent=fmt(prog.wheat)+' espigas'}
  $('shopItems').innerHTML=['spoon','roll','plus'].map(b=>`<div class="item"><div class="ic">${BICON[b]}</div><div class="tx"><b>${BNAME[b]}</b><span>${BDESC[b]}</span><small>Tienes ${prog.inv[b]||0}</small></div><button class="buy" data-buy="${b}" ${prog.wheat<PRICE[b]?'disabled':''} aria-label="Comprar ${BNAME[b]} por ${PRICE[b]} espigas">${WHEAT}${PRICE[b]}</button></div>`).join('');
 }
 function buy(b){
@@ -1017,6 +1069,43 @@ function lv(i){
  if(b.target){L.target=Math.ceil(b.target*(1+.03*d)/100)*100;L.stars=[L.target,...b.stars.slice(1).map(v=>Math.round(v*(1+.03*d)/100)*100)]}
  else L.stars=b.stars.slice();
  return L;
+}
+// ---------- Pantalla de inicio: tarjeta del siguiente pedido, accesos y paneles ----------
+const SHEETS={reto:'Reto del día',tienda:'Tienda del obrador',ranking:'Clasificación',rango:'Tu rango',ajustes:'Ajustes'};
+function openSheet(v){
+ $('sheetT').textContent=SHEETS[v]||'';document.querySelectorAll('#sheet .view').forEach(e=>e.classList.toggle('on',e.dataset.view===v));
+ $('sheet').classList.remove('hidden');$('sheet').querySelector('.sheet-card').scrollTop=0;
+ if(v==='tienda')renderShop();
+ if(v==='ranking'){tab='week';document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab==='week'));renderRank();if(typeof loadRank==='function')loadRank()}
+ if(v==='rango')renderVitrina();
+}
+function closeSheet(){$('sheet').classList.add('hidden')}
+$('sheetX').onclick=closeSheet;
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
+document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>openSheet(t.dataset.sheet));
+$('chipWheat').onclick=()=>openSheet('tienda');
+$('chipRank').onclick=()=>openSheet('rango');
+$('openSet').onclick=()=>openSheet('ajustes');
+$('tutBtn2').onclick=()=>{closeSheet();startTutorial()};
+$('newRoundHome').onclick=askNewRound;
+function shortGoal(L){
+ const p=[],c=L.collect||{};for(const t in c)p.push(c[t]+' '+NAMES[t]);
+ if(L.ice)p.push('descongela la masa');if(L.target)p.push('haz '+fmt(L.target)+' puntos');
+ const t=p.join(' y ');return t[0].toUpperCase()+t.slice(1)+' · '+L.moves+' movimientos';
+}
+function renderHome(){
+ let nx=LEVELS.findIndex((_,i)=>!prog.stars[i]&&(i===0||prog.stars[i-1]>0));if(nx<0)nx=LEVELS.length-1;
+ const L2=lv(nx);
+ $('nextIc').innerHTML=deco(nx);$('nextChap').textContent='Capítulo '+(Math.floor(nx/10)+1)+' · '+CHAPTERS[Math.floor(nx/10)];
+ $('nextName').textContent='Pedido '+(nx+1);$('nextGoal').textContent=shortGoal(L2);
+ $('nextGo').textContent=prog.stars[nx]?'Mejorar estrellas':'Jugar';$('nextGo').onclick=()=>startLevel(nx);
+ $('rankChip').textContent=rankName();$('wheatTop').textContent=fmt(prog.wheat);
+ const left=MAXT-prog.tries;$('tReto').textContent=left>0?(left===1?'1 intento hoy':left+' intentos hoy'):'Vuelve mañana';
+ $('tShop').textContent=fmt(prog.wheat)+' espigas';
+ const me=(weekDocs||[]).findIndex(d=>d.id===uid);$('tRank').textContent=me>=0?'Vas '+(me+1)+'.º hoy':'Hoy';
+ const p=pending();$('newRoundHome').classList.toggle('hidden',!p);
+ if(p)$('newRoundHome').textContent=prog.golds>=6&&prog.round>=prog.golds?'Empezar otra vuelta':'Nueva vuelta disponible: empieza como '+RANKS[Math.min(prog.golds,6)];
+ $('tutBtn').classList.toggle('hidden',!!prog.tutDone);
 }
 function renderVitrina(){
  $('rankName').textContent=rankName();
@@ -1131,7 +1220,7 @@ const tro=new ResizeObserver(drawTrail);tro.observe($('levels'));
 function renderMap(){
  renderVitrina();
  const tot=prog.stars.reduce((a,b)=>a+b,0);
- $('total').textContent=`${tot} de ${LEVELS.length*3} estrellas`;
+ $('total').textContent=`${tot} de ${LEVELS.length*3} ★`;renderHome();
  {const d=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});$('wkLabel').textContent=d[0].toUpperCase()+d.slice(1)}renderShop();$('wkBest').textContent=prog.weekBest?fmt(prog.weekBest)+' puntos':'sin jugar';
  const left=MAXT-prog.tries;$('wkTries').textContent=left+' de '+MAXT;$('wkDots').innerHTML=Array.from({length:MAXT},(_,i)=>`<i class="${i<prog.tries?'used':''}"></i>`).join('');
  $('playWeek').disabled=left<=0;$('playWeek').textContent=left>0?'Jugar reto':'Vuelve mañana';
@@ -1247,7 +1336,7 @@ async function loadRank(){
  const get=q=>fetch(SB.u+'/rest/v1/leaderboard?'+q,{headers:hdr()}).then(r=>{if(!r.ok)throw 0;return r.json()});
  try{
   const [w,a]=await Promise.all([get('select=id,name,week_best&week=eq.'+encodeURIComponent(WK)+'&week_best=gt.0&order=week_best.desc&limit=20'),get('select=id,name,total,total_stars,golds&rank=gt.0&order=rank.desc&limit=20')]);
-  weekDocs=Array.isArray(w)?w:[];allDocs=Array.isArray(a)?a:[];renderRank();
+  weekDocs=Array.isArray(w)?w:[];allDocs=Array.isArray(a)?a:[];renderRank();if(!$('map').classList.contains('hidden'))renderHome();
  }catch(e){if(weekDocs===null)rankMsg('No se puede conectar con la clasificación. Puedes seguir jugando.')}
 }
 function initOnline(){
@@ -1266,7 +1355,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='2.3';
+const APP_V='2.4';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
