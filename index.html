@@ -426,7 +426,7 @@ body[data-th="6"]{--bg:#1e1916;background-color:#1e1916;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 2.6</p>
+<p class="sub ver">Juego interno del equipo · versión 2.7</p>
 </div>
 </div>
 </div>
@@ -1068,8 +1068,26 @@ const RANKS=['Aprendiz','Ayudante de obrador','Oficial','Oficial de primera','En
 const rankName=()=>RANKS[Math.min(prog.golds,6)];
 const pending=()=>prog.golds>prog.round||(prog.golds>=6&&prog.stars[LEVELS.length-1]>0);
 // Cada vuelta: algo menos de movimientos y pedidos algo más grandes (tope a la 6.ª vuelta)
+const ICEPOOL=[[4,7,'...........................11......11...........................'],[10,12,'...................11.....1111....1111.....11...................'],[11,16,'..................1111....1111....1111....1111..................'],[13,16,'..................1111....1221....1221....1111..................'],[13,19,'...........11......11....111111..111111....11......11...........'],[13,15,'..................1111....1..1....1..1....1111..................'],[14,19,'...................22.....2222....2222.....22...................'],[15,20,'..................2222....2..2....2..2....2222..................'],[16,21,'..................2222....2222....2222....2222..................'],[17,22,'...........11.....1111...111111..111111...1111.....11...........'],[18,21,'........................1111111111111111........................'],[20,31,'...11......11......11......11......11......11......11......11...'],[21,31,'.........111111..111111..111111..111111..111111..111111.........'],[21,23,'.........1.1.1....1.1.1..1.1.1....1.1.1..1.1.1....1.1.1.........'],[22,29,'...........22......22....222222..222222....22......22...........'],[22,29,'..1111....1111....1111....1111....1111....1111....1111....1111..'],[23,32,'................11111111111111111111111111111111................'],[24,28,'.........111111..1....1..1....1..1....1..1....1..111111.........'],[25,30,'111111111111111111111111........................................'],[25,29,'.........111111..122221..122221..122221..122221..111111.........'],[28,33,'.........2.2.2....2.2.2..2.2.2....2.2.2..2.2.2....2.2.2.........'],[29,34,'........................2222222222222222........................'],[31,38,'.........2....2...2..2.....22......22.....2..2...2....2.........'],[35,44,'1111....1111....1111....1111....1111....1111....1111....1111....'],[42,47,'........................................111111111111111111111111']]; // patrones de hielo: movimientos que tarda el simulador en limpiarlos (p70 y p85)
+// Variación por vuelta: hielo de dificultad equivalente (±15 %), a veces en espejo, y otros productos pedidos
+function vary(b,i,d){
+ if(!d)return b;
+ const r=mb(hash('vuelta-'+d+'-pedido-'+i)),L={...b};
+ if(b.ice){
+  const key=b.ice.join(''),cur=ICEPOOL.find(p=>p[2]===key);
+  if(cur){const ok=(x,y)=>Math.abs(x-y)<=Math.max(1,y*.1),lay=x=>(x.includes('1')?1:0)+(x.includes('2')?2:0),c=ICEPOOL.filter(p=>p[2]!==key&&lay(p[2])===lay(key)&&ok(p[0],cur[0])&&ok(p[1],cur[1]));
+   // si no hay otro patrón igual de difícil, el mismo en espejo (dificultad idéntica)
+   let k=c.length&&r()<.75?c[Math.floor(r()*c.length)][2]:key;let rows=Array.from({length:8},(_,j)=>k.slice(j*8,j*8+8));
+   if(k===key||r()<.5)rows=rows.map(x=>x.split('').reverse().join(''));L.ice=rows;if(k!==key)L.moves=b.moves+1}
+ }
+ if(b.collect){
+  const T=b.types.slice();for(let j=T.length-1;j>0;j--){const q=Math.floor(r()*(j+1));[T[j],T[q]]=[T[q],T[j]]}
+  L.collect={};for(const k in b.collect)L.collect[T[b.types.indexOf(+k)]]=b.collect[k];
+ }
+ return L;
+}
 function lv(i){
- const b=LEVELS[i],d=Math.min(prog.round,6),L={...b};
+ const d=Math.min(prog.round,6),b=vary(LEVELS[i],i,prog.round),L={...b};
  // Cada vuelta: -2 % de movimientos, +4 % de pedido y +3 % de meta (tope en la 7.ª vuelta)
  L.moves=Math.max(12,Math.round(b.moves*(1-.02*d)));
  if(b.collect){L.collect={};for(const t in b.collect)L.collect[t]=Math.ceil(b.collect[t]*(1+.04*d))}
@@ -1223,7 +1241,7 @@ const PN=i=>prog.round*LEVELS.length+i+1;            // número de pedido contin
 const CN=k=>prog.round*CHAPTERS.length+k+1;          // número de capítulo continuo
 const XS={length:0};
 const hrand=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
-function deco(i){const L=LEVELS[i];if(L.collect)return sym(+Object.keys(L.collect)[0]);if(L.target)return sym(6);return '<svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="16" fill="#cdeeff" stroke="#fff" stroke-width="6"/><path d="M30 40l40 20M38 66l24-32" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>'}
+function deco(i){const L=lv(i);if(L.collect)return sym(+Object.keys(L.collect)[0]);if(L.target)return sym(6);return '<svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="16" fill="#cdeeff" stroke="#fff" stroke-width="6"/><path d="M30 40l40 20M38 66l24-32" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>'}
 // Paisaje sobrio por capítulo
 const SCN=[
  (x,y,v)=>v<.5?`<g transform="translate(${x} ${y})"><rect x="-16" y="-8" width="32" height="22" fill="#a8927a" stroke="#4a3a2e" stroke-width="2"/><path d="M-20-8 0-24 20-8z" fill="#7a5a48" stroke="#4a3a2e" stroke-width="2" stroke-linejoin="round"/><rect x="-4" y="2" width="8" height="12" fill="#5a4436"/></g>`:`<g transform="translate(${x} ${y})"><rect x="-3" y="0" width="6" height="15" rx="2" fill="#6b4e3a" stroke="#3d2c20" stroke-width="1.5"/><circle cx="0" cy="-8" r="13" fill="#5c6a4c" stroke="#3d4733" stroke-width="2"/><circle cx="-6" cy="-2" r="8" fill="#55623f" stroke="#3d4733" stroke-width="2"/><circle cx="7" cy="-3" r="7" fill="#617050" stroke="#3d4733" stroke-width="2"/><circle cx="-3" cy="-13" r="3.5" fill="#7d8a66"/></g>`,
@@ -1399,7 +1417,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='2.6';
+const APP_V='2.7';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
