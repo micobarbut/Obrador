@@ -243,7 +243,7 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 </ul>
 <p class="sub" style="margin-top:12px">Truco: cambia dos piezas especiales entre sí para hacer un combo mucho más fuerte.</p>
 </section>
-<p class="foot"><span>Juego interno del equipo · versión 2.1</span><span class="opts"><button id="optSnd">Sonido: sí</button><button id="optVib">Vibración: sí</button><button id="reset">Reiniciar progreso</button></span></p>
+<p class="foot"><span>Juego interno del equipo · versión 2.2</span><span class="opts"><button id="optSnd">Sonido: sí</button><button id="optVib">Vibración: sí</button><button id="reset">Reiniciar progreso</button></span></p>
 <p class="copy">© <span class="yr">2026</span> Mono Barbudo Creations</p>
 </main>
 
@@ -370,6 +370,7 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 </div>
 <canvas id="conf"></canvas>
 
+<div id="updBar" class="hidden" style="position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:999;background:#ffc145;color:#2e1208;border-radius:999px;padding:8px 8px 8px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px #0008;font-weight:600;white-space:nowrap">Hay una versión nueva<button id="updBtn" style="border:0;border-radius:999px;background:#2e1208;color:#ffc145;padding:8px 14px;font-weight:600">Actualizar</button></div>
 <script src="config.js"></script>
 <script>
 (()=>{
@@ -1155,6 +1156,24 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded&&!$('map').classList.contains('hidden')){reloaded=true;location.reload()}});
  navigator.serviceWorker.register('sw.js').then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});
 }
+// Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
+// En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
+const APP_V='2.2';
+function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
+$('updBtn').onclick=updNow;
+async function checkVer(){
+ if(location.protocol!=='https:')return;
+ try{
+  const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+  const v=(await r.json()).v;if(!v||v===APP_V)return;
+  let tried='';try{tried=sessionStorage.getItem('obr_upd')||''}catch(e){}
+  $('updBar').dataset.v=v;
+  if(tried!==v&&!$('map').classList.contains('hidden')){updNow();return}
+  $('updBar').classList.remove('hidden');
+ }catch(e){}
+}
+checkVer();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('sndBtn').onclick=()=>{OPT.snd=!OPT.snd;saveOpt();optUI();if(OPT.snd)sfx('click')};
 $('optSnd').onclick=()=>{OPT.snd=!OPT.snd;saveOpt();optUI();if(OPT.snd)sfx('click')};
 $('optVib').onclick=()=>{OPT.vib=!OPT.vib;saveOpt();optUI();vib(30)};
