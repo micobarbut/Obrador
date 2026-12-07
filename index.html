@@ -176,9 +176,9 @@ body[data-th="6"]{--bg:#1e1916;background-color:#1e1916;background-image:repeati
 @keyframes bkflush{from{opacity:.4}to{opacity:.7}}
 @keyframes bkpuffl{0%{opacity:.95;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-26px,-46px) scale(1.5)}}
 @keyframes bkpuffr{0%{opacity:.95;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(26px,-46px) scale(1.5)}}
-.bubble{position:absolute;left:50%;bottom:calc(min(62vw,270px) * 1.38 + max(0px,env(safe-area-inset-bottom)) - 6px);width:min(74vw,300px);aspect-ratio:300/215;translate:calc(-50% + 40px) 0;transform-origin:19% 97%;opacity:0}
+.bubble{position:absolute;left:50%;bottom:calc(min(62vw,270px) * 1.38 + max(0px,env(safe-area-inset-bottom)) - 4px);width:min(74vw,300px);aspect-ratio:300/215;translate:-38.7% 0;transform-origin:38.7% 97.5%;opacity:0;filter:drop-shadow(0 8px 10px #0008)}
 .bubble svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.bubble .bt{position:absolute;left:13%;right:13%;top:11%;bottom:25%;display:flex;align-items:center;justify-content:center;text-align:center;color:#3a2418;font-weight:800;font-size:clamp(18px,5.4vw,24px);line-height:1.12;text-wrap:balance}
+.bubble .bt{position:absolute;left:15%;right:9%;top:12%;bottom:24%;display:flex;align-items:center;justify-content:center;text-align:center;color:#482617;font-weight:800;font-size:clamp(18px,5.4vw,24px);line-height:1.12;text-wrap:balance}
 .b-all,.b-arm,.b-head,.b-steam,.b-vein{transform-box:fill-box}
 .b-arm{transform-origin:0% 100%}.b-head{transform-origin:50% 100%}.b-vein{transform-origin:center}.b-flush{transition:opacity .5s}
 .b-steam{opacity:0;transform-origin:center}
@@ -439,12 +439,12 @@ body[data-th="6"]{--bg:#1e1916;background-color:#1e1916;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.0</p>
+<p class="sub ver">Juego interno del equipo · versión 3.1</p>
 </div>
 </div>
 </div>
 <div id="goldL" class="goldL hidden" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="rays"></div><div class="gstage"><div class="gitem" id="gItem"></div><h2 id="gTitle"></h2><p id="gSub"></p><div class="gshelf" id="gShelf"></div><div class="grank" id="gRank"></div><p class="gnote" id="gNote">La ruta continúa con 50 pedidos nuevos, un poco más difíciles.</p><div class="row"><button class="btn" id="gGo">Empezar nueva vuelta</button><button class="btn ghost" id="gLater">Más tarde</button></div></div></div>
-<div id="angryL" class="angryL hidden" aria-hidden="true"><div class="bubble" id="angryB"><svg viewBox="0 0 300 215" aria-hidden="true"><path d="M96 173Q92 196 56 209Q108 205 133 179A140 86 0 1 0 96 173Z" transform="translate(0 7)" fill="#1c0e08" stroke="#1c0e08" stroke-width="10" stroke-linejoin="round"/><path d="M96 173Q92 196 56 209Q108 205 133 179A140 86 0 1 0 96 173Z" fill="#fff8ec" stroke="#3a2418" stroke-width="10" stroke-linejoin="round"/><path d="M62 70Q80 36 130 26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/></svg><div class="bt" id="angryT"></div></div><div class="baker" id="baker"><div class="bk-in"><img class="bk-img" src="img/panadero.png" alt="" width="420" height="580" decoding="async"><div class="bk-flush"></div><i class="bk-puff l"></i><i class="bk-puff r"></i><i class="bk-puff l d"></i><i class="bk-puff r d"></i></div></div><p class="tk-skip">Toca para continuar</p></div>
+<div id="angryL" class="angryL hidden" aria-hidden="true"><div class="bubble" id="angryB"><svg viewBox="0 0 300 215" aria-hidden="true"><path d="M140 173Q138 196 116 210Q166 203 185 173A136 82 0 1 0 140 173Z" fill="#fef5e4" stroke="#482617" stroke-width="3.6" stroke-linejoin="round"/></svg><div class="bt" id="angryT"></div></div><div class="baker" id="baker"><div class="bk-in"><img class="bk-img" src="img/panadero.png" alt="" width="420" height="580" decoding="async"><div class="bk-flush"></div><i class="bk-puff l"></i><i class="bk-puff r"></i><i class="bk-puff l d"></i><i class="bk-puff r d"></i></div></div><p class="tk-skip">Toca para continuar</p></div>
 <div id="truckL" class="truckL hidden" aria-hidden="true"><div class="tk" id="tk"><div class="tk-in"><img class="tk-img" src="img/camion.png" alt="" width="360" height="264" decoding="async"><i class="puff"></i><i class="puff p2"></i></div></div><p class="tk-skip">Toca para saltar</p></div>
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
 <style>
@@ -1391,7 +1391,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.0';
+const APP_V='3.1';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
