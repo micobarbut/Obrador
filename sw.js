@@ -1,6 +1,6 @@
 // Obrador: guarda el juego en el móvil para que abra rápido y funcione sin conexión.
-const CACHE = 'obrador-v24';
-const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './img/camion.png', './img/panadero.png'];
+const CACHE = 'obrador-v25';
+const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './img/camion.png', './img/panadero.png', './img/fondos/r0-espigas.jpg', './img/fondos/r1-masa.jpg', './img/fondos/r2-merengue.jpg', './img/fondos/r3-azulejo.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));

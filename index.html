@@ -41,9 +41,19 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 .btn.ghost{background:transparent;box-shadow:none;border:2px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Fondo por rango: texturas oscuras y de bajo contraste */
-body[data-th="1"]{--bg:#2b231d;background-color:#2b231d;background-image:repeating-linear-gradient(45deg,#ffffff07 0 2px,transparent 2px 7px),repeating-linear-gradient(-45deg,#00000018 0 2px,transparent 2px 7px);background-size:auto}
-body[data-th="2"]{--bg:#2a1e16;background-color:#2a1e16;background-image:repeating-linear-gradient(0deg,#00000038 0 2px,transparent 2px 70px),repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 9px),repeating-linear-gradient(90deg,#00000012 0 40%,transparent 40% 100%);background-size:auto,auto,210px 70px}
-body[data-th="3"]{--bg:#2d1b15;background-color:#2d1b15;background-image:linear-gradient(#ffffff0b 2px,transparent 2px),linear-gradient(90deg,#ffffff0b 2px,transparent 2px),linear-gradient(135deg,#00000012 25%,transparent 25%);background-size:44px 44px,44px 44px,88px 88px}
+body[data-th="0"]{--bg:#f7efdd;background-color:#f7efdd;background-image:url(img/fondos/r0-espigas.jpg);background-size:256px 256px}
+body[data-th="1"]{--bg:#f7f0e2;background-color:#f7f0e2;background-image:url(img/fondos/r1-masa.jpg);background-size:300px 300px}
+body[data-th="2"]{--bg:#f9ecec;background-color:#f9ecec;background-image:url(img/fondos/r2-merengue.jpg);background-size:280px 280px}
+body[data-th="3"]{--bg:#dce9d7;background-color:#dce9d7;background-image:url(img/fondos/r3-azulejo.jpg);background-size:300px 300px}
+/* Fondos claros: el texto que va directamente sobre el fondo pasa a marrón del panadero */
+body.lt{--mute:#7a5238;--line:#48261766}
+body.lt::before{background:radial-gradient(ellipse 90% 55% at 50% -8%,#ffffff80,transparent 70%)}
+body.lt::after{display:none}
+body.lt .logo{text-shadow:0 3px 0 #482617;-webkit-text-stroke:1.5px #482617;paint-order:stroke fill}
+body.lt .secH h2,body.lt .lvl,body.lt .ico,body.lt .btn.ghost,body.lt .foot,body.lt .foot button,body.lt .who,body.lt .who b,body.lt .install p,body.lt .code{color:#482617}
+body.lt .ico,body.lt .btn.ghost,body.lt .foot button,body.lt .who button{background:#fffaf0cc}
+body.lt .copy{opacity:1}
+body.lt .top .ico svg,body.lt .top .ico svg [stroke]{stroke:#482617}body.lt .top .ico svg [fill="#fff4e4"]{fill:#482617}
 body[data-th="4"]{--bg:#232120;background-color:#232120;background-image:radial-gradient(circle at 30% 40%,#ffffff0c 1px,transparent 1.6px),radial-gradient(circle at 70% 80%,#ffffff09 1px,transparent 1.6px),radial-gradient(circle at 50% 10%,#00000030 2px,transparent 3px);background-size:23px 23px,37px 37px,53px 53px}
 body[data-th="5"]{--bg:#25201d;background-color:#25201d;background-image:linear-gradient(115deg,transparent 40%,#ffffff07 42%,transparent 46%),linear-gradient(35deg,transparent 55%,#ffffff06 57%,transparent 60%),linear-gradient(160deg,transparent 20%,#ffffff05 22%,transparent 25%);background-size:420px 420px,300px 300px,520px 520px}
 body[data-th="6"]{--bg:#1e1916;background-color:#1e1916;background-image:repeating-linear-gradient(45deg,#ffc14512 0 1px,transparent 1px 30px),repeating-linear-gradient(-45deg,#ffc14512 0 1px,transparent 1px 30px);background-size:auto}
@@ -439,7 +449,7 @@ body[data-th="6"]{--bg:#1e1916;background-color:#1e1916;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.1</p>
+<p class="sub ver">Juego interno del equipo · versión 3.2</p>
 </div>
 </div>
 </div>
@@ -1132,7 +1142,7 @@ function renderHome(){
  $('tutBtn').classList.toggle('hidden',!!prog.tutDone);
 }
 function renderVitrina(){
- document.body.dataset.th=Math.min(prog.golds,6);
+ {const th=Math.min(prog.golds,6);document.body.dataset.th=th;document.body.classList.toggle('lt',th<=3);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=th<=3?getComputedStyle(document.body).backgroundColor:'#2e1910'}
  if($('rangoTxt'))$('rangoTxt').textContent='Termina el pedido '+PN(LEVELS.length-1)+' para ganar un producto de oro y subir de rango. Con los seis serás MAESTRO OBRADOR.';
  $('rankName').textContent=rankName();
  $('roundLbl').textContent='Vuelta '+(prog.round+1)+(prog.round?' · dificultad +'+Math.min(prog.round,6):'');
@@ -1391,7 +1401,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.1';
+const APP_V='3.2';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
