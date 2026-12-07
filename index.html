@@ -147,6 +147,32 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 .tutpieces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:10px 0}.tutpieces svg{width:100%;aspect-ratio:1}
 .giftrow{display:flex;justify-content:center;gap:8px;margin:10px 0}.giftrow .ic{width:52px;height:52px;border-radius:12px;background:#2e1910;display:grid;place-items:center}.giftrow .ic svg{width:36px;height:36px}
 .tutsum{text-align:left;margin:10px 0 0;padding-left:18px;color:var(--mute);font-size:15px;display:grid;gap:6px}.tutsum b{color:var(--ink)}
+.sweep{position:absolute;z-index:5;pointer-events:none}
+.sweep.h{left:0;width:12.5%;height:12.5%;background:radial-gradient(circle,#fff 0 20%,#ffe08a 40%,transparent 70%);filter:drop-shadow(0 0 10px #ffc145)}
+.sweep.v{top:0;width:12.5%;height:12.5%;background:radial-gradient(circle,#fff 0 20%,#ffe08a 40%,transparent 70%);filter:drop-shadow(0 0 10px #ffc145)}
+.shock{position:absolute;z-index:5;pointer-events:none;border-radius:50%;border:5px solid #ffe066;box-shadow:0 0 20px 6px #ff8a3d,inset 0 0 20px 4px #ffb347}
+.fire{position:absolute;z-index:4;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#fff 0 12%,#ffe066 25%,#ff8a3d 48%,#ff4b2a88 62%,transparent 72%)}
+.rring{position:absolute;z-index:5;pointer-events:none;width:37.5%;height:37.5%;border-radius:50%;background:conic-gradient(#ff5d73,#ffc145,#8ef06b,#5ad1ff,#b78cff,#ff5d73);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
+.angryL .tk-skip{top:max(20px,env(safe-area-inset-top));bottom:auto}
+.angryL{position:fixed;inset:0;z-index:25;overflow:hidden;cursor:pointer;background:radial-gradient(ellipse at 50% 80%,#5a1d1088,#120804d9)}
+.baker{position:absolute;left:50%;bottom:0;width:min(70vw,300px);margin-left:calc(min(70vw,300px) / -2);transform:translateY(110%)}
+.baker svg{display:block;width:100%;height:auto;overflow:visible}
+.bubble{position:absolute;left:50%;bottom:calc(min(70vw,300px) * 1.18 + 20px);transform-origin:50% 100%;translate:-50% 0;max-width:86vw;background:#fff;color:#3a2418;font-weight:700;font-size:clamp(20px,6vw,26px);line-height:1.15;padding:14px 20px;border-radius:22px;border:4px solid #5a3a26;box-shadow:0 6px 0 #1c0e08;text-align:center;opacity:0}
+.bubble::after{content:'';position:absolute;left:50%;bottom:-18px;margin-left:-12px;border:12px solid transparent;border-top:16px solid #5a3a26}
+.b-all,.b-arm,.b-head,.b-steam,.b-vein{transform-box:fill-box}
+.b-arm{transform-origin:0% 100%}.b-head{transform-origin:50% 100%}.b-vein{transform-origin:center}.b-flush{transition:opacity .5s}
+.b-steam{opacity:0;transform-origin:center}
+.mad .b-flush{opacity:.42}
+.mad .b-all{animation:bshake .12s 6 alternate}
+.mad .b-arm{animation:bfist .22s infinite alternate ease-in-out}
+.mad .b-head{animation:bhead .5s infinite alternate ease-in-out}
+.mad .b-vein{animation:bvein .35s infinite alternate}
+.mad .b-steam{animation:bsteam .9s infinite ease-out}.mad .s2{animation-delay:.45s}
+@keyframes bshake{from{transform:translateX(-4px) rotate(-1.5deg)}to{transform:translateX(4px) rotate(1.5deg)}}
+@keyframes bfist{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+@keyframes bhead{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes bvein{from{transform:scale(.8)}to{transform:scale(1.2)}}
+@keyframes bsteam{0%{opacity:.9;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-34px) scale(1.5)}}
 .truckL{position:fixed;inset:0;z-index:25;background:radial-gradient(ellipse at 50% 70%,#3a1e1288,#120804cc);overflow:hidden;cursor:pointer}
 .truckL .road{position:absolute;left:0;right:0;top:calc(50% + 70px);height:26px;background:repeating-linear-gradient(90deg,#fff4e455 0 30px,transparent 30px 60px) center/100% 4px no-repeat,#2b1a12;box-shadow:0 -2px 0 #5a3520}
 .tk{position:absolute;left:50%;top:calc(50% + 83px);width:min(56vw,220px);margin-left:calc(min(56vw,220px) / -2);transform:translateX(-130vw)}
@@ -243,7 +269,7 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 </ul>
 <p class="sub" style="margin-top:12px">Truco: cambia dos piezas especiales entre sí para hacer un combo mucho más fuerte.</p>
 </section>
-<p class="foot"><span>Juego interno del equipo · versión 2.2</span><span class="opts"><button id="optSnd">Sonido: sí</button><button id="optVib">Vibración: sí</button><button id="reset">Reiniciar progreso</button></span></p>
+<p class="foot"><span>Juego interno del equipo · versión 2.3</span><span class="opts"><button id="optSnd">Sonido: sí</button><button id="optVib">Vibración: sí</button><button id="reset">Reiniciar progreso</button></span></p>
 <p class="copy">© <span class="yr">2026</span> Mono Barbudo Creations</p>
 </main>
 
@@ -333,7 +359,7 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 <div class="top">
 <button class="btn ghost" id="back" aria-label="Volver al mapa">‹ Mapa</button>
 <button class="ico" id="sndBtn" aria-label="Activar o silenciar el sonido"></button>
-<div class="lvl" id="lvlName">Nivel 1</div>
+<div class="lvl" id="lvlName">Pedido 1</div>
 <div class="moves"><b id="moves">0</b><span>movs.</span></div>
 </div>
 <div class="tutbox" id="tutBox"><div class="tuth"><b id="tutT"></b><span id="tutN"></span></div><p id="tutX"></p><button class="btn hidden" id="tutGo">Siguiente</button></div>
@@ -349,7 +375,31 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 <p class="copy">© <span class="yr">2026</span> Mono Barbudo Creations</p>
 </main>
 
-<div id="goldL" class="goldL hidden" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="rays"></div><div class="gstage"><div class="gitem" id="gItem"></div><h2 id="gTitle"></h2><p id="gSub"></p><div class="gshelf" id="gShelf"></div><div class="grank" id="gRank"></div><p class="gnote">La nueva vuelta empieza en el nivel 1 y es un poco más difícil.</p><div class="row"><button class="btn" id="gGo">Empezar nueva vuelta</button><button class="btn ghost" id="gLater">Más tarde</button></div></div></div>
+<div id="goldL" class="goldL hidden" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="rays"></div><div class="gstage"><div class="gitem" id="gItem"></div><h2 id="gTitle"></h2><p id="gSub"></p><div class="gshelf" id="gShelf"></div><div class="grank" id="gRank"></div><p class="gnote">La nueva vuelta empieza en el pedido 1 y es un poco más difícil.</p><div class="row"><button class="btn" id="gGo">Empezar nueva vuelta</button><button class="btn ghost" id="gLater">Más tarde</button></div></div></div>
+<div id="angryL" class="angryL hidden" aria-hidden="true"><div class="bubble" id="angryB"></div><div class="baker" id="baker"><svg viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bkS" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffe1c4"/><stop offset="1" stop-color="#eeaa80"/></radialGradient><linearGradient id="bkW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6ddd0"/></linearGradient></defs>
+<g class="b-all">
+<g class="b-steam s1"><circle cx="48" cy="104" r="9" fill="#fff"/><circle cx="40" cy="92" r="6" fill="#fff"/></g>
+<g class="b-steam s2"><circle cx="172" cy="104" r="9" fill="#fff"/><circle cx="180" cy="92" r="6" fill="#fff"/></g>
+<path d="M36 262 50 192q60-34 120 0l14 70z" fill="url(#bkW)" stroke="#5a3a26" stroke-width="4" stroke-linejoin="round"/>
+<path d="M98 178h24l-12 18z" fill="#e5383b" stroke="#5a3a26" stroke-width="3" stroke-linejoin="round"/>
+<g fill="#d9cfc2" stroke="#5a3a26" stroke-width="2"><circle cx="96" cy="212" r="4.5"/><circle cx="96" cy="238" r="4.5"/><circle cx="124" cy="212" r="4.5"/><circle cx="124" cy="238" r="4.5"/></g>
+<path d="M60 200q-22 18-24 40" stroke="#5a3a26" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M60 200q-22 18-24 40" stroke="url(#bkW)" stroke-width="15" fill="none" stroke-linecap="round"/><circle cx="36" cy="242" r="12" fill="url(#bkS)" stroke="#5a3a26" stroke-width="3.5"/>
+<g class="b-arm"><path d="M162 198q24-30 30-70" stroke="#5a3a26" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M162 198q24-30 30-70" stroke="url(#bkW)" stroke-width="15" fill="none" stroke-linecap="round"/><g transform="rotate(-25 194 116)"><rect x="168" y="108" width="52" height="16" rx="7" fill="#e7b678" stroke="#5a3a26" stroke-width="3"/><path d="M162 116h7M219 116h7" stroke="#5a3a26" stroke-width="6" stroke-linecap="round"/></g><circle cx="194" cy="118" r="13" fill="url(#bkS)" stroke="#5a3a26" stroke-width="3.5"/></g>
+<g class="b-head">
+<circle cx="62" cy="130" r="10" fill="url(#bkS)" stroke="#5a3a26" stroke-width="3.5"/><circle cx="158" cy="130" r="10" fill="url(#bkS)" stroke="#5a3a26" stroke-width="3.5"/>
+<circle cx="110" cy="128" r="50" fill="url(#bkS)" stroke="#5a3a26" stroke-width="4"/>
+<circle class="b-flush" cx="110" cy="128" r="48" fill="#ff4b3a" opacity="0"/>
+<g fill="url(#bkW)" stroke="#5a3a26" stroke-width="4"><circle cx="78" cy="58" r="22"/><circle cx="142" cy="58" r="22"/><circle cx="110" cy="46" r="27"/><rect x="66" y="66" width="88" height="22" rx="7"/></g>
+<path d="M72 64q8-10 18-8M100 40q10-8 20-2" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>
+<path class="b-brow" d="M76 106l26 12M144 106l-26 12" stroke="#3a2418" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="91" cy="128" rx="5" ry="6" fill="#2b1a12"/><ellipse cx="129" cy="128" rx="5" ry="6" fill="#2b1a12"/>
+<ellipse cx="110" cy="141" rx="9" ry="7" fill="#e89a74"/>
+<path d="M110 150c-12-8-30-6-36 6 12-4 24 0 36-2 12 2 24-2 36 2-6-12-24-14-36-6z" fill="#6b3a1f" stroke="#3a2418" stroke-width="2" stroke-linejoin="round"/>
+<ellipse class="b-mouth" cx="110" cy="166" rx="13" ry="9" fill="#5a1a10"/><path d="M101 162h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<g class="b-vein" stroke="#e5383b" stroke-width="4" fill="none" stroke-linecap="round"><path d="M146 84q6 6 0 12M160 84q-6 6 0 12M147 82q6-6 12 0M147 98q6 6 12 0"/></g>
+</g>
+</g>
+</svg></div><p class="tk-skip">Toca para continuar</p></div>
 <div id="truckL" class="truckL hidden" aria-hidden="true"><div class="road"></div><div class="tk" id="tk"><div class="tk-in"><img class="tk-img" src="img/camion.png" alt="" width="360" height="264" decoding="async"><i class="puff"></i><i class="puff p2"></i></div></div><p class="tk-skip">Toca para saltar</p></div>
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
 <style>
@@ -397,60 +447,60 @@ const LEVELS=[
 // Niveles calibrados con simulación (bot ajustado al rendimiento real del equipo).
 // Curva en diente de sierra: sube dentro de cada capítulo, respiro en los niveles 5 y 8, jefe en el 10.
  // Capítulo 1 · El obrador
- {moves:20,types:[0,1,2,3,5],collect:{0:20},stars:[10000,14000,18800]},
- {moves:22,types:[0,1,2,4,5],collect:{1:23,5:23},stars:[13500,17000,20700]},
- {moves:22,types:ALL,target:4600,stars:[4600,9900,13300]},
- {moves:24,types:ALL,ice:['........','........','..1111..','..1111..','..1111..','..1111..','........','........'],stars:[7800,10400,12300]},
- {moves:22,types:ALL,collect:{3:14,4:9},stars:[7300,9100,12200]},
- {moves:24,types:ALL,ice:['........','........','..1111..','..1221..','..1221..','..1111..','........','........'],stars:[9300,10800,12800]},
- {moves:26,types:ALL,collect:{2:16},ice:['........','........','...11...','..1111..','..1111..','...11...','........','........'],stars:[8200,12000,15800]},
- {moves:22,types:ALL,ice:['........','........','..1111..','..1..1..','..1..1..','..1111..','........','........'],stars:[7600,9400,12800]},
- {moves:26,types:ALL,target:8300,stars:[8300,13100,18500]},
- {moves:30,types:ALL,collect:{5:21},ice:['........','...11...','..1111..','.111111.','.111111.','..1111..','...11...','........'],stars:[10100,13200,16800]},
+ {moves:20,types:[0,1,2,3,5],collect:{0:20},stars:[9600,12100,15700]},
+ {moves:22,types:[0,1,2,4,5],collect:{1:23,5:23},stars:[11700,15700,18700]},
+ {moves:22,types:ALL,target:4600,stars:[4600,7200,9900]},
+ {moves:24,types:ALL,ice:['........','........','..1111..','..1111..','..1111..','..1111..','........','........'],stars:[6800,10100,11100]},
+ {moves:22,types:ALL,collect:{3:14,4:9},stars:[6800,8200,10200]},
+ {moves:24,types:ALL,ice:['........','........','..1111..','..1221..','..1221..','..1111..','........','........'],stars:[7900,10200,11500]},
+ {moves:26,types:ALL,collect:{2:16},ice:['........','........','...11...','..1111..','..1111..','...11...','........','........'],stars:[7400,9200,14200]},
+ {moves:22,types:ALL,ice:['........','........','..1111..','..1..1..','..1..1..','..1111..','........','........'],stars:[6300,8300,10600]},
+ {moves:26,types:ALL,target:8300,stars:[8300,10600,12900]},
+ {moves:30,types:ALL,collect:{5:21},ice:['........','...11...','..1111..','.111111.','.111111.','..1111..','...11...','........'],stars:[7900,12300,14300]},
  // Capítulo 2 · La masa madre
- {moves:20,types:[0,1,2,3,4],collect:{4:28},stars:[13100,16600,21800]},
- {moves:22,types:ALL,ice:['........','........','..1111..','..1..1..','..1..1..','..1111..','........','........'],stars:[6900,9700,12700]},
- {moves:22,types:ALL,collect:{0:13,3:13},stars:[8100,10200,13100]},
- {moves:24,types:ALL,target:6300,stars:[6300,10300,12800]},
- {moves:22,types:ALL,collect:{5:12},ice:['........','........','........','...11...','...11...','........','........','........'],stars:[6900,9000,10300]},
- {moves:24,types:ALL,ice:['........','........','..2222..','..2..2..','..2..2..','..2222..','........','........'],stars:[8300,10300,16300]},
- {moves:26,types:ALL,collect:{1:17,2:17,5:17},stars:[10000,12200,15100]},
- {moves:22,types:ALL,ice:['........','........','..1111..','..1111..','..1111..','..1111..','........','........'],stars:[8700,9800,12600]},
- {moves:26,types:ALL,target:8100,stars:[8100,12700,15700]},
- {moves:30,types:ALL,collect:{0:21},ice:['........','.1.1.1..','..1.1.1.','.1.1.1..','..1.1.1.','.1.1.1..','..1.1.1.','........'],stars:[10700,13200,17000]},
+ {moves:20,types:[0,1,2,3,4],collect:{4:28},stars:[9200,15000,17900]},
+ {moves:22,types:ALL,ice:['........','........','..1111..','..1..1..','..1..1..','..1111..','........','........'],stars:[6600,8900,10500]},
+ {moves:22,types:ALL,collect:{0:13,3:13},stars:[7800,9400,11200]},
+ {moves:24,types:ALL,target:6300,stars:[6300,7900,9500]},
+ {moves:22,types:ALL,collect:{5:12},ice:['........','........','........','...11...','...11...','........','........','........'],stars:[5500,8100,9300]},
+ {moves:24,types:ALL,ice:['........','........','..2222..','..2..2..','..2..2..','..2222..','........','........'],stars:[7600,9400,13500]},
+ {moves:26,types:ALL,collect:{1:17,2:17,5:17},stars:[9700,11300,13600]},
+ {moves:22,types:ALL,ice:['........','........','..1111..','..1111..','..1111..','..1111..','........','........'],stars:[8100,9600,10600]},
+ {moves:26,types:ALL,target:8100,stars:[8100,10200,12200]},
+ {moves:30,types:ALL,collect:{0:21},ice:['........','.1.1.1..','..1.1.1.','.1.1.1..','..1.1.1.','.1.1.1..','..1.1.1.','........'],stars:[9700,12200,14700]},
  // Capítulo 3 · El horno de leña
- {moves:22,types:ALL,collect:{3:14},stars:[7400,9100,12500]},
- {moves:24,types:ALL,ice:['........','........','...22...','..2222..','..2222..','...22...','........','........'],stars:[8000,11100,13600]},
- {moves:24,types:ALL,collect:{4:16,5:16},stars:[8000,10000,12800]},
- {moves:26,types:ALL,ice:['........','........','........','11111111','11111111','........','........','........'],stars:[8800,12000,14800]},
- {moves:24,types:ALL,target:7700,stars:[7700,10900,13400]},
- {moves:26,types:ALL,ice:['........','...11...','..1111..','.111111.','.111111.','..1111..','...11...','........'],stars:[9200,11900,14300]},
- {moves:28,types:ALL,collect:{0:22,2:22},stars:[10500,13300,15800]},
- {moves:24,types:ALL,collect:{1:14},ice:['........','........','..1111..','..1111..','..1111..','..1111..','........','........'],stars:[7900,11500,14200]},
- {moves:28,types:ALL,ice:['........','.111111.','.111111.','.111111.','.111111.','.111111.','.111111.','........'],stars:[10500,13400,16800]},
- {moves:32,types:ALL,collect:{5:19},ice:['........','........','11111111','11111111','11111111','11111111','........','........'],stars:[12400,15700,19000]},
+ {moves:22,types:ALL,collect:{3:14},stars:[6900,8400,9900]},
+ {moves:24,types:ALL,ice:['........','........','...22...','..2222..','..2222..','...22...','........','........'],stars:[7500,9800,11800]},
+ {moves:24,types:ALL,collect:{4:16,5:16},stars:[7500,9500,10400]},
+ {moves:26,types:ALL,ice:['........','........','........','11111111','11111111','........','........','........'],stars:[6800,10300,13000]},
+ {moves:24,types:ALL,target:7700,stars:[7700,9100,10500]},
+ {moves:26,types:ALL,ice:['........','...11...','..1111..','.111111.','.111111.','..1111..','...11...','........'],stars:[7600,10900,12800]},
+ {moves:28,types:ALL,collect:{0:22,2:22},stars:[9900,12600,14000]},
+ {moves:24,types:ALL,collect:{1:14},ice:['........','........','..1111..','..1111..','..1111..','..1111..','........','........'],stars:[5300,9700,12300]},
+ {moves:28,types:ALL,ice:['........','.111111.','.111111.','.111111.','.111111.','.111111.','.111111.','........'],stars:[9800,12100,15100]},
+ {moves:32,types:ALL,collect:{5:19},ice:['........','........','11111111','11111111','11111111','11111111','........','........'],stars:[11200,13900,16900]},
  // Capítulo 4 · La pastelería
- {moves:22,types:[0,1,2,4,5],collect:{5:32},stars:[16800,20000,24900]},
- {moves:24,types:ALL,ice:['........','........','..2222..','..2..2..','..2..2..','..2222..','........','........'],stars:[9400,11400,14100]},
- {moves:24,types:ALL,collect:{0:17,1:17,3:17},stars:[9100,12100,13600]},
- {moves:26,types:ALL,target:11100,stars:[11100,13500,18900]},
- {moves:24,types:ALL,ice:['........','........','...22...','..2222..','..2222..','...22...','........','........'],stars:[8800,11100,15100]},
- {moves:26,types:ALL,collect:{2:16,4:16},ice:['........','...11...','..1111..','.111111.','.111111.','..1111..','...11...','........'],stars:[8900,12900,16300]},
- {moves:28,types:ALL,ice:['........','.111111.','.111111.','.111111.','.111111.','.111111.','.111111.','........'],stars:[10700,13300,16800]},
- {moves:24,types:ALL,target:8300,stars:[8300,10700,15500]},
- {moves:28,types:ALL,collect:{3:18},ice:['........','........','........','11111111','11111111','........','........','........'],stars:[10300,13100,15800]},
- {moves:32,types:ALL,ice:['........','........','........','22222222','22222222','........','........','........'],stars:[9500,13300,18200]},
+ {moves:22,types:[0,1,2,4,5],collect:{5:32},stars:[16300,18900,22400]},
+ {moves:24,types:ALL,ice:['........','........','..2222..','..2..2..','..2..2..','..2222..','........','........'],stars:[7400,10600,12200]},
+ {moves:24,types:ALL,collect:{0:17,1:17,3:17},stars:[8900,10500,12200]},
+ {moves:26,types:ALL,target:11100,stars:[11100,12500,13900]},
+ {moves:24,types:ALL,ice:['........','........','...22...','..2222..','..2222..','...22...','........','........'],stars:[8000,10200,11600]},
+ {moves:26,types:ALL,collect:{2:16,4:16},ice:['........','...11...','..1111..','.111111.','.111111.','..1111..','...11...','........'],stars:[6900,10500,13400]},
+ {moves:28,types:ALL,ice:['........','.111111.','.111111.','.111111.','.111111.','.111111.','.111111.','........'],stars:[10200,11400,14600]},
+ {moves:24,types:ALL,target:8300,stars:[8300,9400,10400]},
+ {moves:28,types:ALL,collect:{3:18},ice:['........','........','........','11111111','11111111','........','........','........'],stars:[9400,12200,14000]},
+ {moves:32,types:ALL,ice:['........','........','........','22222222','22222222','........','........','........'],stars:[8500,10600,15200]},
  // Capítulo 5 · La gran hornada
- {moves:24,types:ALL,collect:{0:18},stars:[7300,10500,13000]},
- {moves:26,types:ALL,collect:{5:17},ice:['........','........','..2222..','..2222..','..2222..','..2222..','........','........'],stars:[9200,14200,17500]},
- {moves:26,types:ALL,collect:{1:20,2:20},stars:[10100,13900,15800]},
- {moves:28,types:ALL,ice:['...11...','...11...','...11...','...11...','...11...','...11...','...11...','...11...'],stars:[8900,12500,15800]},
- {moves:26,types:ALL,target:10900,stars:[10900,13400,17300]},
- {moves:28,types:ALL,collect:{4:23},ice:['........','...11...','..1111..','.111111.','.111111.','..1111..','...11...','........'],stars:[10300,13400,17200]},
- {moves:30,types:ALL,collect:{0:22,1:22,2:22,3:22},stars:[11400,14700,18800]},
- {moves:26,types:ALL,collect:{5:18},ice:['........','........','........','11111111','11111111','........','........','........'],stars:[8800,13100,16300]},
- {moves:30,types:ALL,target:13000,stars:[13000,15200,18400]},
- {moves:32,types:ALL,collect:{0:27},ice:['........','.111111.','.122221.','.122221.','.122221.','.122221.','.111111.','........'],stars:[13700,17200,19900]}
+ {moves:24,types:ALL,collect:{0:18},stars:[4800,9100,11000]},
+ {moves:26,types:ALL,collect:{5:17},ice:['........','........','..2222..','..2222..','..2222..','..2222..','........','........'],stars:[9200,11200,15800]},
+ {moves:26,types:ALL,collect:{1:20,2:20},stars:[10100,12200,15000]},
+ {moves:28,types:ALL,ice:['...11...','...11...','...11...','...11...','...11...','...11...','...11...','...11...'],stars:[8000,11300,13000]},
+ {moves:26,types:ALL,target:10900,stars:[10900,12200,13600]},
+ {moves:28,types:ALL,collect:{4:23},ice:['........','...11...','..1111..','.111111.','.111111.','..1111..','...11...','........'],stars:[9100,11900,15100]},
+ {moves:30,types:ALL,collect:{0:22,1:22,2:22,3:22},stars:[10100,13600,15300]},
+ {moves:26,types:ALL,collect:{5:18},ice:['........','........','........','11111111','11111111','........','........','........'],stars:[7900,12800,14600]},
+ {moves:30,types:ALL,target:13000,stars:[13000,14500,16200]},
+ {moves:32,types:ALL,collect:{0:27},ice:['........','.111111.','.122221.','.122221.','.122221.','.122221.','.111111.','........'],stars:[12200,16500,18200]}
 ];
 LEVELS.forEach(L=>{if(!L.stars)L.stars=L.target?[L.target,Math.round(L.target*1.25/100)*100,Math.round(L.target*1.5/100)*100]:[L.moves*120,L.moves*220,L.moves*330]});
 const KEY='obrador-match3';
@@ -541,7 +591,7 @@ function collect(set,mult,spawns,fx){
   const k=q.pop(),[r,c]=P(k),p=G[r][c];
   if(!p||p.dead||done.has(p.id))continue;done.add(p.id);
   let add=null;
-  if(p.t===6){const col=common(all);add=cells(x=>x.t===col);fx.push({k:'c'})}
+  if(p.t===6){const col=common(all);add=cells(x=>x.t===col);fx.push({k:'c',r,c,ks:add})}
   else if(p.s==='h'){add=rowK(r);fx.push({k:'row',r})}
   else if(p.s==='v'){add=colK(c);fx.push({k:'col',c})}
   else if(p.s==='b'){add=area(r,c,1);fx.push({k:'b',r,c,d:1})}
@@ -563,7 +613,8 @@ function gravity(){
 function drawFx(fx){
  let flash=false;
  for(const f of fx){
-  if(f.k==='c'){flash=true;continue}
+  if(f.k==='c'){flash=true;rainbowFx(f);continue}
+  if(f.k==='row'||f.k==='col')lineFx(f);else bombFx(f);
   const d=document.createElement('div');d.className='beam '+(f.k==='row'?'row':f.k==='col'?'col':'burst');
   if(f.k==='row')d.style.top=f.r*12.5+'%';
   else if(f.k==='col')d.style.left=f.c*12.5+'%';
@@ -599,9 +650,9 @@ async function cascade(pref){
 }
 async function doCombo(a,ra,ca,b,rb,cb){
  const set=new Set([K(ra,ca),K(rb,cb)]),fx=[];
- if(a.t===6&&b.t===6){cells().forEach(k=>set.add(k));a.dead=b.dead=true;fx.push({k:'c'});toast('¡Mesa limpia!')}
+ if(a.t===6&&b.t===6){cells().forEach(k=>set.add(k));a.dead=b.dead=true;fx.push({k:'c',r:rb,c:cb,ks:cells()});toast('¡Mesa limpia!')}
  else if(a.t===6||b.t===6){
-  const rw=a.t===6?a:b,o=a.t===6?b:a;rw.dead=true;fx.push({k:'c'});
+  const rw=a.t===6?a:b,o=a.t===6?b:a;rw.dead=true;const rpos=a.t===6?[ra,ca]:[rb,cb];fx.push({k:'c',r:rpos[0],c:rpos[1],ks:cells(p=>p.t===o.t)});
   const ks=cells(p=>p.t===o.t);
   if(o.s){for(const k of ks){const [r,c]=P(k),p=G[r][c];if(!p.s)p.s=o.s==='b'?'b':(rnd(2)?'h':'v')}sync();await sleep(400)}
   ks.forEach(k=>set.add(k));
@@ -651,7 +702,7 @@ async function endTurn(){
   save();push();await truck();
   if(goldNow){const go=await goldShow(prog.golds-1);if(go)newRound();goMap();return}
   winModal(st,gain);return}
- if(moves<=0){busy=true;if(L.weekly)weeklyModal();else loseModal();return}
+ if(moves<=0){busy=true;if(L.weekly)weeklyModal();else{await angry();loseModal()}return}
  if(!findMove()){await shuffle();await cascade()}
  busy=false;armHint();
 }
@@ -741,6 +792,7 @@ function sfx(k,x=0){
   case 'gold':[523,659,784,1046,1318,1568,2093].forEach((n,i)=>tone(n,.35,{at:i*.09,type:'triangle',v:.12}));[1046,1318,1568,2093].forEach(n=>tone(n,1.2,{at:.7,v:.06,type:'sine'}));noise(1.2,{f:7000,type:'highpass',v:.05,at:.6});break;
   case 'win':[523,659,784,1046].forEach((n,i)=>tone(n,.28,{at:i*.11,type:'triangle',v:.14}));[1046,1318,1568].forEach(n=>tone(n,.7,{at:.48,v:.07,type:'triangle'}));break;
   case 'stars':for(let i=0;i<x;i++){tone([880,1108,1318][i],.3,{at:.55+i*.35,v:.13});tone([1760,2217,2637][i],.2,{at:.55+i*.35,v:.04})}break;
+  case 'grumble':noise(.25,{f:160,type:'lowpass',v:.45});noise(.25,{f:160,type:'lowpass',v:.4,at:.32});tone(150,.5,{type:'sawtooth',v:.06,to:95,at:.1});tone(120,.6,{type:'sawtooth',v:.05,to:80,at:.7});break;
   case 'honk':tone(440,.16,{type:'square',v:.07});tone(554,.16,{type:'square',v:.06});tone(440,.22,{type:'square',v:.07,at:.22});tone(554,.22,{type:'square',v:.06,at:.22});break;
   case 'end':tone(523,.15,{type:'triangle',v:.1});tone(659,.25,{type:'triangle',v:.1,at:.12});break;
   case 'lose':[392,349,311,262].forEach((n,i)=>tone(n,.3,{at:i*.17,type:'triangle',v:.12}));break;
@@ -765,7 +817,9 @@ function burst(r,c,t,n){
 function tick(){
  fctx.clearRect(0,0,fxc.clientWidth,fxc.clientHeight);parts=parts.filter(p=>p.l>0);
  for(const p of parts){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.l-=p.d;fctx.save();fctx.globalAlpha=Math.max(0,p.l);fctx.translate(p.x,p.y);fctx.rotate(p.rot);fctx.fillStyle=p.col;fctx.fillRect(-p.z,-p.z/2,p.z*2,p.z);fctx.restore()}
- raf=parts.length?requestAnimationFrame(tick):0;
+ bolts=bolts.filter(b=>b.l>0);
+ for(const b of bolts){b.l-=b.d;fctx.save();fctx.globalAlpha=Math.max(0,b.l);fctx.strokeStyle=b.col;fctx.lineWidth=3;fctx.lineJoin='round';fctx.shadowColor=b.col;fctx.shadowBlur=10;fctx.beginPath();b.pts.forEach(([x,y],i)=>i?fctx.lineTo(x,y):fctx.moveTo(x,y));fctx.stroke();fctx.lineWidth=1.2;fctx.strokeStyle='#fff';fctx.stroke();fctx.restore()}
+ raf=(parts.length||bolts.length)?requestAnimationFrame(tick):0;
 }
 function popScore(r,c,g){const d=document.createElement('div');d.className='pscore';d.textContent='+'+fmt(g);d.style.left=(c+.5)*12.5+'%';d.style.top=(r+.5)*12.5+'%';board.appendChild(d);setTimeout(()=>d.remove(),950)}
 function shake(){const t=$('tray');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}
@@ -804,7 +858,7 @@ function begin(){
 }
 function winModal(st,gain=0){
  const last=li===LEVELS.length-1;confetti();sfx('win');sfx('stars',st);vib([40,60,40,60,120]);
- modal(`<h2>${last?'¡Todos los pedidos listos!':'¡Hornada lista!'}</h2><div class="big-stars">${[0,1,2].map(i=>i<st?'<b>★</b>':'★').join('')}</div><p>${fmt(score)} puntos · pedido entregado</p>${gain?`<div class="gain">${WHEAT}+${gain} espigas</div>`:''}<div class="row">${last?'':'<button class="btn" id="m-next">Siguiente pedido</button>'}<button class="btn ghost" id="m-again">Repetir nivel</button><button class="btn ghost" id="m-map">Volver al mapa</button></div>`,
+ modal(`<h2>${last?'¡Todos los pedidos listos!':'¡Hornada lista!'}</h2><div class="big-stars">${[0,1,2].map(i=>i<st?'<b>★</b>':'★').join('')}</div><p>${fmt(score)} puntos · pedido entregado</p>${gain?`<div class="gain">${WHEAT}+${gain} espigas</div>`:''}<div class="row">${last?'':'<button class="btn" id="m-next">Siguiente pedido</button>'}<button class="btn ghost" id="m-again">Repetir pedido</button><button class="btn ghost" id="m-map">Volver al mapa</button></div>`,
  {'m-next':()=>startLevel(li+1),'m-again':()=>startLevel(li),'m-map':()=>goMap()});
  if(last&&pending()){const r=document.createElement('button');r.className='btn';r.textContent='Empezar nueva vuelta';r.onclick=()=>{closeModal();askNewRound();goMap()};$('card').querySelector('.row').prepend(r)}
 }
@@ -812,7 +866,7 @@ function loseModal(){
  sfx('lose');vib([60,80,60]);
  const have=avail('plus'),canBuy=!have&&prog.wheat>=PRICE.plus,extra=have>0||canBuy;
  const lbl=have?`Usar +5 movimientos (tienes ${have})`:`Comprar +5 movimientos · ${PRICE.plus} espigas`;
- modal(`<h2>Sin movimientos</h2><p>Te ha faltado:</p><div class="goals">${goalChips()}</div><div class="row">${extra?'<button class="btn" id="m-plus">'+lbl+'</button>':''}<button class="btn${extra?' ghost':''}" id="m-again">Reintentar</button><button class="btn ghost" id="m-map">Volver al mapa</button></div>`,
+ modal(`<h2>¡Pedido sin entregar!</h2><p>El cliente se ha quedado esperando. Te ha faltado:</p><div class="goals">${goalChips()}</div><div class="row">${extra?'<button class="btn" id="m-plus">'+lbl+'</button>':''}<button class="btn${extra?' ghost':''}" id="m-again">Reintentar pedido</button><button class="btn ghost" id="m-map">Volver al mapa</button></div>`,
  {'m-plus':()=>{if(!have&&!buy('plus'))return;use1('plus');moves+=5;hud();play()},'m-again':()=>startLevel(li),'m-map':()=>goMap()});
 }
 function weeklyModal(){
@@ -830,7 +884,7 @@ function startLevel(i){
  if(wk&&prog.tries>=MAXT){show('map');renderMap();busy=true;modal(`<h2>Sin intentos por hoy</h2><p>Has usado tus ${MAXT} intentos del reto. Mañana habrá un tablero nuevo y ${MAXT} intentos más${prog.weekBest?' y tu mejor marca ('+fmt(prog.weekBest)+') sigue en la clasificación':''}.</p><div class="row"><button class="btn" id="m-map">Ver clasificación</button></div>`,{'m-map':()=>goMap('rank')});return}
  prevG=[];li=wk?-1:i;L=wk?{...WEEKLY}:lv(i);R=wk?mb(hash('obrador'+WK)):Math.random;
  moves=L.moves;score=0;goals={collect:{...(L.collect||{})}};boosts=wk?{spoon:1,roll:1,plus:0}:{spoon:1,roll:0,plus:0};
- const title=wk?'Reto del día':'Nivel '+(i+1);mode=null;busy=true;stopHint();setSel(null);
+ const title=wk?'Reto del día':'Pedido '+(i+1);mode=null;busy=true;stopHint();setSel(null);
  for(const el of els.values())el.remove();els.clear();iceEls.flat().forEach(e=>e.remove());
  ice=Array.from({length:N},(_,r)=>Array.from({length:N},(_,c)=>L.ice?(+L.ice[r][c]||0):0));
  iceEls=ice.map((row,r)=>row.map((_,c)=>{const d=document.createElement('div');d.style.transform=tf(r,c);board.appendChild(d);return d}));renderIce();
@@ -839,6 +893,60 @@ function startLevel(i){
  }while(!findMove());
  $('lvlName').textContent=title;show('game');hud();
  modal(`<h2>${title}</h2><div class="goals">${goalChips()}</div><p>${goalText()}</p><div class="row"><button class="btn" id="m-go">Empezar</button><button class="btn ghost" id="m-map">Volver al mapa</button></div>`,{'m-go':begin,'m-map':()=>goMap()});
+}
+// ---------- Efectos de piezas especiales y panadero enfadado ----------
+let bolts=[];
+function boardPx(r,c){const s=fxc.clientWidth/N;return[(c+.5)*s,(r+.5)*s,s]}
+function sparks(x,y,n,cols,speed,grav){
+ for(let i=0;i<n;i++){const a=Math.random()*6.283,sp=(.5+Math.random())*speed;
+  parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,d:.02+Math.random()*.025,z:2+Math.random()*3,rot:0,vr:.3,g:grav,col:cols[i%cols.length]})}
+ if(!raf)raf=requestAnimationFrame(tick);
+}
+function lineFx(f){
+ if(RM)return;const s=fxc.clientWidth/N;
+ const sw=document.createElement('div');sw.className='sweep '+(f.k==='row'?'h':'v');
+ if(f.k==='row')sw.style.top=f.r*12.5+'%';else sw.style.left=f.c*12.5+'%';board.appendChild(sw);
+ sw.animate(f.k==='row'?[{transform:'translateX(-30%)'},{transform:'translateX(820%)'}]:[{transform:'translateY(-30%)'},{transform:'translateY(820%)'}],{duration:380,easing:'ease-in'}).finished.then(()=>sw.remove());
+ for(let k=0;k<N;k++){const [x,y]=f.k==='row'?boardPx(f.r,k):boardPx(k,f.c);
+  for(let j=0;j<4;j++){const dir=j%2?1:-1,sp=(1+Math.random()*2.2)*s/16;
+   parts.push({x,y,vx:f.k==='row'?(Math.random()-.5)*s/20:dir*sp,vy:f.k==='row'?dir*sp:(Math.random()-.5)*s/20,l:1,d:.035,z:2+Math.random()*2.5,rot:0,vr:.2,g:0,col:j%3?'#fff6c8':'#ffc145'})}}
+ if(!raf)raf=requestAnimationFrame(tick);
+}
+function bombFx(f){
+ if(RM)return;const [x,y,s]=boardPx(f.r,f.c);
+ const ring=document.createElement('div');ring.className='shock';const size=(f.d*2+2)*12.5;ring.style.width=ring.style.height=size+'%';ring.style.left=((f.c+.5)*12.5-size/2)+'%';ring.style.top=((f.r+.5)*12.5-size/2)+'%';board.appendChild(ring);
+ ring.animate([{transform:'scale(.15)',opacity:1},{transform:'scale(1.15)',opacity:0}],{duration:520,easing:'cubic-bezier(.1,.7,.3,1)'}).finished.then(()=>ring.remove());
+ const fire=document.createElement('div');fire.className='fire';fire.style.width=fire.style.height=size*.9+'%';fire.style.left=((f.c+.5)*12.5-size*.45)+'%';fire.style.top=((f.r+.5)*12.5-size*.45)+'%';board.appendChild(fire);
+ fire.animate([{transform:'scale(.3)',opacity:1},{transform:'scale(1)',opacity:.9,offset:.35},{transform:'scale(1.2)',opacity:0}],{duration:600}).finished.then(()=>fire.remove());
+ sparks(x,y,f.d>1?70:42,['#ffe066','#ff8a3d','#ff5a2a','#fff6c8'],s/9,s/300);
+}
+function rainbowFx(f){
+ if(RM||f.r===undefined)return;const [x0,y0,s]=boardPx(f.r,f.c);
+ const cols=['#ff5d73','#ffc145','#8ef06b','#5ad1ff','#b78cff','#ffffff'];
+ (f.ks||[]).slice(0,40).forEach((k,i)=>{const [r,c]=P(k),[x1,y1]=boardPx(r,c),pts=[[x0,y0]],segs=6;
+  for(let j=1;j<segs;j++){const t=j/segs;pts.push([x0+(x1-x0)*t+(Math.random()-.5)*s*.5,y0+(y1-y0)*t+(Math.random()-.5)*s*.5])}pts.push([x1,y1]);
+  bolts.push({pts,col:cols[i%cols.length],l:1,d:.045});
+  sparks(x1,y1,5,[cols[i%cols.length],'#fff'],s/18,0)});
+ const ring=document.createElement('div');ring.className='rring';ring.style.left=(f.c*12.5-12.5)+'%';ring.style.top=(f.r*12.5-12.5)+'%';board.appendChild(ring);
+ ring.animate([{transform:'scale(.2) rotate(0)',opacity:1},{transform:'scale(2.4) rotate(180deg)',opacity:0}],{duration:650,easing:'ease-out'}).finished.then(()=>ring.remove());
+ if(!raf)raf=requestAnimationFrame(tick);
+}
+const ANGRY=['¡¿Dónde está mi pedido?!','¡Llevo toda la mañana esperando!','¡Así no se puede trabajar!','¡Mis clientes se van sin pan!','¡Esto no es lo que pedí!'];
+async function angry(){
+ if(RM)return;
+ const lay=$('angryL'),bk=$('baker'),bub=$('angryB');let fast=false;const anims=[];
+ const A=(el,kf,o)=>{const a=el.animate(kf,{fill:'forwards',...o,duration:fast?1:o.duration,delay:fast?0:(o.delay||0)});anims.push(a);return a.finished.catch(()=>{})};
+ const wait=ms=>new Promise(r=>{const t=setTimeout(r,ms);lay.onclick=()=>{fast=true;anims.forEach(a=>{try{a.finish()}catch(e){}});clearTimeout(t);r()}});
+ bub.textContent=ANGRY[Math.random()*ANGRY.length|0];bk.classList.remove('mad');lay.classList.remove('hidden');
+ A(lay,[{opacity:0},{opacity:1}],{duration:200});
+ await A(bk,[{transform:'translateY(110%)'},{transform:'translateY(-6%)',offset:.75},{transform:'translateY(0)'}],{duration:550,easing:'cubic-bezier(.2,.8,.3,1)'});
+ if(!fast){bk.classList.add('mad');sfx('grumble');vib([80,60,80,60,120]);}
+ A(bub,[{transform:'scale(0) rotate(-8deg)',opacity:0},{transform:'scale(1.12) rotate(3deg)',opacity:1,offset:.7},{transform:'scale(1) rotate(0)',opacity:1}],{duration:380,delay:250,easing:'ease-out'});
+ await wait(2600);
+ bk.classList.remove('mad');
+ await A(bk,[{transform:'translateY(0)'},{transform:'translateY(115%)'}],{duration:300,easing:'ease-in'});
+ await A(lay,[{opacity:1},{opacity:0}],{duration:180});
+ lay.classList.add('hidden');lay.onclick=null;anims.forEach(a=>{try{a.cancel()}catch(e){}});
 }
 const PRICE={spoon:30,roll:50,plus:70};
 const BNAME={spoon:'Cuchara',roll:'Amasador',plus:'+5 movimientos'};
@@ -922,7 +1030,7 @@ function newRound(){
  save();push();renderMap();window.scrollTo(0,0);sfx('start');
 }
 function askNewRound(){
- modal(`<h2>¿Nueva vuelta?</h2><p>Los 50 pedidos vuelven a empezar desde el nivel 1, un poco más difíciles: menos movimientos y pedidos más grandes. Conservas tus espigas, tus objetos y tus productos de oro.</p><div class="row"><button class="btn" id="m-ok">Empezar nueva vuelta</button><button class="btn ghost" id="m-no">Ahora no</button></div>`,
+ modal(`<h2>¿Nueva vuelta?</h2><p>Los 50 pedidos vuelven a empezar desde el pedido 1, un poco más difíciles: menos movimientos y pedidos más grandes. Conservas tus espigas, tus objetos y tus productos de oro.</p><div class="row"><button class="btn" id="m-ok">Empezar nueva vuelta</button><button class="btn ghost" id="m-no">Ahora no</button></div>`,
  {'m-ok':()=>{closeModal();newRound()},'m-no':closeModal});
 }
 $('newRound').onclick=askNewRound;
@@ -998,7 +1106,7 @@ function tutSuccess(){
 function tutFinish(){
  const first=!prog.tutDone;prog.tutDone=true;const gain=first?earn(20):0;save();push();
  $('game').classList.remove('tut');
- modal(`<h2>¡Ya sabes jugar!</h2><ul class="tutsum"><li><b>Pedidos:</b> completa el objetivo antes de quedarte sin movimientos. Más puntos, más estrellas.</li><li><b>Reparto:</b> al terminar, el camión se lleva la hornada y ganas espigas de trigo.</li><li><b>Tienda:</b> cambia espigas por cucharas, amasadores y +5 movimientos.</li><li><b>Reto del día:</b> el mismo tablero para todo el equipo, 3 intentos al día y ranking.</li><li><b>Oro:</b> termina el nivel 50 para ganar un producto de oro y subir de rango hasta MAESTRO OBRADOR.</li></ul>${gain?`<div class="gain">${WHEAT}+${gain} espigas por completar el tutorial</div>`:''}<div class="row"><button class="btn" id="m-go">Ir a los pedidos</button></div>`,{'m-go':()=>goMap()});
+ modal(`<h2>¡Ya sabes jugar!</h2><ul class="tutsum"><li><b>Pedidos:</b> completa el objetivo antes de quedarte sin movimientos. Más puntos, más estrellas.</li><li><b>Reparto:</b> al terminar, el camión se lleva la hornada y ganas espigas de trigo.</li><li><b>Tienda:</b> cambia espigas por cucharas, amasadores y +5 movimientos.</li><li><b>Reto del día:</b> el mismo tablero para todo el equipo, 3 intentos al día y ranking.</li><li><b>Oro:</b> termina el pedido 50 para ganar un producto de oro y subir de rango hasta MAESTRO OBRADOR.</li></ul>${gain?`<div class="gain">${WHEAT}+${gain} espigas por completar el tutorial</div>`:''}<div class="row"><button class="btn" id="m-go">Ir a los pedidos</button></div>`,{'m-go':()=>goMap()});
  confetti();sfx('win');
 }
 function startTutorial(){
@@ -1030,15 +1138,15 @@ function renderMap(){
  const nx=LEVELS.findIndex((_,i)=>!prog.stars[i]&&(i===0||prog.stars[i-1]>0));
  const lv=$('levels');lv.style.height=(ly(LEVELS.length-1)+70)+'px';
  lv.innerHTML='<svg class="trail" aria-hidden="true"></svg>'+CHAPTERS.map((n,k)=>`<div class="chap" style="top:${ly(k*10)-80}px">${n}<small>${k*10+1}–${k*10+10}</small></div>`).join('')+LEVELS.map((_,i)=>{const s=prog.stars[i],open=i===0||prog.stars[i-1]>0,x=XS[i%4],side=x>50?'right:calc(100% + 12px)':'left:calc(100% + 12px)';
-  return `<button class="lv${s?' done':''}${i===nx?' next':''}" style="left:${x}%;top:${ly(i)}px" data-i="${i}" ${open?'':'disabled'} aria-label="Nivel ${i+1}">${i+1}<span class="st">${open?'★'.repeat(s)+'☆'.repeat(3-s):'···'}</span><span class="deco" style="${side};animation-delay:-${i*.4}s;opacity:${open?1:.35}">${deco(i)}</span></button>`}).join('');
+  return `<button class="lv${s?' done':''}${i===nx?' next':''}" style="left:${x}%;top:${ly(i)}px" data-i="${i}" ${open?'':'disabled'} aria-label="Pedido ${i+1}">${i+1}<span class="st">${open?'★'.repeat(s)+'☆'.repeat(3-s):'···'}</span><span class="deco" style="${side};animation-delay:-${i*.4}s;opacity:${open?1:.35}">${deco(i)}</span></button>`}).join('');
  drawTrail();
 }
 
 $('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)startLevel(+b.dataset.i)});
-$('reset').onclick=()=>modal('<h2>¿Reiniciar?</h2><p>Se borrarán las estrellas de todos los niveles en este navegador.</p><div class="row"><button class="btn" id="m-yes">Sí, reiniciar</button><button class="btn ghost" id="m-no">Cancelar</button></div>',
+$('reset').onclick=()=>modal('<h2>¿Reiniciar?</h2><p>Se borrarán las estrellas de todos los pedidos en este navegador.</p><div class="row"><button class="btn" id="m-yes">Sí, reiniciar</button><button class="btn ghost" id="m-no">Cancelar</button></div>',
  {'m-yes':()=>{prog.stars=LEVELS.map(()=>0);save();renderMap();closeModal()},'m-no':closeModal});
 $('back').onclick=()=>{if(busy)return;busy=true;stopHint();
- modal('<h2>¿Salir del nivel?</h2><p>'+(L.weekly?'Perderás este intento del reto.':'Perderás el progreso de esta partida.')+'</p><div class="row"><button class="btn" id="m-stay">Seguir jugando</button><button class="btn ghost" id="m-map">Salir al mapa</button></div>',{'m-stay':play,'m-map':()=>goMap()})};
+ modal('<h2>¿Salir del pedido?</h2><p>'+(L.weekly?'Perderás este intento del reto.':'Perderás el progreso de esta partida.')+'</p><div class="row"><button class="btn" id="m-stay">Seguir jugando</button><button class="btn ghost" id="m-map">Salir al mapa</button></div>',{'m-stay':play,'m-map':()=>goMap()})};
 document.querySelectorAll('.bo').forEach(btn=>btn.onclick=()=>{
  if(busy)return;const b=btn.dataset.b;if(!(avail(b)>0))return;
  if(L.tut&&tutStep().boost!==b){sfx('nope');return}
@@ -1158,7 +1266,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='2.2';
+const APP_V='2.3';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
@@ -1180,6 +1288,7 @@ $('optVib').onclick=()=>{OPT.vib=!OPT.vib;saveOpt();optUI();vib(30)};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.classList.contains('bo')&&b.id!=='sndBtn'&&b.id!=='optSnd')sfx('click')});
 optUI();
 document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
+{let up=false;LEVELS.forEach((_,i)=>{if(prog.best[i]>0&&prog.stars[i]>0){const L2=lv(i),b=prog.best[i],s=b>=L2.stars[2]?3:b>=L2.stars[1]?2:1;if(s>prog.stars[i]){prog.stars[i]=s;up=true}}});if(up)save()}
 renderMap();
 initOnline();
 if(giftNow)setTimeout(()=>{const nuevo=!prog.tutDone&&!prog.stars.some(v=>v>0);
