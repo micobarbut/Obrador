@@ -108,8 +108,8 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 .gain{display:inline-flex;align-items:center;gap:6px;background:#2e1910;border-radius:99px;padding:6px 14px;color:var(--gold);font-weight:700;font-size:18px;margin-top:4px;animation:starpop .5s .9s backwards}
 .truckL{position:fixed;inset:0;z-index:25;background:radial-gradient(ellipse at 50% 70%,#3a1e1288,#120804cc);overflow:hidden;cursor:pointer}
 .truckL .road{position:absolute;left:0;right:0;top:calc(50% + 70px);height:26px;background:repeating-linear-gradient(90deg,#fff4e455 0 30px,transparent 30px 60px) center/100% 4px no-repeat,#2b1a12;box-shadow:0 -2px 0 #5a3520}
-.tk{position:absolute;left:50%;top:calc(50% + 83px);width:min(56vw,220px);margin-left:calc(min(56vw,220px) / -2);transform:translateX(130vw)}
-.tk-in{position:relative;transform:translateY(-100%)}
+.tk{position:absolute;left:50%;top:calc(50% + 83px);width:min(56vw,220px);margin-left:calc(min(56vw,220px) / -2);transform:translateX(-130vw)}
+.tk-in{position:relative;transform:translateY(-100%) scaleX(-1)}
 .tk-in::before{content:'';position:absolute;left:6%;right:6%;bottom:-4%;height:9%;border-radius:50%;background:#000;opacity:.35;filter:blur(3px)}
 .tk-img{position:relative;display:block;width:100%;height:auto;transform-origin:50% 100%}
 .tk.drive .tk-img{animation:rumble .18s infinite}
@@ -200,7 +200,7 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 </ul>
 <p class="sub" style="margin-top:12px">Truco: cambia dos piezas especiales entre sí para hacer un combo mucho más fuerte.</p>
 </section>
-<p class="foot"><span>Juego interno del equipo · versión 1.7</span><span class="opts"><button id="optSnd">Sonido: sí</button><button id="optVib">Vibración: sí</button><button id="reset">Reiniciar progreso</button></span></p>
+<p class="foot"><span>Juego interno del equipo · versión 1.8</span><span class="opts"><button id="optSnd">Sonido: sí</button><button id="optVib">Vibración: sí</button><button id="reset">Reiniciar progreso</button></span></p>
 <p class="copy">© <span class="yr">2026</span> Mono Barbudo Creations</p>
 </main>
 
@@ -801,9 +801,9 @@ async function truck(){
  lay.onclick=()=>{fast=true;anims.forEach(a=>{try{a.finish()}catch(e){}})};
  A(lay,[{opacity:0},{opacity:1}],{duration:250});
  tk.classList.add('drive');noise(.9,{f:180,type:'lowpass',v:.18});
- await A(tk,[{transform:'translateX(130vw)'},{transform:'translateX(-4%)',offset:.85},{transform:'translateX(0)'}],{duration:1000,easing:'cubic-bezier(.2,.7,.3,1)'});
+ await A(tk,[{transform:'translateX(-130vw)'},{transform:'translateX(4%)',offset:.85},{transform:'translateX(0)'}],{duration:1000,easing:'cubic-bezier(.2,.7,.3,1)'});
  tk.classList.remove('drive');
- const ir=tk.querySelector('.tk-img').getBoundingClientRect(),tx=ir.left+ir.width*.95,ty=ir.top+ir.height*.42;
+ const ir=tk.querySelector('.tk-img').getBoundingClientRect(),tx=ir.left+ir.width*.05,ty=ir.top+ir.height*.42;
  // Todos los productos del tablero: hasta 2 de cada tipo, mezclados
  const byT={};[...els.values()].forEach(el=>{const t=+el.dataset.t;if(t<6)(byT[t]=byT[t]||[]).push(el)});
  let pcs=[];for(let k=0;k<2;k++)for(const t in byT){const arr=byT[t];if(arr.length)pcs.push({el:arr.splice(Math.random()*arr.length|0,1)[0],t:+t})}
@@ -823,7 +823,7 @@ async function truck(){
  sfx('honk');vib([30,60,30]);
  await wait(350);
  tk.classList.add('drive');noise(.9,{f:220,to:600,type:'lowpass',v:.2});
- await A(tk,[{transform:'translateX(0)'},{transform:'translateX(4%)',offset:.15},{transform:'translateX(-140vw)'}],{duration:950,easing:'cubic-bezier(.6,0,.9,.6)'});
+ await A(tk,[{transform:'translateX(0)'},{transform:'translateX(-4%)',offset:.15},{transform:'translateX(140vw)'}],{duration:950,easing:'cubic-bezier(.6,0,.9,.6)'});
  tk.classList.remove('drive');
  await A(lay,[{opacity:1},{opacity:0}],{duration:250});
  lay.classList.add('hidden');lay.onclick=null;anims.forEach(a=>{try{a.cancel()}catch(e){}});
