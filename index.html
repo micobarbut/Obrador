@@ -40,6 +40,15 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b83a5c}
 .btn.ghost{background:transparent;box-shadow:none;border:2px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Fondo por rango: texturas oscuras y de bajo contraste */
+body[data-th="1"]{--bg:#2b231d;background-color:#2b231d;background-image:repeating-linear-gradient(45deg,#ffffff07 0 2px,transparent 2px 7px),repeating-linear-gradient(-45deg,#00000018 0 2px,transparent 2px 7px);background-size:auto}
+body[data-th="2"]{--bg:#2a1e16;background-color:#2a1e16;background-image:repeating-linear-gradient(0deg,#00000038 0 2px,transparent 2px 70px),repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 9px),repeating-linear-gradient(90deg,#00000012 0 40%,transparent 40% 100%);background-size:auto,auto,210px 70px}
+body[data-th="3"]{--bg:#2d1b15;background-color:#2d1b15;background-image:linear-gradient(#ffffff0b 2px,transparent 2px),linear-gradient(90deg,#ffffff0b 2px,transparent 2px),linear-gradient(135deg,#00000012 25%,transparent 25%);background-size:44px 44px,44px 44px,88px 88px}
+body[data-th="4"]{--bg:#232120;background-color:#232120;background-image:radial-gradient(circle at 30% 40%,#ffffff0c 1px,transparent 1.6px),radial-gradient(circle at 70% 80%,#ffffff09 1px,transparent 1.6px),radial-gradient(circle at 50% 10%,#00000030 2px,transparent 3px);background-size:23px 23px,37px 37px,53px 53px}
+body[data-th="5"]{--bg:#25201d;background-color:#25201d;background-image:linear-gradient(115deg,transparent 40%,#ffffff07 42%,transparent 46%),linear-gradient(35deg,transparent 55%,#ffffff06 57%,transparent 60%),linear-gradient(160deg,transparent 20%,#ffffff05 22%,transparent 25%);background-size:420px 420px,300px 300px,520px 520px}
+body[data-th="6"]{--bg:#1e1916;background-color:#1e1916;background-image:repeating-linear-gradient(45deg,#ffc14512 0 1px,transparent 1px 30px),repeating-linear-gradient(-45deg,#ffc14512 0 1px,transparent 1px 30px);background-size:auto}
+.maptruck{position:absolute;width:74px;margin-left:-37px;z-index:2;pointer-events:none;filter:drop-shadow(0 4px 3px #0007);animation:bob 2.6s ease-in-out infinite}
+.levels .lv{z-index:1}
 </style>
 </head>
 <body>
@@ -221,8 +230,8 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 .chip .ci{width:28px;height:28px;flex:none}
 @media(max-width:400px){#chipRank span{display:none}#chipRank{padding:4px 6px}}
 .banner{width:100%;margin:0 0 12px;border:0;border-radius:16px;padding:12px 16px;min-height:50px;background:linear-gradient(135deg,#ffd76a,#e9a530);color:#3b2210;font-weight:700;font-size:16px;box-shadow:0 4px 0 #7a4a08}
-.next{position:relative;display:grid;grid-template-columns:92px 1fr;gap:6px 14px;align-items:center;padding:16px;border-radius:24px;background:linear-gradient(140deg,#ff7a95,#ff9a5a 60%,#ffc145);color:#2e1208;box-shadow:0 8px 0 #1c0e08,0 16px 30px #0006;overflow:hidden}
-.next::before{content:'';position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:#fff3}
+.nextcard{position:relative;display:grid;grid-template-columns:92px 1fr;gap:6px 14px;align-items:center;padding:16px;border-radius:24px;background:linear-gradient(140deg,#ff7a95,#ff9a5a 60%,#ffc145);color:#2e1208;box-shadow:0 8px 0 #1c0e08,0 16px 30px #0006;overflow:hidden}
+.nextcard::before{content:'';position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:#fff3}
 .next-ic{width:92px;height:92px;border-radius:22px;background:#fff6;display:grid;place-items:center;box-shadow:inset 0 2px 0 #fff8}
 .next-ic svg{width:84%;height:84%;animation:bob 3s ease-in-out infinite}
 .next-tx{display:flex;flex-direction:column;line-height:1.15;position:relative}
@@ -261,7 +270,7 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 </header>
 <div class="install hidden" id="install"><button class="btn hidden" id="instBtn">Instalar en el móvil</button><p id="instHint"></p></div>
 <button class="banner hidden" id="newRoundHome"></button>
-<section class="next">
+<section class="nextcard">
 <div class="next-ic" id="nextIc"></div>
 <div class="next-tx"><small id="nextChap">Capítulo 1 · El obrador</small><b id="nextName">Pedido 1</b><span id="nextGoal"></span></div>
 <button class="btn next-go" id="nextGo">Jugar</button>
@@ -404,7 +413,7 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 </div>
 <div class="view" data-view="rango">
 <div class="vitrina"><div class="rk"><small>Tu rango</small><b id="rankName">Aprendiz</b><span id="roundLbl">Vuelta 1</span></div><div class="shelf" id="shelf"></div><button class="btn hidden" id="newRound">Empezar nueva vuelta</button></div>
-<p class="sub">Termina el pedido 50 para ganar un producto de oro y subir de rango. Con los seis serás MAESTRO OBRADOR.</p>
+<p class="sub" id="rangoTxt">Termina el pedido 50 para ganar un producto de oro y subir de rango. Con los seis serás MAESTRO OBRADOR.</p>
 </div>
 <div class="view" data-view="ajustes">
 <p class="who">Juegas como <b id="meName">sin nombre</b></p>
@@ -417,11 +426,11 @@ body::after{content:'';position:fixed;inset:-300px 0 0;pointer-events:none;z-ind
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 2.5</p>
+<p class="sub ver">Juego interno del equipo · versión 2.6</p>
 </div>
 </div>
 </div>
-<div id="goldL" class="goldL hidden" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="rays"></div><div class="gstage"><div class="gitem" id="gItem"></div><h2 id="gTitle"></h2><p id="gSub"></p><div class="gshelf" id="gShelf"></div><div class="grank" id="gRank"></div><p class="gnote">La nueva vuelta empieza en el pedido 1 y es un poco más difícil.</p><div class="row"><button class="btn" id="gGo">Empezar nueva vuelta</button><button class="btn ghost" id="gLater">Más tarde</button></div></div></div>
+<div id="goldL" class="goldL hidden" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="rays"></div><div class="gstage"><div class="gitem" id="gItem"></div><h2 id="gTitle"></h2><p id="gSub"></p><div class="gshelf" id="gShelf"></div><div class="grank" id="gRank"></div><p class="gnote" id="gNote">La ruta continúa con 50 pedidos nuevos, un poco más difíciles.</p><div class="row"><button class="btn" id="gGo">Empezar nueva vuelta</button><button class="btn ghost" id="gLater">Más tarde</button></div></div></div>
 <div id="angryL" class="angryL hidden" aria-hidden="true"><div class="bubble" id="angryB"></div><div class="baker" id="baker"><svg viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bkS" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffe1c4"/><stop offset="1" stop-color="#eeaa80"/></radialGradient><linearGradient id="bkW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6ddd0"/></linearGradient></defs>
 <g class="b-all">
 <g class="b-steam s1"><circle cx="48" cy="104" r="9" fill="#fff"/><circle cx="40" cy="92" r="6" fill="#fff"/></g>
@@ -934,7 +943,7 @@ function startLevel(i){
  if(wk&&prog.tries>=MAXT){show('map');renderMap();busy=true;modal(`<h2>Sin intentos por hoy</h2><p>Has usado tus ${MAXT} intentos del reto. Mañana habrá un tablero nuevo y ${MAXT} intentos más${prog.weekBest?' y tu mejor marca ('+fmt(prog.weekBest)+') sigue en la clasificación':''}.</p><div class="row"><button class="btn" id="m-map">Ver clasificación</button></div>`,{'m-map':()=>goMap('rank')});return}
  prevG=[];li=wk?-1:i;L=wk?{...WEEKLY}:lv(i);R=wk?mb(hash('obrador'+WK)):Math.random;
  moves=L.moves;score=0;goals={collect:{...(L.collect||{})}};boosts=wk?{spoon:1,roll:1,plus:0}:{spoon:1,roll:0,plus:0};
- const title=wk?'Reto del día':'Pedido '+(i+1);mode=null;busy=true;stopHint();setSel(null);
+ const title=wk?'Reto del día':'Pedido '+PN(i);mode=null;busy=true;stopHint();setSel(null);
  for(const el of els.values())el.remove();els.clear();iceEls.flat().forEach(e=>e.remove());
  ice=Array.from({length:N},(_,r)=>Array.from({length:N},(_,c)=>L.ice?(+L.ice[r][c]||0):0));
  iceEls=ice.map((row,r)=>row.map((_,c)=>{const d=document.createElement('div');d.style.transform=tf(r,c);board.appendChild(d);return d}));renderIce();
@@ -1094,8 +1103,8 @@ function shortGoal(L){
 function renderHome(){
  let nx=LEVELS.findIndex((_,i)=>!prog.stars[i]&&(i===0||prog.stars[i-1]>0));if(nx<0)nx=LEVELS.length-1;
  const L2=lv(nx);
- $('nextIc').innerHTML=deco(nx);$('nextChap').textContent='Capítulo '+(Math.floor(nx/10)+1)+' · '+CHAPTERS[Math.floor(nx/10)];
- $('nextName').textContent='Pedido '+(nx+1);$('nextGoal').textContent=shortGoal(L2);
+ $('nextIc').innerHTML=deco(nx);$('nextChap').textContent='Capítulo '+CN(Math.floor(nx/10))+' · '+CHAPTERS[Math.floor(nx/10)];
+ $('nextName').textContent='Pedido '+PN(nx);$('nextGoal').textContent=shortGoal(L2);
  $('nextGo').textContent=prog.stars[nx]?'Mejorar estrellas':'Jugar';$('nextGo').onclick=()=>startLevel(nx);
  $('rankChip').textContent=rankName();$('wheatTop').textContent=fmt(prog.wheat);
  const left=MAXT-prog.tries;$('tReto').textContent=left>0?(left===1?'1 intento hoy':left+' intentos hoy'):'Vuelve mañana';
@@ -1106,6 +1115,8 @@ function renderHome(){
  $('tutBtn').classList.toggle('hidden',!!prog.tutDone);
 }
 function renderVitrina(){
+ document.body.dataset.th=Math.min(prog.golds,6);
+ if($('rangoTxt'))$('rangoTxt').textContent='Termina el pedido '+PN(LEVELS.length-1)+' para ganar un producto de oro y subir de rango. Con los seis serás MAESTRO OBRADOR.';
  $('rankName').textContent=rankName();
  $('roundLbl').textContent='Vuelta '+(prog.round+1)+(prog.round?' · dificultad +'+Math.min(prog.round,6):'');
  $('shelf').innerHTML=GOLD_ORDER.map((t,k)=>`<div class="slot${k<prog.golds?' won':''}" title="${GOLD_NAMES[k].split(' ')[1]} de Oro">${sym(t)}</div>`).join('');
@@ -1117,7 +1128,7 @@ function newRound(){
  save();push();renderMap();window.scrollTo(0,0);sfx('start');
 }
 function askNewRound(){
- modal(`<h2>¿Nueva vuelta?</h2><p>Los 50 pedidos vuelven a empezar desde el pedido 1, un poco más difíciles: menos movimientos y pedidos más grandes. Conservas tus espigas, tus objetos y tus productos de oro.</p><div class="row"><button class="btn" id="m-ok">Empezar nueva vuelta</button><button class="btn ghost" id="m-no">Ahora no</button></div>`,
+ modal(`<h2>¿Nueva vuelta?</h2><p>La ruta continúa en el pedido ${(prog.round+1)*LEVELS.length+1} con 50 pedidos nuevos, un poco más difíciles: menos movimientos y pedidos más grandes. Conservas tus espigas, tus objetos y tus productos de oro.</p><div class="row"><button class="btn" id="m-ok">Empezar nueva vuelta</button><button class="btn ghost" id="m-no">Ahora no</button></div>`,
  {'m-ok':()=>{closeModal();newRound()},'m-no':closeModal});
 }
 $('newRound').onclick=askNewRound;
@@ -1129,7 +1140,7 @@ function goldShow(k){
   $('gSub').textContent=master?'¡Ya tienes todos los productos de oro! Eres MAESTRO OBRADOR.':'Consigue todos los productos para convertirte en el MAESTRO OBRADOR';
   $('gShelf').innerHTML=GOLD_ORDER.map((tt,j)=>`<div class="slot${j<prog.golds?' won':''}${j===k?' new':''}">${sym(tt)}</div>`).join('');
   $('gRank').innerHTML='';const sm=document.createElement('small');sm.textContent='Nuevo rango';const b=document.createElement('b');b.textContent=rankName();$('gRank').append(sm,b);
-  $('gGo').textContent='Empezar nueva vuelta';
+  $('gGo').textContent='Seguir la ruta';$('gNote').textContent='La ruta continúa en el pedido '+((prog.round+1)*LEVELS.length+1)+' con 50 pedidos nuevos, un poco más difíciles.';
   lay.classList.remove('hidden');lay.classList.remove('play');void lay.offsetWidth;lay.classList.add('play');
   sfx('gold');vib([60,40,60,40,200]);setTimeout(()=>confetti(['#ffd76a','#ffe9a8','#f2b233','#fff6d6','#c98a2a','#ffffff']),700);
   const done=go=>{lay.classList.add('hidden');lay.classList.remove('play');res(go)};
@@ -1193,7 +1204,7 @@ function tutSuccess(){
 function tutFinish(){
  const first=!prog.tutDone;prog.tutDone=true;const gain=first?earn(20):0;save();push();
  $('game').classList.remove('tut');
- modal(`<h2>¡Ya sabes jugar!</h2><ul class="tutsum"><li><b>Pedidos:</b> completa el objetivo antes de quedarte sin movimientos. Más puntos, más estrellas.</li><li><b>Reparto:</b> al terminar, el camión se lleva la hornada y ganas espigas de trigo.</li><li><b>Tienda:</b> cambia espigas por cucharas, amasadores y +5 movimientos.</li><li><b>Reto del día:</b> el mismo tablero para todo el equipo, 3 intentos al día y ranking.</li><li><b>Oro:</b> termina el pedido 50 para ganar un producto de oro y subir de rango hasta MAESTRO OBRADOR.</li></ul>${gain?`<div class="gain">${WHEAT}+${gain} espigas por completar el tutorial</div>`:''}<div class="row"><button class="btn" id="m-go">Ir a los pedidos</button></div>`,{'m-go':()=>goMap()});
+ modal(`<h2>¡Ya sabes jugar!</h2><ul class="tutsum"><li><b>Pedidos:</b> completa el objetivo antes de quedarte sin movimientos. Más puntos, más estrellas.</li><li><b>Reparto:</b> al terminar, el camión se lleva la hornada y ganas espigas de trigo.</li><li><b>Tienda:</b> cambia espigas por cucharas, amasadores y +5 movimientos.</li><li><b>Reto del día:</b> el mismo tablero para todo el equipo, 3 intentos al día y ranking.</li><li><b>Oro:</b> cada 50 pedidos, al final de la ruta, ganas un producto de oro y subes de rango hasta MAESTRO OBRADOR.</li></ul>${gain?`<div class="gain">${WHEAT}+${gain} espigas por completar el tutorial</div>`:''}<div class="row"><button class="btn" id="m-go">Ir a los pedidos</button></div>`,{'m-go':()=>goMap()});
  confetti();sfx('win');
 }
 function startTutorial(){
@@ -1205,14 +1216,49 @@ function startTutorial(){
 }
 $('tutGo').onclick=()=>{if(ti>=TUT.length-2)tutLoad(TUT.length-1);else tutLoad(ti+1)};
 $('tutBtn').onclick=startTutorial;
-const XS=[22,50,78,50],GAP=100,CH=80,ly=i=>130+i*GAP+Math.floor(i/10)*CH;
+// ---------- Mapa: ruta de reparto ----------
+const GAP=104,CH=80,ly=i=>235+i*GAP+Math.floor(i/10)*CH;
+const lx=i=>Math.max(16,Math.min(84,50+27*Math.sin(i*.82+.6)+9*Math.sin(i*2.07+1.3)));
+const PN=i=>prog.round*LEVELS.length+i+1;            // número de pedido continuo entre vueltas
+const CN=k=>prog.round*CHAPTERS.length+k+1;          // número de capítulo continuo
+const XS={length:0};
+const hrand=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 function deco(i){const L=LEVELS[i];if(L.collect)return sym(+Object.keys(L.collect)[0]);if(L.target)return sym(6);return '<svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="16" fill="#cdeeff" stroke="#fff" stroke-width="6"/><path d="M30 40l40 20M38 66l24-32" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>'}
+// Paisaje sobrio por capítulo
+const SCN=[
+ (x,y,v)=>v<.5?`<g transform="translate(${x} ${y})"><rect x="-16" y="-8" width="32" height="22" fill="#a8927a" stroke="#4a3a2e" stroke-width="2"/><path d="M-20-8 0-24 20-8z" fill="#7a5a48" stroke="#4a3a2e" stroke-width="2" stroke-linejoin="round"/><rect x="-4" y="2" width="8" height="12" fill="#5a4436"/></g>`:`<g transform="translate(${x} ${y})"><rect x="-3" y="0" width="6" height="15" rx="2" fill="#6b4e3a" stroke="#3d2c20" stroke-width="1.5"/><circle cx="0" cy="-8" r="13" fill="#5c6a4c" stroke="#3d4733" stroke-width="2"/><circle cx="-6" cy="-2" r="8" fill="#55623f" stroke="#3d4733" stroke-width="2"/><circle cx="7" cy="-3" r="7" fill="#617050" stroke="#3d4733" stroke-width="2"/><circle cx="-3" cy="-13" r="3.5" fill="#7d8a66"/></g>`,
+ (x,y,v)=>v<.5?`<g transform="translate(${x} ${y})" stroke="#8a7646" stroke-width="2.5" stroke-linecap="round">${[-14,-7,0,7,14].map(d=>`<path d="M${d} 12V-6"/><ellipse cx="${d}" cy="-9" rx="2.6" ry="5" fill="#a8925c"/>`).join('')}</g>`:`<g transform="translate(${x} ${y})"><rect x="-18" y="-6" width="36" height="20" fill="#9a7f66" stroke="#4a3a2e" stroke-width="2"/><path d="M-22-6 0-22 22-6z" fill="#8a4f3e" stroke="#4a3a2e" stroke-width="2" stroke-linejoin="round"/></g>`,
+ (x,y,v)=>`<g transform="translate(${x} ${y})"><rect x="-2.5" y="6" width="5" height="9" fill="#5e4636"/><path d="M0-22 12-2H6L14 10H-14L-6-2H-12z" fill="#4c5a45" stroke="#33402f" stroke-width="2" stroke-linejoin="round"/></g>`,
+ (x,y,v)=>v<.5?`<g transform="translate(${x} ${y})"><rect x="-18" y="-16" width="36" height="30" fill="#b3a08c" stroke="#4a3a2e" stroke-width="2"/><path d="M-20-16h40v8h-40z" fill="#a8706e"/><path d="M-12-16v8M-4-16v8M4-16v8M12-16v8" stroke="#d9c7b5" stroke-width="3"/><rect x="-12" y="0" width="10" height="14" fill="#5a4436"/><rect x="2" y="0" width="10" height="8" fill="#c9b48a"/></g>`:`<g transform="translate(${x} ${y})"><path d="M0 14V-14" stroke="#4a3a2e" stroke-width="3"/><circle cx="0" cy="-16" r="5" fill="#d9c08a" stroke="#4a3a2e" stroke-width="2"/></g>`,
+ (x,y,v)=>{const h=30+Math.round(v*24);return `<g transform="translate(${x} ${y})"><rect x="-14" y="${14-h}" width="28" height="${h}" fill="#7a7068" stroke="#3d3632" stroke-width="2"/>${Array.from({length:Math.floor(h/10)},(_,r)=>`<rect x="-9" y="${18-h+r*10}" width="6" height="5" fill="#c9b48a" opacity=".7"/><rect x="3" y="${18-h+r*10}" width="6" height="5" fill="#c9b48a" opacity=".55"/>`).join('')}</g>`}
+];
 function drawTrail(){
  const el=$('levels'),W=el.clientWidth,sv=el.querySelector('svg.trail');if(!W||!sv)return;
- const pts=LEVELS.map((_,i)=>[W*XS[i%4]/100,ly(i)]);
- const seg=n=>pts.slice(0,n).map((p,i)=>i?`C${pts[i-1][0]} ${pts[i-1][1]+GAP/2} ${p[0]} ${p[1]-GAP/2} ${p[0]} ${p[1]}`:`M${p[0]} ${p[1]}`).join('');
- const nx=Math.max(0,LEVELS.findIndex((_,i)=>!(prog.stars[i]>0)));const upto=nx<0?LEVELS.length:nx+1;
- sv.innerHTML=`<path d="${seg(LEVELS.length)}" stroke="#00000055" stroke-width="16" fill="none" stroke-linecap="round"/><path d="${seg(LEVELS.length)}" stroke="#fff4e4" stroke-opacity=".3" stroke-width="4" stroke-dasharray="2 12" fill="none" stroke-linecap="round"/><path d="${seg(upto)}" stroke="#ffc145" stroke-width="6" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 6px #ffc14599)"/>`;
+ const n=LEVELS.length,pts=[[W*lx(0)/100,ly(0)-170],...LEVELS.map((_,i)=>[W*lx(i)/100,ly(i)]),[W*lx(n-1)/100,ly(n-1)+80]];
+ const path=(a,b)=>{let d=`M${pts[a][0].toFixed(1)} ${pts[a][1].toFixed(1)}`;
+  for(let i=a;i<b;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+   d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}return d};
+ const all=path(0,pts.length-1);
+ let nx=LEVELS.findIndex((_,i)=>!(prog.stars[i]>0));if(nx<0)nx=n-1;
+ let scen='';
+ for(let i=0;i<n;i++){
+  const x=lx(i),ch=Math.floor(i/10);
+  for(let k=0;k<2;k++){
+   const v=hrand(i,k),side=(x<50?1:-1)*(k?-1:1),sx=x+side*(30+v*10);
+   if(sx<5||sx>95)continue;
+   const yy=ly(i)+(k?46:-24)+(v-.5)*20;
+   if(Math.abs(sx-lx(i+ (k?1:0)))<22)continue;
+   scen+=SCN[ch%SCN.length](W*sx/100,yy,v);
+  }
+ }
+ const bk=`<g transform="translate(${pts[0][0]} ${pts[0][1]+18})"><rect x="-30" y="-26" width="60" height="40" rx="4" fill="#c9b49a" stroke="#4a3a2e" stroke-width="2.5"/><path d="M-36-26h72l-6-14h-60z" fill="#a8706e" stroke="#4a3a2e" stroke-width="2.5" stroke-linejoin="round"/><path d="M-26-40v14M-14-40v14M-2-40v14M10-40v14M22-40v14" stroke="#e9d9c4" stroke-width="4"/><rect x="-8" y="-6" width="16" height="20" fill="#5a4436"/><text x="0" y="-12" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="9" font-weight="700" fill="#4a2a18">OBRADOR</text></g>`;
+ sv.innerHTML=`<g opacity=".95">${scen}</g>${bk}
+<path d="${all}" stroke="#120804" stroke-opacity=".55" stroke-width="46" fill="none" stroke-linecap="round" transform="translate(0 4)"/>
+<path d="${all}" stroke="#7d7066" stroke-width="42" fill="none" stroke-linecap="round"/>
+<path d="${all}" stroke="#4b423c" stroke-width="35" fill="none" stroke-linecap="round"/>
+<path d="${all}" stroke="#f3e6cf" stroke-opacity=".55" stroke-width="3" stroke-dasharray="14 13" fill="none"/>
+<path d="${path(0,nx+1)}" stroke="#ffc145" stroke-width="7" fill="none" stroke-linecap="round" stroke-opacity=".9" style="filter:drop-shadow(0 0 6px #ffc145aa)"/>`;
+ const t=el.querySelector('.maptruck');if(t){t.style.left=lx(nx)+'%';t.style.top=(ly(nx)-104)+'px'}
 }
 const tro=new ResizeObserver(drawTrail);tro.observe($('levels'));
 function renderMap(){
@@ -1223,9 +1269,9 @@ function renderMap(){
  const left=MAXT-prog.tries;$('wkTries').textContent=left+' de '+MAXT;$('wkDots').innerHTML=Array.from({length:MAXT},(_,i)=>`<i class="${i<prog.tries?'used':''}"></i>`).join('');
  $('playWeek').disabled=left<=0;$('playWeek').textContent=left>0?'Jugar reto':'Vuelve mañana';
  const nx=LEVELS.findIndex((_,i)=>!prog.stars[i]&&(i===0||prog.stars[i-1]>0));
- const lv=$('levels');lv.style.height=(ly(LEVELS.length-1)+70)+'px';
- lv.innerHTML='<svg class="trail" aria-hidden="true"></svg>'+CHAPTERS.map((n,k)=>`<div class="chap" style="top:${ly(k*10)-80}px">${n}<small>${k*10+1}–${k*10+10}</small></div>`).join('')+LEVELS.map((_,i)=>{const s=prog.stars[i],open=i===0||prog.stars[i-1]>0,x=XS[i%4],side=x>50?'right:calc(100% + 12px)':'left:calc(100% + 12px)';
-  return `<button class="lv${s?' done':''}${i===nx?' next':''}" style="left:${x}%;top:${ly(i)}px" data-i="${i}" ${open?'':'disabled'} aria-label="Pedido ${i+1}">${i+1}<span class="st">${open?'★'.repeat(s)+'☆'.repeat(3-s):'···'}</span><span class="deco" style="${side};animation-delay:-${i*.4}s;opacity:${open?1:.35}">${deco(i)}</span></button>`}).join('');
+ const lv=$('levels');lv.style.height=(ly(LEVELS.length-1)+110)+'px';
+ lv.innerHTML='<svg class="trail" aria-hidden="true"></svg>'+CHAPTERS.map((n,k)=>`<div class="chap" style="top:${ly(k*10)-84}px">${n}<small>${PN(k*10)}–${PN(k*10+9)}</small></div>`).join('')+'<img class="maptruck" src="img/camion.png" alt="">'+LEVELS.map((_,i)=>{const s=prog.stars[i],open=i===0||prog.stars[i-1]>0,x=lx(i),side=x>50?'right:calc(100% + 12px)':'left:calc(100% + 12px)';
+  return `<button class="lv${s?' done':''}${i===nx?' next':''}" style="left:${x}%;top:${ly(i)}px" data-i="${i}" ${open?'':'disabled'} aria-label="Pedido ${PN(i)}">${PN(i)}<span class="st">${open?'★'.repeat(s)+'☆'.repeat(3-s):'···'}</span><span class="deco" style="${side};animation-delay:-${i*.4}s;opacity:${open?1:.35}">${deco(i)}</span></button>`}).join('');
  drawTrail();
 }
 
@@ -1353,7 +1399,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='2.5';
+const APP_V='2.6';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
