@@ -154,7 +154,18 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .garname{margin:8px 0 0;text-align:center;font-size:20px;font-weight:700}
 .wheelL{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:#6b452b99}
 .wh-card{width:min(100%,380px);padding:20px 18px 18px;border-radius:24px;background:var(--bg);color:var(--txt);text-align:center;box-shadow:0 8px 0 #dcc3a2}
-.wh-card h2{margin:0 0 4px;font-size:24px}.wh-card p{margin:0 0 14px;font-size:15px}
+.wh-card h2{margin:0 0 4px;font-size:24px}
+.champ{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ch-k{font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#9a6a48}
+.ch-stage{position:relative;width:100%;height:130px;margin:4px 0;border-radius:20px;background:#fffaf2;box-shadow:0 4px 0 #dcc3a2;display:grid;place-items:center;overflow:hidden}
+.ch-cup{position:absolute;top:8px;left:50%;translate:-50% 0;font-size:34px;animation:chcup 1.6s ease-in-out infinite}
+.ch-tk{width:150px;height:auto;margin-top:34px;transform:scaleX(-1);animation:trkroll .32s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes chcup{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
+.ch-name{font-size:28px;line-height:1.1;max-width:100%;overflow-wrap:anywhere}
+.ch-pts{font-size:16px}.ch-pts b{font-size:18px}
+.ch-me{margin:4px 0 0;padding:6px 12px;border-radius:99px;background:var(--gold);font-weight:700;font-size:14px}
+.champ .row{width:100%;margin-top:10px}.champ .row .btn{flex:1}
+.champ .confeti{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;pointer-events:none}.wh-card p{margin:0 0 14px;font-size:15px}
 .wheel{position:relative;width:min(78vw,290px);aspect-ratio:1;margin:0 auto 14px}
 .wh-disc{position:absolute;inset:0;border-radius:50%;border:6px solid #fffaf2;box-shadow:0 6px 0 #c9ab88;background:conic-gradient(#ff9bb3 0 72deg,#ffd66b 0 144deg,#9fd8f5 0 216deg,#ffb07a 0 288deg,#c9b2ff 0 360deg)}
 .wh-seg{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;display:grid;place-items:center}
@@ -538,12 +549,18 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.12</p>
+<p class="sub ver">Juego interno del equipo · versión 3.13</p>
 </div>
 </div>
 </div>
 <div id="goldL" class="goldL hidden" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="rays"></div><div class="gstage"><div class="gitem" id="gItem"></div><h2 id="gTitle"></h2><p id="gSub"></p><div class="gshelf" id="gShelf"></div><div class="grank" id="gRank"></div><p class="gnote" id="gNote">La ruta continúa con 50 pedidos nuevos, un poco más difíciles.</p><div class="row"><button class="btn" id="gGo">Empezar nueva vuelta</button><button class="btn ghost" id="gLater">Más tarde</button></div></div></div>
 <div id="angryL" class="angryL hidden" aria-hidden="true"><div class="bubble" id="angryB"><svg viewBox="0 0 300 215" aria-hidden="true"><path d="M140 173Q138 196 116 210Q166 203 185 173A136 82 0 1 0 140 173Z" fill="#fef5e4" stroke="#482617" stroke-width="3.6" stroke-linejoin="round"/></svg><div class="bt" id="angryT"></div></div><div class="baker" id="baker"><div class="bk-in"><img class="bk-img" src="img/panadero.png" alt="" width="420" height="580" decoding="async"><div class="bk-flush"></div><i class="bk-puff l"></i><i class="bk-puff r"></i><i class="bk-puff l d"></i><i class="bk-puff r d"></i></div></div><p class="tk-skip">Toca para continuar</p></div>
+<div id="champL" class="wheelL hidden" role="dialog" aria-modal="true" aria-labelledby="chT">
+<div class="wh-card champ"><small class="ch-k">Reto del día de ayer</small><h2 id="chT">¡Tenemos ganador!</h2>
+<div class="ch-stage"><span class="ch-cup">🏆</span><img class="ch-tk" id="chTk" src="img/camion.png" alt=""></div>
+<b class="ch-name" id="chName" translate="no"></b><span class="ch-pts"><b id="chPts">0</b> puntos</span>
+<p class="ch-me hidden" id="chMe">¡Eres tú! Te espera una tirada en la ruleta.</p>
+<div class="row"><button class="btn" id="chGo">¡A por el reto de hoy!</button><button class="btn ghost" id="chX">Cerrar</button></div></div></div>
 <div id="wheelL" class="wheelL hidden" role="dialog" aria-modal="true" aria-labelledby="whT">
 <div class="wh-card"><h2 id="whT">¡Ruleta del capítulo!</h2><p id="whS">Has completado un capítulo. Gira la ruleta y llévate un regalo.</p>
 <div class="wheel"><div class="wh-ptr"></div><div class="wh-disc" id="whDisc"></div><button class="wh-go" id="whGo">Girar</button></div>
@@ -657,7 +674,7 @@ const KEY='obrador-match3';
 const WEEKLY={moves:20,types:ALL,weekly:true,stars:[3000,5000,7000]};
 const SKIN_IDS=['clasico','rustico','lena','hojaldre','choco','fresa','donut','vintage','oro'];
 let prog={stars:LEVELS.map(()=>0),best:LEVELS.map(()=>0),week:WK,weekBest:0,day:TODAY,tries:0,wheat:30,inv:{spoon:0,roll:0,plus:0,bomb:0,tray:0},pend:[],golds:0,round:0,skins:['clasico'],skin:'clasico',spun:[]};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0);prog.gift1=!!s.gift1;prog.tutDone=!!s.tutDone;if(s.inv){prog.inv.bomb=Math.max(0,+s.inv.bomb||0);prog.inv.tray=Math.max(0,+s.inv.tray||0)}if(s.gift){prog.inv.bomb+=Math.max(0,+s.gift.bomb||0);prog.inv.tray+=Math.max(0,+s.gift.tray||0)}if(Array.isArray(s.skins))prog.skins=['clasico',...s.skins.filter(x=>x!=='clasico'&&SKIN_IDS.includes(x))];prog.skin=prog.skins.includes(s.skin)?s.skin:'clasico';if(Array.isArray(s.spun))prog.spun=s.spun.slice(-200);if(Array.isArray(s.pend))prog.pend=s.pend.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)).slice(-7)}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0);prog.gift1=!!s.gift1;prog.tutDone=!!s.tutDone;if(s.inv){prog.inv.bomb=Math.max(0,+s.inv.bomb||0);prog.inv.tray=Math.max(0,+s.inv.tray||0)}if(s.gift){prog.inv.bomb+=Math.max(0,+s.gift.bomb||0);prog.inv.tray+=Math.max(0,+s.gift.tray||0)}if(Array.isArray(s.skins))prog.skins=['clasico',...s.skins.filter(x=>x!=='clasico'&&SKIN_IDS.includes(x))];prog.skin=prog.skins.includes(s.skin)?s.skin:'clasico';if(Array.isArray(s.spun))prog.spun=s.spun.slice(-200);if(typeof s.seenWin==='string')prog.seenWin=s.seenWin;if(Array.isArray(s.pend))prog.pend=s.pend.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)).slice(-7)}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
 // Regalo de bienvenida (una vez por jugador): 2 cucharas, 1 amasador y 1 +5
 let giftNow=false;if(!prog.gift1){prog.inv.spoon+=2;prog.inv.roll+=1;prog.inv.plus+=1;prog.gift1=true;giftNow=true;save()}
@@ -1566,8 +1583,28 @@ async function loadRank(){
 // ---------- Premio al ganador del reto del día: una tirada en la ruleta ----------
 function claimDaily(){if(!SB||!me.id||!me.secret||me.taken)return;
  rpc('claim_daily_spins',{p_id:me.id,p_secret:me.secret,p_today:TODAY}).then(r=>{if(Array.isArray(r)&&r.length){r.forEach(d=>{if(!prog.pend.includes(d))prog.pend.push(d)});save();runSpins()}}).catch(()=>{})}
+// ---------- Pantalla con el ganador del reto de ayer (una vez al día, al abrir) ----------
+let champDone=false;
+async function showChamp(){
+ if(!SB||prog.seenWin===TODAY){champDone=true;runSpins();return}
+ const y=new Date(_d.getFullYear(),_d.getMonth(),_d.getDate()-1),YD=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+ let w=null;try{w=await rpc('daily_winner',{p_day:YD})}catch(e){champDone=true;runSpins();return}
+ prog.seenWin=TODAY;save();
+ if(!w||!w.name){champDone=true;runSpins();return}
+ const go=()=>{if(!$('map').classList.contains('hidden')&&$('modal').classList.contains('hidden')&&$('wheelL').classList.contains('hidden'))open();else setTimeout(go,800)};
+ const open=()=>{closeSheet();
+  $('chName').textContent=w.name;$('chPts').textContent=fmt(+w.score||0);$('chTk').src=skinOf(w.skin).img;
+  $('chMe').classList.toggle('hidden',!(me&&w.id===me.id));
+  $('champL').classList.remove('hidden');sfx('win');vib([30,60,30]);
+  if(!RM){const c=$('champL').querySelector('.champ');for(let i=0;i<26;i++){const f=document.createElement('i');f.className='confeti';f.style.left=Math.random()*100+'%';f.style.background=['#ff6f91','#ffc145','#9fd8f5','#c9b2ff','#ffb07a'][i%5];c.appendChild(f);
+   f.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${260+Math.random()*200}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:1400+Math.random()*900,delay:Math.random()*400,easing:'cubic-bezier(.3,.6,.6,1)'}).finished.then(()=>f.remove(),()=>f.remove())}}};
+ const close=()=>{$('champL').classList.add('hidden');champDone=true;setTimeout(runSpins,300)};
+ $('chX').onclick=close;$('chGo').onclick=()=>{close();if(!prog.pend.length)openSheet('reto')};
+ go();
+}
 let spinning=false;
 async function runSpins(){
+ if(!champDone||!$('champL').classList.contains('hidden'))return;
  if(spinning||!prog.pend.length||$('map').classList.contains('hidden')||!$('modal').classList.contains('hidden')||!$('wheelL').classList.contains('hidden'))return;
  spinning=true;closeSheet();
  while(prog.pend.length){const d=prog.pend[0];
@@ -1577,7 +1614,7 @@ async function runSpins(){
  spinning=false}
 function initOnline(){
  showMe();loadRank();if(SB&&me.name){fetchCode().then(()=>{showMe();if(!me.taken&&sum(prog.best)+prog.weekBest>0)push();claimDaily()})}
- setTimeout(runSpins,1200);document.addEventListener('visibilitychange',()=>{if(!document.hidden){claimDaily();runSpins()}});
+ setTimeout(runSpins,1200);setTimeout(showChamp,700);document.addEventListener('visibilitychange',()=>{if(!document.hidden)showChamp()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){claimDaily();runSpins()}});
  setInterval(()=>{if(!document.hidden&&!$('map').classList.contains('hidden'))loadRank()},30000);
 }
 const isStand=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -1592,7 +1629,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.12';
+const APP_V='3.13';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){

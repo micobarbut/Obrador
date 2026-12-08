@@ -251,6 +251,10 @@ var CA={
 '¡Has ganado el reto del día!':'Has guanyat el repte del dia!',
 'Fuiste quien más puntos hizo el':'Has estat qui ha fet més punts el',
 '. Tu premio: una tirada en la ruleta.':'. El teu premi: una tirada a la ruleta.',
+'Reto del día de ayer':'Repte del dia d\u2019ahir',
+'¡Tenemos ganador!':'Tenim guanyador!',
+'¡Eres tú! Te espera una tirada en la ruleta.':'Ets tu! T\u2019espera una tirada a la ruleta.',
+'¡A por el reto de hoy!':'A pel repte d\u2019avui!',
 /* ---- capítols, rangs, productes d'or ---- */
 'El horno de leña':'El forn de llenya',
 'La masa madre':'La massa mare',

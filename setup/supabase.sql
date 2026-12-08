@@ -140,3 +140,4 @@ alter table public.scores
 -- restore_player devuelve también skins, skin y spun.
 -- v3.11 · La vista leaderboard incluye skin (camión de cada jugador para la clasificación)
 -- v3.12 · daily_results (mejor marca por día y jugador, rellenada por trigger) y claim_daily_spins(p_id, p_secret, p_today): tirada de ruleta para el ganador de cada reto diario
+-- v3.13 · daily_winner(p_day): nombre, puntos y camión del ganador de un reto diario cerrado (pantalla de ganador al abrir)
