@@ -138,3 +138,4 @@ alter table public.scores
 --   inv pasa a 7 posiciones [cuchara, amasador, +5, horno, bandeja, horno regalado, bandeja regalada]
 --   los camiones se suman a los ya guardados (nunca se pierden)
 -- restore_player devuelve también skins, skin y spun.
+-- v3.11 · La vista leaderboard incluye skin (camión de cada jugador para la clasificación)
