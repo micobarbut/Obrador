@@ -135,6 +135,36 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .buy{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 10px;border:0;border-radius:99px;background:var(--gold);color:#7a4a2b;font-weight:700;font-size:17px;box-shadow:0 3px 0 #a8730f}
 .buy:disabled{background:#5a3a2a;color:#a58a74;box-shadow:none;cursor:default}.buy:disabled .wh{opacity:.5}
 .item.got{animation:bump .4s}
+[hidden]{display:none!important}
+.skins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.skin{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;border:0;border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 4px 0 #9a6a48;text-align:center}
+.skin img{width:100%;max-width:130px;height:72px;object-fit:contain;transform:scaleX(-1)}
+.skin b{font-size:15px;font-weight:700;line-height:1.15}.skin small{font-size:12px;color:#f6e2cb}
+.skin .tier{position:absolute;top:8px;left:8px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#fffaf2;color:var(--txt)}
+.skin .tier.t-esp{background:#ffd6e0}.skin .tier.t-pre{background:#cfe6ff}.skin .tier.t-leg{background:var(--gold)}
+.skin .buy,.skin .use{margin-top:4px;min-height:40px;width:100%;justify-content:center}
+.skin .use{border:0;border-radius:99px;background:#fffaf2;color:var(--txt);font-weight:700;font-size:15px;box-shadow:0 3px 0 #dcc3a2}
+.skin.on{outline:3px solid var(--gold);outline-offset:-3px}.skin.on .use{background:var(--gold);box-shadow:0 3px 0 #a8730f}
+.skin.lock img{filter:grayscale(.85) opacity(.55)}.skin.lock .use{background:#ffffff33;color:#f6e2cb;box-shadow:none}
+.garage-hero{position:relative;display:grid;place-items:center;height:150px;margin:2px 0 4px;border-radius:20px;background:#fffaf2;box-shadow:0 4px 0 #dcc3a2;overflow:hidden}
+.garage-hero img{width:200px;height:auto;transform:scaleX(-1);animation:trkroll .32s ease-in-out infinite alternate}
+.garage-hero i{position:absolute;left:calc(50% + 92px);bottom:30px;width:12px;height:12px;border-radius:50%;background:#efe2cf;opacity:0;animation:gardust .9s linear infinite}.garage-hero i:nth-of-type(2){animation-delay:.3s}.garage-hero i:nth-of-type(3){animation-delay:.6s}
+@keyframes gardust{0%{opacity:.9;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(30px,-10px) scale(1.5)}}
+.garname{margin:8px 0 0;text-align:center;font-size:20px;font-weight:700}
+.wheelL{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:#6b452b99}
+.wh-card{width:min(100%,380px);padding:20px 18px 18px;border-radius:24px;background:var(--bg);color:var(--txt);text-align:center;box-shadow:0 8px 0 #dcc3a2}
+.wh-card h2{margin:0 0 4px;font-size:24px}.wh-card p{margin:0 0 14px;font-size:15px}
+.wheel{position:relative;width:min(78vw,290px);aspect-ratio:1;margin:0 auto 14px}
+.wh-disc{position:absolute;inset:0;border-radius:50%;border:6px solid #fffaf2;box-shadow:0 6px 0 #c9ab88;background:conic-gradient(#ff9bb3 0 72deg,#ffd66b 0 144deg,#9fd8f5 0 216deg,#ffb07a 0 288deg,#c9b2ff 0 360deg)}
+.wh-seg{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;display:grid;place-items:center}
+.wh-seg svg{width:46px;height:46px}.wh-seg .plus{font-size:24px}
+.wh-seg.bomb{border-radius:50%;background:repeating-conic-gradient(#ffe066 0 15deg,#ff6b35 0 30deg);padding:5px}.wh-seg.bomb svg{width:40px;height:40px;background:#fffaf2;border-radius:50%}
+.wh-ptr{position:absolute;left:50%;top:-12px;z-index:2;width:0;height:0;margin-left:-15px;border-left:15px solid transparent;border-right:15px solid transparent;border-top:28px solid var(--pink);filter:drop-shadow(0 3px 0 #b83a5c)}
+.wh-go{position:absolute;left:50%;top:50%;z-index:2;width:78px;height:78px;margin:-39px;border:5px solid #fffaf2;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;font-size:18px;box-shadow:0 4px 0 #b83a5c}
+.wh-go:disabled{opacity:.9}
+.wh-res{display:flex;flex-direction:column;align-items:center;gap:4px;margin:-4px 0 12px;animation:bump .5s}
+.wh-res b{font-size:22px}.wh-res span{font-size:14px}
+.wh-ic{width:64px;height:64px;display:grid;place-items:center}.wh-ic svg{width:56px;height:56px}.wh-ic .plus{font-size:30px}
 .gain{display:inline-flex;align-items:center;gap:6px;background:#a36a43;border-radius:99px;padding:6px 14px;color:var(--gold);font-weight:700;font-size:18px;margin-top:4px;animation:starpop .5s .9s backwards}
 .vitrina{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px;margin:0 0 18px;box-shadow:0 6px 0 #9a6a48}
 .vitrina .rk{display:flex;flex-direction:column;line-height:1.15}.vitrina .rk small{font-size:12px;color:var(--mute)}.vitrina .rk b{font-size:18px;color:var(--gold)}.vitrina .rk span{font-size:12px;color:var(--mute)}
@@ -269,18 +299,20 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .chip.stat{max-width:none;min-height:50px;padding:6px 16px 6px 8px;font-size:16px}.chip.stat .ci{width:36px;height:36px}.chip.stat span{white-space:normal;line-height:1.1;text-align:left}
 #chipWheat b{font-size:20px}
 .banner{width:100%;margin:0 0 12px;border:0;border-radius:16px;padding:12px 16px;min-height:50px;background:linear-gradient(135deg,#ffd76a,#e9a530);color:#7a4a2b;font-weight:700;font-size:16px;box-shadow:0 4px 0 #7a4a08}
-.nextcard{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;margin:12px 0 0;padding:12px;border-radius:20px;background:#fffaf2;color:var(--txt);box-shadow:0 4px 0 #dcc3a2}
+.nextcard{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;margin:12px 0 0;padding:12px;border-radius:20px;background:#fffaf2;color:var(--txt);box-shadow:0 4px 0 #dcc3a2}
 .next-ic{width:64px;height:64px;border-radius:16px;background:#f6e6d0;display:grid;place-items:center}
 .next-ic svg{width:84%;height:84%;animation:bob 3s ease-in-out infinite}
+.nexttruck{border:0;padding:4px;width:76px!important;height:64px!important;overflow:visible}.nexttruck img{width:100%;height:auto;transform:scaleX(-1);animation:trkroll .32s ease-in-out infinite alternate}
 .next-tx{display:flex;flex-direction:column;line-height:1.2;min-width:0}
 .next-tx small{font-size:12px;font-weight:600;color:#9a6a48}.next-tx b{font-size:22px;font-weight:700}.next-tx span{font-size:13px;color:#8a5a3a}
 .next-go{min-height:48px;padding:0 20px;font-size:18px;color:#fff;align-self:center}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 6px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 6px}
 .tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px 10px;border:0;border-radius:18px;background:var(--card);box-shadow:0 4px 0 #9a6a48;text-align:center;min-height:118px}
 .tile:active,.chip:active{transform:translateY(2px)}
 .tile b{font-size:15px;font-weight:600;line-height:1.1}.tile small{font-size:13px;color:var(--mute);line-height:1.2}
 .ti{width:48px;height:48px;border-radius:14px;display:grid;place-items:center}.ti svg{width:36px;height:36px}
-.t1{background:#ff6f9133}.t2{background:#ffc14533}.t3{background:#5ad1ff26}
+.t1{background:#ff6f9133}.t2{background:#ffc14533}.t3{background:#5ad1ff26}.t4{background:#fffaf233}.t4 img{width:42px;height:auto;transform:scaleX(-1)}
+.tile{padding:12px 4px 10px!important}.tile small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .tutlink{display:block;width:100%;margin:10px 0 0;background:none;border:2px dashed var(--line);border-radius:14px;min-height:46px;color:var(--gold);font-weight:600;font-size:15px}
 .secH{display:flex;align-items:center;justify-content:space-between;margin:18px 0 6px;padding:8px 14px;border-radius:16px;background:#fffaf2;box-shadow:0 3px 0 #dcc3a2}.secH h2{margin:0;font-size:22px;font-weight:600}.secH span{color:var(--mute);font-size:15px}
 .sheet{position:fixed;inset:0;z-index:18;background:#6b452b99;display:flex;align-items:flex-end;justify-content:center}
@@ -318,13 +350,14 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button class="chip stat" id="chipWheat" aria-label="Espigas: abrir la tienda"><svg class="wh" viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg><b id="wheatTop">0</b></button>
 </div>
 <section class="nextcard">
-<div class="next-ic" id="nextIc"></div>
+<button class="next-ic nexttruck" id="nextTruck" aria-label="Garaje: personaliza tu camión"><img class="skinImg" src="img/camion.png" alt=""></button><div id="nextIc" hidden></div>
 <div class="next-tx"><small id="nextChap">Capítulo 1 · El obrador</small><b id="nextName">Pedido 1</b><span id="nextGoal"></span></div>
 <button class="btn next-go" id="nextGo">Jugar</button>
 </section>
 <div class="tiles">
-<button class="tile" data-sheet="reto"><span class="ti t1"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#p6"/></svg></span><b>Reto del día</b><small id="tReto">3 intentos</small></button>
+<button class="tile" data-sheet="reto"><span class="ti t1"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#p6"/></svg></span><b>Reto</b><small id="tReto">3 intentos</small></button>
 <button class="tile" data-sheet="tienda"><span class="ti t2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg></span><b>Tienda</b><small id="tShop">0 espigas</small></button>
+<button class="tile" data-sheet="garaje"><span class="ti t4"><img id="tGarIc" src="img/camion.png" alt=""></span><b>Garaje</b><small id="tGar">Clásico</small></button>
 <button class="tile" data-sheet="ranking"><span class="ti t3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V14h5v7M9.5 21V9h5v12M16 21v-9h5v9" fill="#ffc145" stroke="#c98a2a" stroke-width=".8" stroke-linejoin="round"/><path d="M12 2.8l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="#fff6c8"/></svg></span><b>Ranking</b><small id="tRank">Hoy</small></button>
 </div>
 <button class="tutlink hidden" id="tutBtn">¿Primera vez? Aprende a jugar en 2 minutos</button>
@@ -460,8 +493,17 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 </div>
 <div class="view" data-view="tienda">
 <div class="wallet big"><svg class="wh" viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg><b id="wheat">0</b><span>espigas</span></div>
-<p class="sub">Gana espigas completando pedidos y jugando el reto del día. Los objetos se usan en los pedidos, no en el reto.</p>
+<div class="tabs stabs" role="tablist"><button class="on" data-stab="ayudas" role="tab">Ayudas</button><button data-stab="camiones" role="tab">Camiones</button></div>
+<p class="sub" id="shopSub">Gana espigas completando pedidos y jugando el reto del día. Los objetos se usan en los pedidos, no en el reto.</p>
 <div class="items" id="shopItems"></div>
+<div class="skins" id="shopSkins" hidden></div>
+</div>
+<div class="view" data-view="garaje">
+<div class="garage-hero"><img class="skinImg" id="garImg" src="img/camion.png" alt=""><i></i><i></i><i></i></div>
+<p class="garname" id="garName">Clásico</p>
+<p class="sub">Elige el camión que reparte tus pedidos. Consigue más en la tienda.</p>
+<div class="skins" id="garSkins"></div>
+<button class="btn ghost" id="garShop" style="width:100%;margin-top:12px">Comprar camiones en la tienda</button>
 </div>
 <div class="view" data-view="ranking">
 <div class="tabs" role="tablist"><button class="on" data-tab="week" role="tab">Hoy</button><button data-tab="all" role="tab">General</button></div>
@@ -484,12 +526,17 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.7</p>
+<p class="sub ver">Juego interno del equipo · versión 3.8</p>
 </div>
 </div>
 </div>
 <div id="goldL" class="goldL hidden" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="rays"></div><div class="gstage"><div class="gitem" id="gItem"></div><h2 id="gTitle"></h2><p id="gSub"></p><div class="gshelf" id="gShelf"></div><div class="grank" id="gRank"></div><p class="gnote" id="gNote">La ruta continúa con 50 pedidos nuevos, un poco más difíciles.</p><div class="row"><button class="btn" id="gGo">Empezar nueva vuelta</button><button class="btn ghost" id="gLater">Más tarde</button></div></div></div>
 <div id="angryL" class="angryL hidden" aria-hidden="true"><div class="bubble" id="angryB"><svg viewBox="0 0 300 215" aria-hidden="true"><path d="M140 173Q138 196 116 210Q166 203 185 173A136 82 0 1 0 140 173Z" fill="#fef5e4" stroke="#482617" stroke-width="3.6" stroke-linejoin="round"/></svg><div class="bt" id="angryT"></div></div><div class="baker" id="baker"><div class="bk-in"><img class="bk-img" src="img/panadero.png" alt="" width="420" height="580" decoding="async"><div class="bk-flush"></div><i class="bk-puff l"></i><i class="bk-puff r"></i><i class="bk-puff l d"></i><i class="bk-puff r d"></i></div></div><p class="tk-skip">Toca para continuar</p></div>
+<div id="wheelL" class="wheelL hidden" role="dialog" aria-modal="true" aria-labelledby="whT">
+<div class="wh-card"><h2 id="whT">¡Ruleta del capítulo!</h2><p id="whS">Has completado un capítulo. Gira la ruleta y llévate un regalo.</p>
+<div class="wheel"><div class="wh-ptr"></div><div class="wh-disc" id="whDisc"></div><button class="wh-go" id="whGo">Girar</button></div>
+<div class="wh-res hidden" id="whRes"><div class="wh-ic" id="whIc"></div><b id="whName"></b><span id="whTxt"></span></div>
+<button class="btn hidden" id="whOk" style="width:100%">Recoger</button></div></div>
 <div id="truckL" class="truckL hidden" aria-hidden="true"><div class="tk" id="tk"><div class="tk-in"><img class="tk-img" src="img/camion.png" alt="" width="360" height="264" decoding="async"><i class="puff"></i><i class="puff p2"></i></div></div><p class="tk-skip">Toca para saltar</p></div>
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
 <style>
@@ -596,8 +643,9 @@ const LEVELS=[
 LEVELS.forEach(L=>{if(!L.stars)L.stars=L.target?[L.target,Math.round(L.target*1.25/100)*100,Math.round(L.target*1.5/100)*100]:[L.moves*120,L.moves*220,L.moves*330]});
 const KEY='obrador-match3';
 const WEEKLY={moves:20,types:ALL,weekly:true,stars:[3000,5000,7000]};
-let prog={stars:LEVELS.map(()=>0),best:LEVELS.map(()=>0),week:WK,weekBest:0,day:TODAY,tries:0,wheat:30,inv:{spoon:0,roll:0,plus:0},golds:0,round:0};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0);prog.gift1=!!s.gift1;prog.tutDone=!!s.tutDone}}catch(e){}
+const SKIN_IDS=['clasico','rustico','lena','hojaldre','choco','fresa','donut','vintage','oro'];
+let prog={stars:LEVELS.map(()=>0),best:LEVELS.map(()=>0),week:WK,weekBest:0,day:TODAY,tries:0,wheat:30,inv:{spoon:0,roll:0,plus:0,bomb:0,tray:0},golds:0,round:0,skins:['clasico'],skin:'clasico',spun:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0);prog.gift1=!!s.gift1;prog.tutDone=!!s.tutDone;if(s.inv){prog.inv.bomb=Math.max(0,+s.inv.bomb||0);prog.inv.tray=Math.max(0,+s.inv.tray||0)}if(Array.isArray(s.skins))prog.skins=['clasico',...s.skins.filter(x=>x!=='clasico'&&SKIN_IDS.includes(x))];prog.skin=prog.skins.includes(s.skin)?s.skin:'clasico';if(Array.isArray(s.spun))prog.spun=s.spun.slice(-200)}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
 // Regalo de bienvenida (una vez por jugador): 2 cucharas, 1 amasador y 1 +5
 let giftNow=false;if(!prog.gift1){prog.inv.spoon+=2;prog.inv.roll+=1;prog.inv.plus+=1;prog.gift1=true;giftNow=true;save()}
@@ -791,6 +839,7 @@ async function endTurn(){
  if(won()){busy=true;await bonus();const st=score>=L.stars[2]?3:score>=L.stars[1]?2:1;const first=!prog.stars[li];const gain=earn(first?10+st*4:st);prog.stars[li]=Math.max(st,prog.stars[li]);prog.best[li]=Math.max(score,prog.best[li]);
   const goldNow=li===LEVELS.length-1&&first&&prog.golds<6&&prog.golds<=prog.round;if(goldNow)prog.golds++;
   save();push();await truck();
+  {const key=prog.round+':'+li;if(li%10===9&&first&&!prog.spun.includes(key)){prog.spun.push(key);save();await wheel()}}
   if(goldNow){const go=await goldShow(prog.golds-1);if(go)newRound();goMap();return}
   winModal(st,gain);return}
  if(moves<=0){busy=true;if(L.weekly)weeklyModal();else{await angry();loseModal()}return}
@@ -964,7 +1013,7 @@ function begin(){
  const st=new Map();for(let r=0;r<N;r++)for(let c=0;c<N;c++)st.set(G[r][c].id,r-N);
  busy=true;sync(st,(r,c)=>c*35+(N-1-r)*22);
  sfx('start');
- setTimeout(()=>{els.forEach(e=>e.style.transitionDelay='');busy=false;armHint();toast(L.weekly?'¡Reto del día!':'¡A hornear!')},RM?50:900);
+ setTimeout(()=>{els.forEach(e=>e.style.transitionDelay='');busy=false;armHint();toast(L.weekly?'¡Reto del día!':giftMsg||'¡A hornear!')},RM?50:900);
 }
 function winModal(st,gain=0){
  const last=li===LEVELS.length-1;confetti();sfx('win');sfx('stars',st);vib([40,60,40,60,120]);
@@ -1002,11 +1051,16 @@ function startLevel(i){
  do{G=Array.from({length:N},()=>Array(N).fill(null));
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){let t;do t=pick();while((c>=2&&G[r][c-1].t===t&&G[r][c-2].t===t)||(r>=2&&G[r-1][c].t===t&&G[r-2][c].t===t));G[r][c]=np(t)}
  }while(!findMove());
+ const gifts=[];if(!wk&&!(L&&L.tut)){const free=()=>{let r,c,n=0;do{r=Math.random()*N|0;c=Math.random()*N|0;n++}while(G[r][c].s&&n<50);return[r,c]};
+  if(prog.inv.bomb>0){const[r,c]=free();G[r][c].s='b';prog.inv.bomb--;gifts.push('Horno')}
+  if(prog.inv.tray>0){const[r,c]=free();G[r][c]=np(6);prog.inv.tray--;gifts.push('Bandeja arcoíris')}
+  if(gifts.length)save()}
+ giftMsg=gifts.length?'Regalo de la ruleta en el tablero: '+gifts.join(' y '):'';
  $('lvlName').textContent=title;show('game');hud();
  modal(`<h2>${title}</h2><div class="goals">${goalChips()}</div><p>${goalText()}</p><div class="row"><button class="btn" id="m-go">Empezar</button><button class="btn ghost" id="m-map">Volver al mapa</button></div>`,{'m-go':begin,'m-map':()=>goMap()});
 }
 // ---------- Efectos de piezas especiales y panadero enfadado ----------
-let bolts=[];
+let bolts=[],giftMsg='';
 function boardPx(r,c){const s=fxc.clientWidth/N;return[(c+.5)*s,(r+.5)*s,s]}
 function sparks(x,y,n,cols,speed,grav){
  for(let i=0;i<n;i++){const a=Math.random()*6.283,sp=(.5+Math.random())*speed;
@@ -1063,6 +1117,31 @@ async function angry(){
  lay.classList.add('hidden');lay.onclick=null;anims.forEach(a=>{try{a.cancel()}catch(e){}});
 }
 const PRICE={spoon:30,roll:50,plus:70};
+// Camiones (skins): precio según categoría
+const SKINS=[
+ {id:'clasico',n:'Clásico',p:0,tier:'',img:'img/camion.png'},
+ {id:'rustico',n:'Panadería rústica',p:150,tier:'bas'},
+ {id:'lena',n:'Horno de leña',p:200,tier:'bas'},
+ {id:'hojaldre',n:'Hojaldre dorado',p:250,tier:'esp'},
+ {id:'choco',n:'Choco-crujiente',p:250,tier:'esp'},
+ {id:'fresa',n:'Glaseado de fresa',p:300,tier:'esp'},
+ {id:'donut',n:'Dónut glaseado',p:300,tier:'esp'},
+ {id:'vintage',n:'Maestro pastelero',p:400,tier:'pre'},
+ {id:'oro',n:'Trigo de oro',p:600,tier:'leg'}];
+SKINS.forEach(k=>{if(!k.img)k.img='img/skins/'+k.id+'.png'});
+const TIER={bas:'Básico',esp:'Especial',pre:'Premium',leg:'Legendario'};
+const skinOf=id=>SKINS.find(k=>k.id===id)||SKINS[0];
+const skinSrc=()=>skinOf(prog.skin).img;
+function applySkin(){const k=skinOf(prog.skin);document.querySelectorAll('.skinImg,.tk-img').forEach(im=>{if(im.getAttribute('src')!==k.img)im.src=k.img});if($('tGarIc')){$('tGarIc').src=k.img;$('tGar').textContent=k.n}if($('garName'))$('garName').textContent=k.n}
+function skinCard(k,shop){const own=prog.skins.includes(k.id),on=prog.skin===k.id;
+ const tier=k.tier?`<span class="tier t-${k.tier}">${TIER[k.tier]}</span>`:'';
+ let act;if(shop)act=own?`<button class="use" data-use="${k.id}">${on?'En uso':'Usar'}</button>`:`<button class="buy" data-skin="${k.id}" ${prog.wheat<k.p?'disabled':''} aria-label="Comprar ${k.n} por ${k.p} espigas">${WHEAT}${k.p}</button>`;
+ else act=own?`<button class="use" data-use="${k.id}">${on?'En uso':'Usar'}</button>`:`<button class="use" data-goshop="1">${WHEAT} ${k.p}</button>`;
+ return `<div class="skin${on?' on':''}${own||shop?'':' lock'}">${tier}<img src="${k.img}" alt="" loading="lazy"><b>${k.n}</b>${act}</div>`}
+function renderGarage(){$('garSkins').innerHTML=SKINS.map(k=>skinCard(k,false)).join('');applySkin()}
+function useSkin(id){if(!prog.skins.includes(id))return;prog.skin=id;save();sfx('click');vib(15);applySkin();renderShop();if($('garSkins'))renderGarage();renderMap()}
+function buySkin(id){const k=skinOf(id);if(prog.skins.includes(id)||prog.wheat<k.p)return;prog.wheat-=k.p;prog.skins.push(id);prog.skin=id;save();push();sfx('boost');vib([20,40,20]);toast('¡Nuevo camión: '+k.n+'!');applySkin();renderShop();renderMap()}
+let shopTab='ayudas';
 const BNAME={spoon:'Cuchara',roll:'Amasador',plus:'+5 movimientos'};
 const BDESC={spoon:'Quita la pieza que elijas.',roll:'Limpia una fila entera.',plus:'Cinco movimientos más.'};
 const BIX={spoon:0,roll:1,plus:2};
@@ -1072,14 +1151,46 @@ const avail=b=>(boosts[b]||0)+(L&&(L.weekly||L.tut)?0:(prog.inv[b]||0));
 function use1(b){if(boosts[b]>0)boosts[b]--;else{prog.inv[b]=Math.max(0,(prog.inv[b]||0)-1);save();push()}}
 function earn(n){if(n<=0)return 0;prog.wheat=Math.min(100000,prog.wheat+n);save();return n}
 function renderShop(){
- $('wheat').textContent=fmt(prog.wheat);if($('wheatTop')){$('wheatTop').textContent=fmt(prog.wheat);$('tShop').textContent=fmt(prog.wheat)+' espigas'}
+ $('wheat').textContent=fmt(prog.wheat);
+ document.querySelectorAll('.stabs button').forEach(x=>x.classList.toggle('on',x.dataset.stab===shopTab));
+ $('shopItems').hidden=shopTab!=='ayudas';$('shopSkins').hidden=shopTab!=='camiones';
+ $('shopSub').textContent=shopTab==='ayudas'?'Gana espigas completando pedidos y jugando el reto del día. Los objetos se usan en los pedidos, no en el reto.':'Tu camión reparte todos tus pedidos. Al comprar uno, se pone en uso; cámbialo cuando quieras en el Garaje.';
+ $('shopSkins').innerHTML=SKINS.filter(k=>k.p).map(k=>skinCard(k,true)).join('');if($('wheatTop')){$('wheatTop').textContent=fmt(prog.wheat);$('tShop').textContent=fmt(prog.wheat)+' espigas'}
  $('shopItems').innerHTML=['spoon','roll','plus'].map(b=>`<div class="item"><div class="ic">${BICON[b]}</div><div class="tx"><b>${BNAME[b]}</b><span>${BDESC[b]}</span><small>Tienes ${prog.inv[b]||0}</small></div><button class="buy" data-buy="${b}" ${prog.wheat<PRICE[b]?'disabled':''} aria-label="Comprar ${BNAME[b]} por ${PRICE[b]} espigas">${WHEAT}${PRICE[b]}</button></div>`).join('');
 }
 function buy(b){
  if(prog.wheat<PRICE[b])return false;
  prog.wheat-=PRICE[b];prog.inv[b]=(prog.inv[b]||0)+1;save();push();sfx('boost');vib(20);renderShop();return true;
 }
+document.querySelectorAll('.stabs button').forEach(b=>b.onclick=()=>{shopTab=b.dataset.stab;sfx('click');renderShop()});
+$('shopSkins').addEventListener('click',e=>{const b=e.target.closest('[data-skin]');if(b&&!b.disabled){buySkin(b.dataset.skin);return}const u=e.target.closest('[data-use]');if(u)useSkin(u.dataset.use)});
+$('garSkins').addEventListener('click',e=>{const u=e.target.closest('[data-use]');if(u){useSkin(u.dataset.use);return}if(e.target.closest('[data-goshop]')){shopTab='camiones';openSheet('tienda')}});
+$('garShop').onclick=()=>{shopTab='camiones';openSheet('tienda')};
+$('nextTruck').onclick=()=>openSheet('garaje');
 $('shopItems').addEventListener('click',e=>{const bt=e.target.closest('[data-buy]');if(!bt||bt.disabled)return;if(buy(bt.dataset.buy)){const it=bt.closest('.item');it.classList.remove('got');void it.offsetWidth;it.classList.add('got')}});
+// ---------- Ruleta de regalos (al terminar cada capítulo) ----------
+const WPRIZE=[
+ {k:'spoon',n:'Cuchara',t:'Ya está en tu tienda para usarla en los pedidos.'},
+ {k:'roll',n:'Amasador',t:'Ya está en tu tienda para usarlo en los pedidos.'},
+ {k:'plus',n:'+5 movimientos',t:'Ya está en tu tienda para usarlo en los pedidos.'},
+ {k:'bomb',n:'Horno',t:'Aparecerá en una pieza al azar de tu próximo pedido.'},
+ {k:'tray',n:'Bandeja arcoíris',t:'Aparecerá en el tablero de tu próximo pedido.'}];
+const wIcon=k=>k==='bomb'?sym(0):k==='tray'?sym(6):BICON[k];
+function wheel(){return new Promise(done=>{
+ const lay=$('wheelL'),disc=$('whDisc'),go=$('whGo');
+ disc.innerHTML=WPRIZE.map((p,i)=>{const a=(i*72+36)*Math.PI/180,rr=34;return `<div class="wh-seg${p.k==='bomb'?' bomb':''}" style="left:${50+Math.sin(a)*rr}%;top:${50-Math.cos(a)*rr}%;transform:rotate(${i*72+36}deg)">${wIcon(p.k)}</div>`}).join('');
+ disc.style.transform='rotate(0deg)';$('whRes').classList.add('hidden');$('whOk').classList.add('hidden');go.disabled=false;go.classList.remove('hidden');
+ lay.classList.remove('hidden');sfx('boost');
+ go.onclick=()=>{go.disabled=true;go.classList.add('hidden');
+  const k=Math.random()*WPRIZE.length|0,turns=5+(Math.random()*2|0),end=turns*360+(360-(k*72+36))+(Math.random()*30-15),dur=RM?300:4200;
+  const an=disc.animate([{transform:'rotate(0deg)'},{transform:`rotate(${end}deg)`}],{duration:dur,easing:'cubic-bezier(.12,.75,.2,1)',fill:'forwards'});
+  let last=0;const tick=()=>{if(an.playState!=='running')return;const t=an.currentTime||0,x=Math.min(1,t/dur);const ang=end*(1-Math.pow(1-x,3.2));const seg=Math.floor(ang/72);if(seg!==last){last=seg;sfx('click')}requestAnimationFrame(tick)};requestAnimationFrame(tick);
+  an.finished.then(()=>{const p=WPRIZE[k];prog.inv[p.k]=(prog.inv[p.k]||0)+1;save();push();
+   $('whIc').innerHTML=wIcon(p.k);$('whName').textContent='¡Te ha tocado: '+p.n+'!';$('whTxt').textContent=p.t;
+   $('whRes').classList.remove('hidden');$('whOk').classList.remove('hidden');sfx('win');vib([30,50,30])});
+ };
+ $('whOk').onclick=()=>{lay.classList.add('hidden');done()};
+})}
 async function truck(){
  if(RM)return;
  const lay=$('truckL'),tk=$('tk');lay.classList.remove('hidden');
@@ -1151,12 +1262,13 @@ function lv(i){
  return L;
 }
 // ---------- Pantalla de inicio: tarjeta del siguiente pedido, accesos y paneles ----------
-const SHEETS={reto:'Reto del día',tienda:'Tienda del obrador',ranking:'Clasificación',rango:'Tu rango',ajustes:'Ajustes'};
+const SHEETS={reto:'Reto del día',tienda:'Tienda del obrador',ranking:'Clasificación',rango:'Tu rango',ajustes:'Ajustes',garaje:'Garaje'};
 function openSheet(v){
  $('sheetT').textContent=SHEETS[v]||'';document.querySelectorAll('#sheet .view').forEach(e=>e.classList.toggle('on',e.dataset.view===v));
  $('sheet').classList.remove('hidden');$('sheet').querySelector('.sheet-card').scrollTop=0;
  if(v==='tienda')renderShop();
- if(v==='ranking'){tab='week';document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab==='week'));renderRank();if(typeof loadRank==='function')loadRank()}
+ if(v==='garaje')renderGarage();
+ if(v==='ranking'){tab='week';document.querySelectorAll('.tabs button[data-tab]').forEach(x=>x.classList.toggle('on',x.dataset.tab==='week'));renderRank();if(typeof loadRank==='function')loadRank()}
  if(v==='rango')renderVitrina();
 }
 function closeSheet(){$('sheet').classList.add('hidden')}
@@ -1319,7 +1431,7 @@ function renderMap(){
  const nx=LEVELS.findIndex((_,i)=>!prog.stars[i]&&(i===0||prog.stars[i-1]>0));
  const lv=$('levels');lv.style.height=(ly(LEVELS.length-1)+60)+'px';
  lv.innerHTML='<svg class="trail" aria-hidden="true"></svg>'+CHAPTERS.map((n,k)=>`<div class="chap" style="top:${ly(k*10)-70}px">${n}<small>${PN(k*10)}–${PN(k*10+9)}</small></div>`).join('')+LEVELS.map((_,i)=>{const s=prog.stars[i],open=i===0||prog.stars[i-1]>0,x=lx(i),side=x>50?'right:calc(100% + 12px)':'left:calc(100% + 12px)';
-  return `<button class="lv${s?' done':''}${i===nx?' next':''}" style="left:${x}%;top:${ly(i)}px" data-i="${i}" ${open?'':'disabled'} aria-label="Pedido ${PN(i)}">${PN(i)}<span class="st">${open?'★'.repeat(s)+'☆'.repeat(3-s):'···'}</span>${i===nx?`<span class="maptruck${x>50?'':' r'}" style="${side}"><i></i><i></i><i></i><img src="img/camion.png" alt=""></span>`:`<span class="deco" style="${side};animation-delay:-${i*.4}s;opacity:${open?1:.35}">${deco(i)}</span>`}</button>`}).join('');
+  return `<button class="lv${s?' done':''}${i===nx?' next':''}" style="left:${x}%;top:${ly(i)}px" data-i="${i}" ${open?'':'disabled'} aria-label="Pedido ${PN(i)}">${PN(i)}<span class="st">${open?'★'.repeat(s)+'☆'.repeat(3-s):'···'}</span>${i===nx?`<span class="maptruck${x>50?'':' r'}" style="${side}"><i></i><i></i><i></i><img src="${skinSrc()}" alt=""></span>`:`<span class="deco" style="${side};animation-delay:-${i*.4}s;opacity:${open?1:.35}">${deco(i)}</span>`}</button>`}).join('');
  drawTrail();
 }
 
@@ -1363,7 +1475,7 @@ function renderRank(){
   li.append(pos,nm,val);ol.append(li)})};
  draw();
 }
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));renderRank()});
+document.querySelectorAll('.tabs button[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('.tabs button[data-tab]').forEach(x=>x.classList.toggle('on',x===b));renderRank()});
 $('playWeek').onclick=()=>{if(SB&&(!me.name||me.taken))askName(()=>startLevel('w'));else startLevel('w')};
 function askName(then){
  modal(`<h2>${me.taken?'Ese nombre ya tiene dueño':'¿Cómo te llamas?'}</h2><p>${me.taken?'Si eres tú en otro móvil, pulsa «Soy yo» y usa tu código. Si no, elige otro nombre.':'Es el nombre que verá el equipo en la clasificación. Cada nombre es único.'}</p><input class="field" id="m-name" maxlength="24" autocomplete="nickname" placeholder="Tu nombre o apodo"><p class="err" id="m-err"></p><div class="row"><button class="btn" id="m-ok">Guardar</button><button class="btn ghost" id="m-rec">Soy yo: tengo un código</button><button class="btn ghost" id="m-no">Cancelar</button></div>`,
@@ -1447,7 +1559,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.7';
+const APP_V='3.8';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
@@ -1472,6 +1584,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!
 optUI();
 document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
 {let up=false;LEVELS.forEach((_,i)=>{if(prog.best[i]>0&&prog.stars[i]>0){const L2=lv(i),b=prog.best[i],s=b>=L2.stars[2]?3:b>=L2.stars[1]?2:1;if(s>prog.stars[i]){prog.stars[i]=s;up=true}}});if(up)save()}
+applySkin();
 renderMap();
 initOnline();
 if(giftNow)setTimeout(()=>{const nuevo=!prog.tutDone&&!prog.stars.some(v=>v>0);
