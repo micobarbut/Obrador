@@ -148,7 +148,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .skin.on{outline:3px solid var(--gold);outline-offset:-3px}.skin.on .use{background:var(--gold);box-shadow:0 3px 0 #a8730f}
 .skin.lock img{filter:grayscale(.85) opacity(.55)}.skin.lock .use{background:#ffffff33;color:#f6e2cb;box-shadow:none}
 .garage-hero{position:relative;display:grid;place-items:center;height:150px;margin:2px 0 4px;border-radius:20px;background:#fffaf2;box-shadow:0 4px 0 #dcc3a2;overflow:hidden}
-.garage-hero img{width:200px;height:auto;transform:scaleX(-1);animation:trkroll .32s ease-in-out infinite alternate}
+.garage-hero img{width:auto;height:112px;max-width:72%;object-fit:contain;transform:scaleX(-1);animation:trkroll .32s ease-in-out infinite alternate}
 .garage-hero i{position:absolute;right:calc(50% + 92px);bottom:30px;width:12px;height:12px;border-radius:50%;background:#efe2cf;opacity:0;animation:gardust .9s linear infinite}.garage-hero i:nth-of-type(2){animation-delay:.3s}.garage-hero i:nth-of-type(3){animation-delay:.6s}
 @keyframes gardust{0%{opacity:.9;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-30px,-10px) scale(1.5)}}
 .garname{margin:8px 0 0;text-align:center;font-size:20px;font-weight:700}
@@ -157,9 +157,9 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .wh-card h2{margin:0 0 4px;font-size:24px}
 .champ{display:flex;flex-direction:column;align-items:center;gap:6px}
 .ch-k{font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#9a6a48}
-.ch-stage{position:relative;width:100%;height:130px;margin:4px 0;border-radius:20px;background:#fffaf2;box-shadow:0 4px 0 #dcc3a2;display:grid;place-items:center;overflow:hidden}
-.ch-cup{position:absolute;top:8px;left:50%;translate:-50% 0;font-size:34px;animation:chcup 1.6s ease-in-out infinite}
-.ch-tk{width:150px;height:auto;margin-top:34px;transform:scaleX(-1);animation:trkroll .32s ease-in-out infinite alternate;transform-origin:50% 50%}
+.ch-stage{position:relative;width:100%;height:150px;margin:4px 0;padding:8px 0 12px;box-sizing:border-box;border-radius:20px;background:#fffaf2;box-shadow:0 4px 0 #dcc3a2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden}
+.ch-cup{font-size:30px;line-height:1;animation:chcup 1.6s ease-in-out infinite}
+.ch-tk{width:auto;height:82px;max-width:70%;object-fit:contain;transform:scaleX(-1);animation:trkroll .32s ease-in-out infinite alternate;transform-origin:50% 50%}
 @keyframes chcup{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
 .ch-name{font-size:28px;line-height:1.1;max-width:100%;overflow-wrap:anywhere}
 .ch-pts{font-size:16px}.ch-pts b{font-size:18px}
@@ -549,7 +549,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.13</p>
+<p class="sub ver">Juego interno del equipo · versión 3.14</p>
 </div>
 </div>
 </div>
@@ -1629,7 +1629,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.13';
+const APP_V='3.14';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
