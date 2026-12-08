@@ -128,3 +128,13 @@ end $$;
 
 revoke all on function public.claim_name(uuid, uuid, text), public.my_code(uuid, uuid), public.restore_player(text, text), public.submit_score(uuid, uuid, text, int[], int[], text, int, text, int) from public;
 grant execute on function public.claim_name(uuid, uuid, text), public.my_code(uuid, uuid), public.restore_player(text, text), public.submit_score(uuid, uuid, text, int[], int[], text, int, text, int) to anon, authenticated;
+
+-- v3.9 · Camiones, inventario ampliado y ruletas guardados en el servidor
+alter table public.scores
+  add column if not exists skins text[] not null default array['clasico'],
+  add column if not exists skin text not null default 'clasico',
+  add column if not exists spun text[] not null default '{}';
+-- submit_score(…, p_golds, p_round, p_skins text[], p_skin text, p_spun text[]):
+--   inv pasa a 7 posiciones [cuchara, amasador, +5, horno, bandeja, horno regalado, bandeja regalada]
+--   los camiones se suman a los ya guardados (nunca se pierden)
+-- restore_player devuelve también skins, skin y spun.

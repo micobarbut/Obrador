@@ -156,9 +156,11 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .wh-card h2{margin:0 0 4px;font-size:24px}.wh-card p{margin:0 0 14px;font-size:15px}
 .wheel{position:relative;width:min(78vw,290px);aspect-ratio:1;margin:0 auto 14px}
 .wh-disc{position:absolute;inset:0;border-radius:50%;border:6px solid #fffaf2;box-shadow:0 6px 0 #c9ab88;background:conic-gradient(#ff9bb3 0 72deg,#ffd66b 0 144deg,#9fd8f5 0 216deg,#ffb07a 0 288deg,#c9b2ff 0 360deg)}
-.wh-seg{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;display:grid;place-items:center}
-.wh-seg svg{width:46px;height:46px}.wh-seg .plus{font-size:24px}
-.wh-seg.bomb{border-radius:50%;background:repeating-conic-gradient(#ffe066 0 15deg,#ff6b35 0 30deg);padding:5px}.wh-seg.bomb svg{width:40px;height:40px;background:#fffaf2;border-radius:50%}
+.wh-seg{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;display:grid;place-items:center}
+.wh-seg svg{width:38px;height:38px}.wh-seg .plus{font-size:20px}
+.wh-wheat{display:flex;flex-direction:column;align-items:center;line-height:1}.wh-wheat svg{width:24px!important;height:24px!important}.wh-wheat b{font-size:15px;font-weight:800;color:var(--txt)}
+.wh-ic .wh-wheat svg{width:40px!important;height:40px!important}.wh-ic .wh-wheat b{font-size:22px}
+.wh-seg.bomb{border-radius:50%;background:repeating-conic-gradient(#ffe066 0 15deg,#ff6b35 0 30deg);padding:4px}.wh-seg.bomb svg{width:34px;height:34px;background:#fffaf2;border-radius:50%}
 .wh-ptr{position:absolute;left:50%;top:-12px;z-index:2;width:0;height:0;margin-left:-15px;border-left:15px solid transparent;border-right:15px solid transparent;border-top:28px solid var(--pink);filter:drop-shadow(0 3px 0 #b83a5c)}
 .wh-go{position:absolute;left:50%;top:50%;z-index:2;width:78px;height:78px;margin:-39px;border:5px solid #fffaf2;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;font-size:18px;box-shadow:0 4px 0 #b83a5c}
 .wh-go:disabled{opacity:.9}
@@ -430,7 +432,9 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 #toast{position:absolute;left:0;right:0;top:40%;text-align:center;z-index:6;font-size:clamp(28px,9vw,40px);font-weight:700;color:#fff3c4;text-shadow:2px 0 #b83a5c,-2px 0 #b83a5c,0 2px #b83a5c,0 -2px #b83a5c,0 5px 0 #7a1f38,0 0 22px #ff6f91;pointer-events:none;opacity:0;padding:0 10px;line-height:1.1}
 #toast.show{animation:toast 1.15s}
 @keyframes toast{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.05)}75%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
-.boosts{display:flex;justify-content:center;gap:16px;margin-top:18px}
+.boosts{display:flex;justify-content:space-evenly;gap:6px;width:100%;width:min(100%,max(300px,calc(100dvh - 310px)));margin:18px auto 0}
+.boosts .bo{flex:0 1 62px;min-width:0}
+.bo-bomb svg,.ic-bomb svg{border-radius:50%;background:#fffaf2;padding:3px}.bo-bomb,.ic-bomb{position:relative}.bo-bomb::after,.ic-bomb::after{content:"";position:absolute;inset:6px;border-radius:50%;background:repeating-conic-gradient(#ffe066 0 15deg,#ff6b35 0 30deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));pointer-events:none}
 .bo{position:relative;width:62px;height:62px;border-radius:18px;border:0;background:var(--card);box-shadow:0 4px 0 #9a6a48;display:grid;place-items:center}
 .bo svg{width:40px;height:40px}
 .bo i{position:absolute;right:-7px;top:-7px;background:var(--pink);font-style:normal;font-size:13px;font-weight:700;border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center}
@@ -475,6 +479,8 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button class="bo" data-b="spoon" aria-label="Cuchara: quita una pieza"><svg id="ico-spoon" viewBox="0 0 48 48"><ellipse cx="16" cy="15" rx="9" ry="12" transform="rotate(-40 16 15)" fill="#e0a868" stroke="#8a5a2b" stroke-width="2.5"/><path d="M23 22l18 18" stroke="#c58a4f" stroke-width="5" stroke-linecap="round"/></svg><i>2</i></button>
 <button class="bo" data-b="roll" aria-label="Amasador: limpia una fila"><svg id="ico-roll" viewBox="0 0 48 48"><g transform="rotate(-30 24 24)"><rect x="11" y="17" width="26" height="14" rx="5" fill="#e7b678" stroke="#8a5a2b" stroke-width="2.5"/><path d="M3 24h8M37 24h8" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/></g></svg><i>1</i></button>
 <button class="bo" data-b="plus" aria-label="Cinco movimientos más"><span class="plus">+5</span><i>1</i></button>
+<button class="bo bo-bomb" data-b="bomb" aria-label="Horno: colócalo en una pieza" hidden><svg viewBox="0 0 100 100"><use href="#p0"/></svg><i>0</i></button>
+<button class="bo" data-b="tray" aria-label="Bandeja arcoíris: colócala en una pieza" hidden><svg viewBox="0 0 100 100"><use href="#p6"/></svg><i>0</i></button>
 </div>
 <p class="tip" id="tip"></p>
 <p class="copy">© <span class="yr">2026</span> Mono Barbudo Creations</p>
@@ -526,7 +532,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.8</p>
+<p class="sub ver">Juego interno del equipo · versión 3.9</p>
 </div>
 </div>
 </div>
@@ -644,8 +650,8 @@ LEVELS.forEach(L=>{if(!L.stars)L.stars=L.target?[L.target,Math.round(L.target*1.
 const KEY='obrador-match3';
 const WEEKLY={moves:20,types:ALL,weekly:true,stars:[3000,5000,7000]};
 const SKIN_IDS=['clasico','rustico','lena','hojaldre','choco','fresa','donut','vintage','oro'];
-let prog={stars:LEVELS.map(()=>0),best:LEVELS.map(()=>0),week:WK,weekBest:0,day:TODAY,tries:0,wheat:30,inv:{spoon:0,roll:0,plus:0,bomb:0,tray:0},golds:0,round:0,skins:['clasico'],skin:'clasico',spun:[]};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0);prog.gift1=!!s.gift1;prog.tutDone=!!s.tutDone;if(s.inv){prog.inv.bomb=Math.max(0,+s.inv.bomb||0);prog.inv.tray=Math.max(0,+s.inv.tray||0)}if(Array.isArray(s.skins))prog.skins=['clasico',...s.skins.filter(x=>x!=='clasico'&&SKIN_IDS.includes(x))];prog.skin=prog.skins.includes(s.skin)?s.skin:'clasico';if(Array.isArray(s.spun))prog.spun=s.spun.slice(-200)}}catch(e){}
+let prog={stars:LEVELS.map(()=>0),best:LEVELS.map(()=>0),week:WK,weekBest:0,day:TODAY,tries:0,wheat:30,inv:{spoon:0,roll:0,plus:0,bomb:0,tray:0},gift:{bomb:0,tray:0},golds:0,round:0,skins:['clasico'],skin:'clasico',spun:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0);prog.gift1=!!s.gift1;prog.tutDone=!!s.tutDone;if(s.inv){prog.inv.bomb=Math.max(0,+s.inv.bomb||0);prog.inv.tray=Math.max(0,+s.inv.tray||0)}if(s.gift){prog.gift.bomb=Math.max(0,+s.gift.bomb||0);prog.gift.tray=Math.max(0,+s.gift.tray||0)}if(Array.isArray(s.skins))prog.skins=['clasico',...s.skins.filter(x=>x!=='clasico'&&SKIN_IDS.includes(x))];prog.skin=prog.skins.includes(s.skin)?s.skin:'clasico';if(Array.isArray(s.spun))prog.spun=s.spun.slice(-200)}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
 // Regalo de bienvenida (una vez por jugador): 2 cucharas, 1 amasador y 1 +5
 let giftNow=false;if(!prog.gift1){prog.inv.spoon+=2;prog.inv.roll+=1;prog.inv.plus+=1;prog.gift1=true;giftNow=true;save()}
@@ -664,7 +670,7 @@ const hdr=()=>{const h={apikey:SB.k,'Content-Type':'application/json'};if(/^eyJ/
 const rpc=(fn,body)=>fetch(SB.u+'/rest/v1/rpc/'+fn,{method:'POST',headers:hdr(),body:JSON.stringify(body)}).then(async r=>{const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw{status:r.status,msg:String((j&&j.message)||t)};return j});
 function push(){
  if(!SB||!me.name||me.taken)return;
- const body={p_id:me.id,p_secret:me.secret,p_name:me.name,p_best:prog.best.slice(),p_stars:prog.stars.slice(),p_week:WK,p_week_best:prog.weekBest,p_day:TODAY,p_tries:prog.tries,p_wheat:prog.wheat,p_inv:[prog.inv.spoon,prog.inv.roll,prog.inv.plus],p_golds:prog.golds,p_round:prog.round};
+ const body={p_id:me.id,p_secret:me.secret,p_name:me.name,p_best:prog.best.slice(),p_stars:prog.stars.slice(),p_week:WK,p_week_best:prog.weekBest,p_day:TODAY,p_tries:prog.tries,p_wheat:prog.wheat,p_inv:[prog.inv.spoon,prog.inv.roll,prog.inv.plus,prog.inv.bomb,prog.inv.tray,prog.gift.bomb,prog.gift.tray],p_golds:prog.golds,p_round:prog.round,p_skins:prog.skins.slice(),p_skin:prog.skin,p_spun:prog.spun.slice(-300)};
  wq=wq.then(()=>rpc('submit_score',body)).then(()=>{loadRank();if(!me.code)fetchCode().then(showMe)}).catch(e=>{if(e&&/name_taken/.test(e.msg)){me.taken=true;saveMe();showMe()}else note('No se ha podido enviar tu puntuación. Se reintentará en la próxima partida.')});
 }
 const note=t=>{$('rankNote').textContent=t};
@@ -855,6 +861,7 @@ async function recover(e){
 async function useBoost0(r,c){
  if(L.tut){const st=tutStep();if(st.boost!==mode||(st.tgt&&(r!==st.tgt[0]||(st.tgt[1]>=0&&c!==st.tgt[1])))){sfx('nope');return}}
  const b=mode;mode=null;if(!(avail(b)>0)){hud();return}
+ if(b==='bomb'||b==='tray'){use1(b);sfx('boost');vib(20);const p=G[r][c];if(b==='bomb'){if(p.t===6)G[r][c]=np(pick());G[r][c].s='b'}else G[r][c]=np(6);sync();hud();armHint();return}
  use1(b);busy=true;stopHint();sfx('boost');vib(20);
  const fx=[];const set=b==='spoon'?new Set([K(r,c)]):new Set(rowK(r));if(b==='roll')fx.push({k:'row',r});
  hud();await step(set,null,1,fx);await cascade();return endTurn();
@@ -877,7 +884,7 @@ function goalText(){
  const s=p.join(' y ');return s[0].toUpperCase()+s.slice(1)+' en '+L.moves+' movimientos.';
 }
 function hud(){
- if(L&&L.tut){$('moves').textContent='∞';$('moves').parentElement.classList.remove('low');document.querySelectorAll('.bo').forEach(btn=>{const b=btn.dataset.b;btn.querySelector('i').textContent=avail(b);btn.disabled=!(avail(b)>0);btn.classList.toggle('on',mode===b)});$('tip').textContent=mode==='spoon'?'Toca la pieza marcada':mode==='roll'?'Toca una pieza de la fila marcada':'';return}
+ if(L&&L.tut){$('moves').textContent='∞';$('moves').parentElement.classList.remove('low');document.querySelectorAll('.bo').forEach(btn=>{const b=btn.dataset.b,n=avail(b);btn.querySelector('i').textContent=n;btn.disabled=!(n>0);if(b==='bomb'||b==='tray')btn.hidden=!(n>0);btn.classList.toggle('on',mode===b)});$('tip').textContent=mode==='spoon'?'Toca la pieza marcada':mode==='roll'?'Toca una pieza de la fila marcada':'';return}
  $('moves').textContent=moves;$('score').textContent=fmt(score);
  // estrellas repartidas a partes iguales; el relleno avanza por tramos hasta cada una
  const SP=[31.3,62.6,94],st=L.stars;let fr;
@@ -888,8 +895,8 @@ function hud(){
  $('goals').innerHTML=goalChips();
  if(!L.weekly){const ch=$('goals').children;vals.forEach((v,i)=>{if(prevG[i]!==undefined&&prevG[i]!==v&&ch[i])ch[i].classList.add('bump')})}prevG=vals;
  $('moves').parentElement.classList.toggle('low',moves>0&&moves<=5);
- document.querySelectorAll('.bo').forEach(btn=>{const b=btn.dataset.b;btn.querySelector('i').textContent=avail(b);btn.disabled=!(avail(b)>0);btn.classList.toggle('on',mode===b)});
- $('tip').textContent=mode==='spoon'?'Toca la pieza que quieres quitar':mode==='roll'?'Toca una fila para pasarle el rodillo':'';
+ document.querySelectorAll('.bo').forEach(btn=>{const b=btn.dataset.b,n=avail(b);btn.querySelector('i').textContent=n;btn.disabled=!(n>0);if(b==='bomb'||b==='tray')btn.hidden=!(n>0);btn.classList.toggle('on',mode===b)});
+ $('tip').textContent=mode==='spoon'?'Toca la pieza que quieres quitar':mode==='roll'?'Toca una fila para pasarle el rodillo':mode==='bomb'?'Toca la pieza donde quieres el Horno':mode==='tray'?'Toca la pieza que quieres cambiar por la Bandeja arcoíris':'';
 }
 function toast(m){toastEl.textContent=m;toastEl.classList.remove('show');void toastEl.offsetWidth;toastEl.classList.add('show')}
 
@@ -1052,8 +1059,8 @@ function startLevel(i){
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){let t;do t=pick();while((c>=2&&G[r][c-1].t===t&&G[r][c-2].t===t)||(r>=2&&G[r-1][c].t===t&&G[r-2][c].t===t));G[r][c]=np(t)}
  }while(!findMove());
  const gifts=[];if(!wk&&!(L&&L.tut)){const free=()=>{let r,c,n=0;do{r=Math.random()*N|0;c=Math.random()*N|0;n++}while(G[r][c].s&&n<50);return[r,c]};
-  if(prog.inv.bomb>0){const[r,c]=free();G[r][c].s='b';prog.inv.bomb--;gifts.push('Horno')}
-  if(prog.inv.tray>0){const[r,c]=free();G[r][c]=np(6);prog.inv.tray--;gifts.push('Bandeja arcoíris')}
+  if(prog.gift.bomb>0){const[r,c]=free();G[r][c].s='b';prog.gift.bomb--;gifts.push('Horno')}
+  if(prog.gift.tray>0){const[r,c]=free();G[r][c]=np(6);prog.gift.tray--;gifts.push('Bandeja arcoíris')}
   if(gifts.length)save()}
  giftMsg=gifts.length?'Regalo de la ruleta en el tablero: '+gifts.join(' y '):'';
  $('lvlName').textContent=title;show('game');hud();
@@ -1116,7 +1123,7 @@ async function angry(){
  await A(lay,[{opacity:1},{opacity:0}],{duration:180});
  lay.classList.add('hidden');lay.onclick=null;anims.forEach(a=>{try{a.cancel()}catch(e){}});
 }
-const PRICE={spoon:30,roll:50,plus:70};
+const PRICE={spoon:30,roll:50,plus:70,bomb:90,tray:120};const BOOSTS=['spoon','roll','plus','bomb','tray'];
 // Camiones (skins): precio según categoría
 const SKINS=[
  {id:'clasico',n:'Clásico',p:0,tier:'',img:'img/camion.png'},
@@ -1142,10 +1149,10 @@ function renderGarage(){$('garSkins').innerHTML=SKINS.map(k=>skinCard(k,false)).
 function useSkin(id){if(!prog.skins.includes(id))return;prog.skin=id;save();sfx('click');vib(15);applySkin();renderShop();if($('garSkins'))renderGarage();renderMap()}
 function buySkin(id){const k=skinOf(id);if(prog.skins.includes(id)||prog.wheat<k.p)return;prog.wheat-=k.p;prog.skins.push(id);prog.skin=id;save();push();sfx('boost');vib([20,40,20]);toast('¡Nuevo camión: '+k.n+'!');applySkin();renderShop();renderMap()}
 let shopTab='ayudas';
-const BNAME={spoon:'Cuchara',roll:'Amasador',plus:'+5 movimientos'};
-const BDESC={spoon:'Quita la pieza que elijas.',roll:'Limpia una fila entera.',plus:'Cinco movimientos más.'};
+const BNAME={spoon:'Cuchara',roll:'Amasador',plus:'+5 movimientos',bomb:'Horno',tray:'Bandeja arcoíris'};
+const BDESC={spoon:'Quita la pieza que elijas.',roll:'Limpia una fila entera.',plus:'Cinco movimientos más.',bomb:'Convierte la pieza que elijas en un Horno.',tray:'Pon una Bandeja arcoíris donde quieras.'};
 const BIX={spoon:0,roll:1,plus:2};
-const BICON={spoon:'<svg viewBox="0 0 48 48">'+$('ico-spoon').innerHTML+'</svg>',roll:'<svg viewBox="0 0 48 48">'+$('ico-roll').innerHTML+'</svg>',plus:'<span class="plus">+5</span>'};
+const BICON={spoon:'<svg viewBox="0 0 48 48">'+$('ico-spoon').innerHTML+'</svg>',roll:'<svg viewBox="0 0 48 48">'+$('ico-roll').innerHTML+'</svg>',plus:'<span class="plus">+5</span>',bomb:'<span class="ic-bomb" style="display:grid;width:44px;height:44px">'+sym(0)+'</span>',tray:sym(6)};
 const WHEAT='<svg class="wh" viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg>';
 const avail=b=>(boosts[b]||0)+(L&&(L.weekly||L.tut)?0:(prog.inv[b]||0));
 function use1(b){if(boosts[b]>0)boosts[b]--;else{prog.inv[b]=Math.max(0,(prog.inv[b]||0)-1);save();push()}}
@@ -1156,7 +1163,7 @@ function renderShop(){
  $('shopItems').hidden=shopTab!=='ayudas';$('shopSkins').hidden=shopTab!=='camiones';
  $('shopSub').textContent=shopTab==='ayudas'?'Gana espigas completando pedidos y jugando el reto del día. Los objetos se usan en los pedidos, no en el reto.':'Tu camión reparte todos tus pedidos. Al comprar uno, se pone en uso; cámbialo cuando quieras en el Garaje.';
  $('shopSkins').innerHTML=SKINS.filter(k=>k.p).map(k=>skinCard(k,true)).join('');if($('wheatTop')){$('wheatTop').textContent=fmt(prog.wheat);$('tShop').textContent=fmt(prog.wheat)+' espigas'}
- $('shopItems').innerHTML=['spoon','roll','plus'].map(b=>`<div class="item"><div class="ic">${BICON[b]}</div><div class="tx"><b>${BNAME[b]}</b><span>${BDESC[b]}</span><small>Tienes ${prog.inv[b]||0}</small></div><button class="buy" data-buy="${b}" ${prog.wheat<PRICE[b]?'disabled':''} aria-label="Comprar ${BNAME[b]} por ${PRICE[b]} espigas">${WHEAT}${PRICE[b]}</button></div>`).join('');
+ $('shopItems').innerHTML=BOOSTS.map(b=>`<div class="item"><div class="ic">${BICON[b]}</div><div class="tx"><b>${BNAME[b]}</b><span>${BDESC[b]}</span><small>Tienes ${prog.inv[b]||0}</small></div><button class="buy" data-buy="${b}" ${prog.wheat<PRICE[b]?'disabled':''} aria-label="Comprar ${BNAME[b]} por ${PRICE[b]} espigas">${WHEAT}${PRICE[b]}</button></div>`).join('');
 }
 function buy(b){
  if(prog.wheat<PRICE[b])return false;
@@ -1169,24 +1176,32 @@ $('garShop').onclick=()=>{shopTab='camiones';openSheet('tienda')};
 $('nextTruck').onclick=()=>openSheet('garaje');
 $('shopItems').addEventListener('click',e=>{const bt=e.target.closest('[data-buy]');if(!bt||bt.disabled)return;if(buy(bt.dataset.buy)){const it=bt.closest('.item');it.classList.remove('got');void it.offsetWidth;it.classList.add('got')}});
 // ---------- Ruleta de regalos (al terminar cada capítulo) ----------
+// 10 casillas: los premios comunes salen repetidos
 const WPRIZE=[
+ {k:'wheat',v:15,n:'15 espigas',t:'Ya están en tu monedero.'},
  {k:'spoon',n:'Cuchara',t:'Ya está en tu tienda para usarla en los pedidos.'},
+ {k:'wheat',v:30,n:'30 espigas',t:'Ya están en tu monedero.'},
  {k:'roll',n:'Amasador',t:'Ya está en tu tienda para usarlo en los pedidos.'},
- {k:'plus',n:'+5 movimientos',t:'Ya está en tu tienda para usarlo en los pedidos.'},
  {k:'bomb',n:'Horno',t:'Aparecerá en una pieza al azar de tu próximo pedido.'},
+ {k:'wheat',v:15,n:'15 espigas',t:'Ya están en tu monedero.'},
+ {k:'spoon',n:'Cuchara',t:'Ya está en tu tienda para usarla en los pedidos.'},
+ {k:'plus',n:'+5 movimientos',t:'Ya está en tu tienda para usarlo en los pedidos.'},
+ {k:'wheat',v:75,n:'75 espigas',t:'¡El premio gordo! Ya están en tu monedero.'},
  {k:'tray',n:'Bandeja arcoíris',t:'Aparecerá en el tablero de tu próximo pedido.'}];
-const wIcon=k=>k==='bomb'?sym(0):k==='tray'?sym(6):BICON[k];
+const WSEG=360/WPRIZE.length,WCOL=['#ff9bb3','#ffd66b','#9fd8f5','#ffb07a','#c9b2ff'];
+const wIcon=p=>p.k==='wheat'?`<span class="wh-wheat"><svg viewBox="0 0 24 24"><use href="#wheatI"/></svg><b>${p.v}</b></span>`:p.k==='bomb'?sym(0):p.k==='tray'?sym(6):BICON[p.k];
 function wheel(){return new Promise(done=>{
  const lay=$('wheelL'),disc=$('whDisc'),go=$('whGo');
- disc.innerHTML=WPRIZE.map((p,i)=>{const a=(i*72+36)*Math.PI/180,rr=34;return `<div class="wh-seg${p.k==='bomb'?' bomb':''}" style="left:${50+Math.sin(a)*rr}%;top:${50-Math.cos(a)*rr}%;transform:rotate(${i*72+36}deg)">${wIcon(p.k)}</div>`}).join('');
+ disc.style.background='conic-gradient('+WPRIZE.map((p,i)=>`${WCOL[i%5]} ${i*WSEG}deg ${(i+1)*WSEG}deg`).join(',')+')';
+ disc.innerHTML=WPRIZE.map((p,i)=>{const d=i*WSEG+WSEG/2,a=d*Math.PI/180,rr=36;return `<div class="wh-seg${p.k==='bomb'?' bomb':''}" style="left:${50+Math.sin(a)*rr}%;top:${50-Math.cos(a)*rr}%;transform:rotate(${d}deg)">${wIcon(p)}</div>`}).join('');
  disc.style.transform='rotate(0deg)';$('whRes').classList.add('hidden');$('whOk').classList.add('hidden');go.disabled=false;go.classList.remove('hidden');
  lay.classList.remove('hidden');sfx('boost');
  go.onclick=()=>{go.disabled=true;go.classList.add('hidden');
-  const k=Math.random()*WPRIZE.length|0,turns=5+(Math.random()*2|0),end=turns*360+(360-(k*72+36))+(Math.random()*30-15),dur=RM?300:4200;
+  const k=Math.random()*WPRIZE.length|0,turns=5+(Math.random()*2|0),end=turns*360+(360-(k*WSEG+WSEG/2))+(Math.random()*WSEG*.6-WSEG*.3),dur=RM?300:4200;
   const an=disc.animate([{transform:'rotate(0deg)'},{transform:`rotate(${end}deg)`}],{duration:dur,easing:'cubic-bezier(.12,.75,.2,1)',fill:'forwards'});
-  let last=0;const tick=()=>{if(an.playState!=='running')return;const t=an.currentTime||0,x=Math.min(1,t/dur);const ang=end*(1-Math.pow(1-x,3.2));const seg=Math.floor(ang/72);if(seg!==last){last=seg;sfx('click')}requestAnimationFrame(tick)};requestAnimationFrame(tick);
-  an.finished.then(()=>{const p=WPRIZE[k];prog.inv[p.k]=(prog.inv[p.k]||0)+1;save();push();
-   $('whIc').innerHTML=wIcon(p.k);$('whName').textContent='¡Te ha tocado: '+p.n+'!';$('whTxt').textContent=p.t;
+  let last=0;const tick=()=>{if(an.playState!=='running')return;const t=an.currentTime||0,x=Math.min(1,t/dur);const ang=end*(1-Math.pow(1-x,3.2));const seg=Math.floor(ang/WSEG);if(seg!==last){last=seg;sfx('click')}requestAnimationFrame(tick)};requestAnimationFrame(tick);
+  an.finished.then(()=>{const p=WPRIZE[k];if(p.k==='wheat')prog.wheat+=p.v;else if(p.k==='bomb'||p.k==='tray')prog.gift[p.k]++;else prog.inv[p.k]=(prog.inv[p.k]||0)+1;save();push();renderShop();
+   $('whIc').innerHTML=wIcon(p);$('whName').textContent='¡Te ha tocado: '+p.n+'!';$('whTxt').textContent=p.t;
    $('whRes').classList.remove('hidden');$('whOk').classList.remove('hidden');sfx('win');vib([30,50,30])});
  };
  $('whOk').onclick=()=>{lay.classList.add('hidden');done()};
@@ -1506,7 +1521,9 @@ function askRecover(then){
     if(r.week===WK)prog.weekBest=Math.max(prog.weekBest,+r.week_best||0);
     if(r.day===TODAY)prog.tries=Math.max(prog.tries,Math.min(MAXT,+r.tries||0));
     if(r.wheat!==undefined)prog.wheat=Math.max(prog.wheat,+r.wheat||0);
-    if(Array.isArray(r.inv))['spoon','roll','plus'].forEach((b,i)=>prog.inv[b]=Math.max(prog.inv[b]||0,+r.inv[i]||0));
+    if(Array.isArray(r.inv)){BOOSTS.forEach((b,i)=>prog.inv[b]=Math.max(prog.inv[b]||0,+r.inv[i]||0));prog.gift.bomb=Math.max(prog.gift.bomb,+r.inv[5]||0);prog.gift.tray=Math.max(prog.gift.tray,+r.inv[6]||0)}
+    if(Array.isArray(r.skins))r.skins.forEach(x=>{if(SKIN_IDS.includes(x)&&!prog.skins.includes(x))prog.skins.push(x)});if(r.skin&&prog.skins.includes(r.skin))prog.skin=r.skin;
+    if(Array.isArray(r.spun))r.spun.forEach(x=>{if(!prog.spun.includes(x))prog.spun.push(x)});applySkin();
     if(r.golds!==undefined){prog.golds=Math.max(prog.golds,Math.min(6,+r.golds||0));prog.round=Math.max(prog.round,+r.round||0)}
     save();renderMap();showMe();push();
     modal(`<h2>¡Hola de nuevo!</h2><p>Ya juegas como <b id="m-who"></b> en este móvil, con tu progreso y tus intentos de hoy.</p><div class="row"><button class="btn" id="m-go2">Seguir</button></div>`,{'m-go2':()=>{closeModal();if(then)then()}});$('m-who').textContent=me.name;
@@ -1559,7 +1576,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.8';
+const APP_V='3.9';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
