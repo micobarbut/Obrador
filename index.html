@@ -47,7 +47,9 @@ body[data-th="2"]{--bg:#ead9c9;background-color:#ead9c9;background-image:url(img
 body[data-th="3"]{--bg:#dcc9af;background-color:#dcc9af;background-image:url(img/fondos/r3-azulejo.jpg);background-size:440px 440px}
 /* Fondos claros: el texto que va directamente sobre el fondo pasa a marrón del panadero */
 body .secH span,body .copy,body .pts{color:var(--txt)}
-body::before{background:radial-gradient(ellipse 90% 55% at 50% -8%,#ffffff80,transparent 70%)}
+.copy{display:table;margin:22px auto 0!important;padding:4px 12px;border-radius:99px;background:#fffaf2d9;color:#8a5a3a!important}
+#game .lvl{background:#fffaf2;border-radius:99px;padding:8px 10px;box-shadow:0 3px 0 #dcc3a2;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body::before{display:none}
 body::after{display:none}
 body .logo{text-shadow:0 3px 0 #7a4a2b;-webkit-text-stroke:1.5px #7a4a2b;paint-order:stroke fill}
 body .secH h2,body .lvl,body .top .ico,body .btn.ghost,body .foot,body .foot button,body .who,body .who b,body .install p,body .code{color:#7a4a2b}
@@ -102,7 +104,17 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .lv:active{transform:scale(.94)}
 .lv .st{font-size:11px;letter-spacing:1px;margin-top:4px}
 .lv.done{background:radial-gradient(circle at 35% 30%,#ffe7a3,var(--gold) 55%,#e39a1a);color:#7a4a2b;box-shadow:0 6px 0 #a8730f,0 10px 18px #0006}
-.lv:disabled{background:#9a6442;box-shadow:0 6px 0 #8a5a3a;color:#8d6e5a;cursor:default;border-color:#ffffff10}
+.lv:disabled{background:#e3cdb0;box-shadow:0 6px 0 #c9ab88;color:#a07a5a;cursor:default;border-color:#fffaf2aa}
+.lv .maptruck{position:absolute;top:50%;width:84px;margin-top:-34px;pointer-events:none}
+.maptruck img{display:block;width:100%;height:auto;transform:scaleX(-1);animation:trkroll .32s ease-in-out infinite alternate;filter:drop-shadow(0 4px 3px #8a5a3a55)}
+.maptruck.r img{transform:none;animation-name:trkrollR}
+.maptruck i{position:absolute;bottom:4px;left:-4px;width:10px;height:10px;border-radius:50%;background:#fffaf2;border:2px solid #dcc3a2;opacity:0;animation:trkdust .9s linear infinite}
+.maptruck i:nth-child(2){animation-delay:.3s}.maptruck i:nth-child(3){animation-delay:.6s}
+.maptruck.r i{left:auto;right:-4px;animation-name:trkdustR}
+@keyframes trkroll{from{transform:scaleX(-1) translateY(0) rotate(0)}to{transform:scaleX(-1) translateY(-2px) rotate(-1.5deg)}}
+@keyframes trkrollR{from{transform:translateY(0) rotate(0)}to{transform:translateY(-2px) rotate(-1.5deg)}}
+@keyframes trkdust{0%{opacity:.9;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-22px,-8px) scale(1.4)}}
+@keyframes trkdustR{0%{opacity:.9;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(22px,-8px) scale(1.4)}}
 .lv .deco{position:absolute;width:34px;height:34px;top:50%;margin-top:-17px;pointer-events:none;animation:bob 3.4s ease-in-out infinite}
 .how{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .how li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:8px 12px 8px 8px}
@@ -255,13 +267,12 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .chip.stat{max-width:none;min-height:50px;padding:6px 16px 6px 8px;font-size:16px}.chip.stat .ci{width:36px;height:36px}.chip.stat span{white-space:normal;line-height:1.1;text-align:left}
 #chipWheat b{font-size:20px}
 .banner{width:100%;margin:0 0 12px;border:0;border-radius:16px;padding:12px 16px;min-height:50px;background:linear-gradient(135deg,#ffd76a,#e9a530);color:#7a4a2b;font-weight:700;font-size:16px;box-shadow:0 4px 0 #7a4a08}
-.nextcard{position:relative;display:grid;grid-template-columns:92px 1fr;gap:6px 14px;align-items:center;padding:16px;border-radius:24px;background:linear-gradient(140deg,#ff7a95,#ff9a5a 60%,#ffc145);color:#7a3d22;box-shadow:0 8px 0 #9a6a48,0 16px 30px #0006;overflow:hidden}
-.nextcard::before{content:'';position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:#fff3}
-.next-ic{width:92px;height:92px;border-radius:22px;background:#fff6;display:grid;place-items:center;box-shadow:inset 0 2px 0 #fff8}
+.nextcard{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;margin:12px 0 0;padding:12px;border-radius:20px;background:#fffaf2;color:var(--txt);box-shadow:0 4px 0 #dcc3a2}
+.next-ic{width:64px;height:64px;border-radius:16px;background:#f6e6d0;display:grid;place-items:center}
 .next-ic svg{width:84%;height:84%;animation:bob 3s ease-in-out infinite}
-.next-tx{display:flex;flex-direction:column;line-height:1.15;position:relative}
-.next-tx small{font-size:13px;font-weight:600;opacity:.75}.next-tx b{font-size:30px;font-weight:700}.next-tx span{font-size:15px;font-weight:500;margin-top:3px}
-.next-go{grid-column:1/-1;min-height:54px;font-size:20px;background:#a36a43;color:var(--gold);box-shadow:0 4px 0 #6b452b;margin-top:6px}
+.next-tx{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.next-tx small{font-size:12px;font-weight:600;color:#9a6a48}.next-tx b{font-size:22px;font-weight:700}.next-tx span{font-size:13px;color:#8a5a3a}
+.next-go{min-height:48px;padding:0 20px;font-size:18px;color:#fff;align-self:center}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 6px}
 .tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px 10px;border:0;border-radius:18px;background:var(--card);box-shadow:0 4px 0 #9a6a48;text-align:center;min-height:118px}
 .tile:active,.chip:active{transform:translateY(2px)}
@@ -269,7 +280,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .ti{width:48px;height:48px;border-radius:14px;display:grid;place-items:center}.ti svg{width:36px;height:36px}
 .t1{background:#ff6f9133}.t2{background:#ffc14533}.t3{background:#5ad1ff26}
 .tutlink{display:block;width:100%;margin:10px 0 0;background:none;border:2px dashed var(--line);border-radius:14px;min-height:46px;color:var(--gold);font-weight:600;font-size:15px}
-.secH{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 6px}.secH h2{margin:0;font-size:22px;font-weight:600}.secH span{color:var(--mute);font-size:15px}
+.secH{display:flex;align-items:center;justify-content:space-between;margin:18px 0 6px;padding:8px 14px;border-radius:16px;background:#fffaf2;box-shadow:0 3px 0 #dcc3a2}.secH h2{margin:0;font-size:22px;font-weight:600}.secH span{color:var(--mute);font-size:15px}
 .sheet{position:fixed;inset:0;z-index:18;background:#6b452b99;display:flex;align-items:flex-end;justify-content:center}
 .sheet-card{width:100%;max-width:560px;max-height:88dvh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:16px 16px max(24px,calc(env(safe-area-inset-bottom) + 16px));box-shadow:0 -10px 30px #0008;animation:sheetup .32s cubic-bezier(.2,.9,.3,1)}
 @keyframes sheetup{from{transform:translateY(100%)}}
@@ -304,7 +315,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button class="chip stat" id="chipRank" aria-label="Tu rango y productos de oro"><svg class="ci goldf" viewBox="0 0 100 100" aria-hidden="true"><use href="#p0"/></svg><span id="rankChip">Aprendiz</span></button>
 <button class="chip stat" id="chipWheat" aria-label="Espigas: abrir la tienda"><svg class="wh" viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg><b id="wheatTop">0</b></button>
 </div>
-<section class="nextcard hidden" aria-hidden="true">
+<section class="nextcard">
 <div class="next-ic" id="nextIc"></div>
 <div class="next-tx"><small id="nextChap">Capítulo 1 · El obrador</small><b id="nextName">Pedido 1</b><span id="nextGoal"></span></div>
 <button class="btn next-go" id="nextGo">Jugar</button>
@@ -335,11 +346,11 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .iceico{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#e6f7ff,#9fd8f5);box-shadow:inset 0 0 0 2px #fff;margin:4px}
 .pts{font-size:13px;color:var(--mute);padding:10px 0 10px 9px}
 .score{width:100%;width:min(100%,max(300px,calc(100dvh - 310px)));margin:4px auto 16px;padding:0 4px}
-.bar{height:20px;background:#d2b18f;border-radius:99px;position:relative;box-shadow:inset 0 2px 3px #0008}
+.bar{height:20px;background:#e9d6bd;border-radius:99px;position:relative;box-shadow:inset 0 2px 3px #0008}
 .bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:99px;width:0;transition:width .4s;overflow:hidden;box-shadow:0 0 10px #ff6f9166}
 .bar i::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff8 50%,transparent 70%);background-size:200% 100%;animation:sheen 2.2s linear infinite}
 @keyframes sheen{from{background-position:150% 0}to{background-position:-50% 0}}
-.bar em{position:absolute;top:50%;transform:translate(-50%,-52%);font-style:normal;font-size:34px;color:#c9a27e;line-height:1;text-shadow:0 2px 0 #9a6a48;-webkit-text-stroke:1.5px #9a6a48}
+.bar em{position:absolute;top:50%;transform:translate(-50%,-52%);font-style:normal;font-size:34px;color:#fffaf2;line-height:1;text-shadow:0 2px 0 #b07a52;-webkit-text-stroke:1.5px #b07a52}
 .bar em.on{color:var(--gold);text-shadow:0 0 8px #ffc14599}
 #score{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-size:14px;font-weight:700;line-height:1;color:#fff;text-shadow:0 1px 2px #000c;font-variant-numeric:tabular-nums;pointer-events:none}
 .tray{background:linear-gradient(160deg,#ddcbb2,#b39a7e 45%,#9c8268);padding:9px;border-radius:20px;box-shadow:inset 0 2px 0 #f0e2cd,inset 0 -3px 0 #7d654f,0 8px 0 #9a6a48,0 18px 30px #0007;width:100%;width:min(100%,max(300px,calc(100dvh - 310px)));margin:0 auto}
@@ -460,11 +471,12 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button id="chgName">Cambiar nombre</button>
 <button id="recover">Recuperar jugador en este móvil</button>
 <button id="tutBtn2">Ver el tutorial</button>
+<button id="optLang" translate="no">Idioma: Castellano</button>
 <button id="optSnd">Sonido: sí</button>
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.5</p>
+<p class="sub ver">Juego interno del equipo · versión 3.6</p>
 </div>
 </div>
 </div>
@@ -492,6 +504,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 
 <div id="updBar" class="hidden" style="position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:999;background:#ffc145;color:#2e1208;border-radius:999px;padding:8px 8px 8px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px #0008;font-weight:600;white-space:nowrap">Hay una versión nueva<button id="updBtn" style="border:0;border-radius:999px;background:#2e1208;color:#ffc145;padding:8px 14px;font-weight:600">Actualizar</button></div>
 <script src="config.js"></script>
+<script src="ca.js"></script>
 <script>
 (()=>{
 const N=8,K=(r,c)=>r+','+c,P=k=>k.split(',').map(Number);
@@ -1292,13 +1305,13 @@ function renderMap(){
  renderVitrina();
  const tot=prog.stars.reduce((a,b)=>a+b,0);
  $('total').textContent=`${tot} de ${LEVELS.length*3} ★`;renderHome();
- {const d=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});$('wkLabel').textContent=d[0].toUpperCase()+d.slice(1)}renderShop();$('wkBest').textContent=prog.weekBest?fmt(prog.weekBest)+' puntos':'sin jugar';
+ {const d=new Date().toLocaleDateString(window.LANG==='ca'?'ca-ES':'es-ES',{weekday:'long',day:'numeric',month:'long'});$('wkLabel').textContent=d[0].toUpperCase()+d.slice(1)}renderShop();$('wkBest').textContent=prog.weekBest?fmt(prog.weekBest)+' puntos':'sin jugar';
  const left=MAXT-prog.tries;$('wkTries').textContent=left+' de '+MAXT;$('wkDots').innerHTML=Array.from({length:MAXT},(_,i)=>`<i class="${i<prog.tries?'used':''}"></i>`).join('');
  $('playWeek').disabled=left<=0;$('playWeek').textContent=left>0?'Jugar reto':'Vuelve mañana';
  const nx=LEVELS.findIndex((_,i)=>!prog.stars[i]&&(i===0||prog.stars[i-1]>0));
  const lv=$('levels');lv.style.height=(ly(LEVELS.length-1)+60)+'px';
  lv.innerHTML='<svg class="trail" aria-hidden="true"></svg>'+CHAPTERS.map((n,k)=>`<div class="chap" style="top:${ly(k*10)-70}px">${n}<small>${PN(k*10)}–${PN(k*10+9)}</small></div>`).join('')+LEVELS.map((_,i)=>{const s=prog.stars[i],open=i===0||prog.stars[i-1]>0,x=lx(i),side=x>50?'right:calc(100% + 12px)':'left:calc(100% + 12px)';
-  return `<button class="lv${s?' done':''}${i===nx?' next':''}" style="left:${x}%;top:${ly(i)}px" data-i="${i}" ${open?'':'disabled'} aria-label="Pedido ${PN(i)}">${PN(i)}<span class="st">${open?'★'.repeat(s)+'☆'.repeat(3-s):'···'}</span><span class="deco" style="${side};animation-delay:-${i*.4}s;opacity:${open?1:.35}">${deco(i)}</span></button>`}).join('');
+  return `<button class="lv${s?' done':''}${i===nx?' next':''}" style="left:${x}%;top:${ly(i)}px" data-i="${i}" ${open?'':'disabled'} aria-label="Pedido ${PN(i)}">${PN(i)}<span class="st">${open?'★'.repeat(s)+'☆'.repeat(3-s):'···'}</span>${i===nx?`<span class="maptruck${x>50?'':' r'}" style="${side}"><i></i><i></i><i></i><img src="img/camion.png" alt=""></span>`:`<span class="deco" style="${side};animation-delay:-${i*.4}s;opacity:${open?1:.35}">${deco(i)}</span>`}</button>`}).join('');
  drawTrail();
 }
 
@@ -1426,7 +1439,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.5';
+const APP_V='3.6';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
@@ -1442,6 +1455,8 @@ async function checkVer(){
 }
 checkVer();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
+$('optLang').textContent=window.LANG==='ca'?'Idioma: Català':'Idioma: Castellano';
+$('optLang').onclick=()=>{try{localStorage.setItem('obrador-lang',window.LANG==='ca'?'es':'ca')}catch(e){}location.reload()};
 $('sndBtn').onclick=()=>{OPT.snd=!OPT.snd;saveOpt();optUI();if(OPT.snd)sfx('click')};
 $('optSnd').onclick=()=>{OPT.snd=!OPT.snd;saveOpt();optUI();if(OPT.snd)sfx('click')};
 $('optVib').onclick=()=>{OPT.vib=!OPT.vib;saveOpt();optUI();vib(30)};
