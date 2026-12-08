@@ -244,7 +244,7 @@ var CA={
 'intentos hoy':'intents avui','intento hoy':'intent avui','intentos':'intents','intento':'intent',
 'Reto del día':'Repte del dia',
 'Tienda':'Botiga',
-'Hoy':'Avui',
+'Hoy':'Avui','Vas ':'Posició ','.º hoy':' avui',
 'Cuchara':'Cullera','Amasador':'Pastadora',
 'barras':'barres','napolitanas':'napolitanes','dónuts':'dònuts'
 ,' y ':' i '

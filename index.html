@@ -47,8 +47,10 @@ body[data-th="2"]{--bg:#ead9c9;background-color:#ead9c9;background-image:url(img
 body[data-th="3"]{--bg:#dcc9af;background-color:#dcc9af;background-image:url(img/fondos/r3-azulejo.jpg);background-size:440px 440px}
 /* Fondos claros: el texto que va directamente sobre el fondo pasa a marrón del panadero */
 body .secH span,body .copy,body .pts{color:var(--txt)}
-.copy{display:table;margin:22px auto 0!important;padding:4px 12px;border-radius:99px;background:#fffaf2d9;color:#8a5a3a!important}
-#game .lvl{background:#fffaf2;border-radius:99px;padding:8px 10px;box-shadow:0 3px 0 #dcc3a2;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.screen:not(.hidden){min-height:100dvh;display:flex;flex-direction:column}
+.screen>.copy{margin-top:auto!important}
+.copy{display:table;align-self:center;margin:22px auto 0!important;padding:4px 12px;border-radius:99px;background:#fffaf2d9;color:#8a5a3a!important}
+#game .lvl{background:#fffaf2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body::before{display:none}
 body::after{display:none}
 body .logo{text-shadow:0 3px 0 #7a4a2b;-webkit-text-stroke:1.5px #7a4a2b;paint-order:stroke fill}
@@ -323,7 +325,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <div class="tiles">
 <button class="tile" data-sheet="reto"><span class="ti t1"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#p6"/></svg></span><b>Reto del día</b><small id="tReto">3 intentos</small></button>
 <button class="tile" data-sheet="tienda"><span class="ti t2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg></span><b>Tienda</b><small id="tShop">0 espigas</small></button>
-<button class="tile" data-sheet="ranking"><span class="ti t3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V14h5v7M9.5 21V9h5v12M16 21v-9h5v9" fill="#ffc145" stroke="#7a4a08" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 2.8l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="#fff6c8"/></svg></span><b>Ranking</b><small id="tRank">Hoy</small></button>
+<button class="tile" data-sheet="ranking"><span class="ti t3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V14h5v7M9.5 21V9h5v12M16 21v-9h5v9" fill="#ffc145" stroke="#c98a2a" stroke-width=".8" stroke-linejoin="round"/><path d="M12 2.8l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="#fff6c8"/></svg></span><b>Ranking</b><small id="tRank">Hoy</small></button>
 </div>
 <button class="tutlink hidden" id="tutBtn">¿Primera vez? Aprende a jugar en 2 minutos</button>
 <section class="sec">
@@ -339,7 +341,13 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .lvl{flex:1;font-size:21px;font-weight:600;text-align:center}
 .ico{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:none;display:grid;place-items:center;padding:0}.ico svg{width:24px;height:24px}
 .moves{background:var(--gold);color:#7a4a2b;border-radius:14px;padding:5px 12px 4px;text-align:center;line-height:1;min-width:66px}
-.moves b{display:block;font-size:30px}.moves span{font-size:12px}
+/* barra superior de la partida: Mapa, pedido y movimientos con la misma altura y letra */
+#game .top{align-items:stretch;gap:8px}
+#game .top>*{height:50px;min-height:50px;margin:0;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;line-height:1;border-radius:16px;box-shadow:0 3px 0 #dcc3a2}
+#game #back{background:#fffaf2;color:var(--txt);border:0;padding:0 14px}
+#game .lvl{flex:1;padding:0 10px;font-size:18px}
+#game .moves{min-width:0;padding:0 14px;gap:5px;box-shadow:0 3px 0 #d9a42e}
+.moves b{font-size:18px}.moves span{font-size:18px;font-weight:700}
 .goals{display:flex;gap:8px;margin:12px 0 10px;flex-wrap:wrap}
 .goal{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:12px;padding:3px 12px 3px 3px}
 .goal svg{width:38px;height:38px}.goal b{font-size:20px;font-weight:600}.goal.done b{color:#8ef06b}
@@ -410,7 +418,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 @keyframes rise{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-170%) scale(1)}}
 .goal.bump{animation:bump .35s}
 @keyframes bump{40%{transform:scale(1.15)}}
-.moves.low{background:var(--pink);color:#fff;animation:beat 1s infinite}
+.moves.low{background:var(--pink);color:#fff;animation:beat 1s infinite}#game .moves.low{box-shadow:0 3px 0 #c94a6c}
 @keyframes beat{50%{transform:scale(1.08)}}
 .bar em{transition:color .3s,transform .3s}.bar em.on{animation:stwk 2.6s ease-in-out infinite}.bar em.on:nth-of-type(2){animation-delay:.4s}.bar em.on:nth-of-type(3){animation-delay:.8s}
 .bar em.pop{animation:stpop .75s cubic-bezier(.3,1.5,.5,1)}
@@ -422,9 +430,9 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 </style>
 <div class="top">
 <button class="btn ghost" id="back" aria-label="Volver al mapa">‹ Mapa</button>
-<button class="ico" id="sndBtn" aria-label="Activar o silenciar el sonido"></button>
+<button class="ico hidden" id="sndBtn" aria-label="Activar o silenciar el sonido" hidden></button>
 <div class="lvl" id="lvlName">Pedido 1</div>
-<div class="moves"><b id="moves">0</b><span>movs.</span></div>
+<div class="moves"><b id="moves">0</b> <span>movs.</span></div>
 </div>
 <div class="tutbox" id="tutBox"><div class="tuth"><b id="tutT"></b><span id="tutN"></span></div><p id="tutX"></p><button class="btn hidden" id="tutGo">Siguiente</button></div>
 <div class="goals" id="goals"></div>
@@ -476,7 +484,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.6</p>
+<p class="sub ver">Juego interno del equipo · versión 3.7</p>
 </div>
 </div>
 </div>
@@ -1439,7 +1447,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.6';
+const APP_V='3.7';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
