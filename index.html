@@ -158,7 +158,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .champ{display:flex;flex-direction:column;align-items:center;gap:6px}
 .ch-k{font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#9a6a48}
 .ch-stage{position:relative;width:100%;height:150px;margin:4px 0;padding:8px 0 12px;box-sizing:border-box;border-radius:20px;background:#fffaf2;box-shadow:0 4px 0 #dcc3a2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden}
-.ch-cup{font-size:30px;line-height:1;animation:chcup 1.6s ease-in-out infinite}
+.ch-cup{width:auto;height:58px;animation:chcup 1.6s ease-in-out infinite;transform-origin:50% 90%}
 .ch-tk{width:auto;height:82px;max-width:70%;object-fit:contain;transform:scaleX(-1);animation:trkroll .32s ease-in-out infinite alternate;transform-origin:50% 50%}
 @keyframes chcup{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
 .ch-name{font-size:28px;line-height:1.1;max-width:100%;overflow-wrap:anywhere}
@@ -508,7 +508,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <div class="view" data-view="reto">
 <div class="weekly">
 <div><p>Un tablero nuevo cada día, el mismo para todo el equipo. 20 movimientos y 3 intentos: gana quien más puntos haga.</p>
-<p class="wk wkprize">🏆 Quien gane el reto del día se lleva una tirada en la ruleta.</p>
+<p class="wk wkprize"><img src="img/trofeo.png" alt="" style="height:20px;vertical-align:-4px;margin-right:4px">Quien gane el reto del día se lleva una tirada en la ruleta.</p>
 <p class="wk"><span id="wkLabel">Hoy</span> · Tu mejor: <b id="wkBest">—</b></p>
 <p class="wk">Intentos hoy: <span id="wkTries">3 de 3</span><span class="dots" id="wkDots"></span></p></div>
 <button class="btn" id="playWeek">Jugar reto</button>
@@ -549,7 +549,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.15</p>
+<p class="sub ver">Juego interno del equipo · versión 3.16</p>
 </div>
 </div>
 </div>
@@ -557,7 +557,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <div id="angryL" class="angryL hidden" aria-hidden="true"><div class="bubble" id="angryB"><svg viewBox="0 0 300 215" aria-hidden="true"><path d="M140 173Q138 196 116 210Q166 203 185 173A136 82 0 1 0 140 173Z" fill="#fef5e4" stroke="#482617" stroke-width="3.6" stroke-linejoin="round"/></svg><div class="bt" id="angryT"></div></div><div class="baker" id="baker"><div class="bk-in"><img class="bk-img" src="img/panadero.png" alt="" width="420" height="580" decoding="async"><div class="bk-flush"></div><i class="bk-puff l"></i><i class="bk-puff r"></i><i class="bk-puff l d"></i><i class="bk-puff r d"></i></div></div><p class="tk-skip">Toca para continuar</p></div>
 <div id="champL" class="wheelL hidden" role="dialog" aria-modal="true" aria-labelledby="chT">
 <div class="wh-card champ"><small class="ch-k">Reto del día de ayer</small><h2 id="chT">¡Tenemos ganador!</h2>
-<div class="ch-stage"><span class="ch-cup">🏆</span><img class="ch-tk" id="chTk" src="img/camion.png" alt=""></div>
+<div class="ch-stage"><img class="ch-cup" src="img/trofeo.png" alt=""><img class="ch-tk" id="chTk" src="img/camion.png" alt=""></div>
 <b class="ch-name" id="chName" translate="no"></b><span class="ch-pts"><b id="chPts">0</b> puntos</span>
 <p class="ch-me hidden" id="chMe">¡Eres tú! Te espera una tirada en la ruleta.</p>
 <div class="row"><button class="btn" id="chGo">¡A por el reto de hoy!</button><button class="btn ghost" id="chX">Cerrar</button></div></div></div>
@@ -1288,13 +1288,17 @@ function vary(b,i,d){
  }
  return L;
 }
+// Umbrales de 2 y 3 estrellas (en cientos de puntos) por vuelta (1.ª a 7.ª, tope) y pedido
+const STARS_T=[[[95,126],[140,166],[57,84],[83,93],[70,89],[89,98],[94,110],[75,94],[90,110],[112,132],[136,159],[63,90],[77,88],[72,103],[72,81],[85,106],[100,120],[75,96],[90,113],[120,140],[70,88],[80,92],[102,117],[85,102],[80,88],[87,100],[113,123],[79,97],[108,119],[125,142],[164,181],[90,101],[101,126],[124,140],[80,91],[107,124],[95,109],[84,103],[104,124],[112,127],[79,100],[107,122],[103,118],[92,112],[112,123],[107,121],[132,150],[84,113],[140,153],[147,158]],[[106,128],[139,189],[56,81],[76,88],[66,84],[82,98],[97,106],[74,84],[89,102],[108,125],[132,156],[79,84],[86,97],[70,96],[73,90],[84,104],[107,126],[56,87],[96,108],[110,127],[76,87],[94,99],[79,104],[80,118],[88,96],[76,92],[96,126],[85,114],[94,118],[117,133],[163,197],[68,98],[102,118],[127,128],[93,110],[100,126],[90,111],[95,111],[93,127],[109,142],[94,103],[87,113],[102,118],[90,131],[115,120],[115,124],[118,148],[90,118],[136,142],[148,169]],[[113,140],[133,154],[58,72],[83,96],[61,82],[94,101],[81,109],[81,92],[99,115],[102,134],[128,159],[80,92],[81,93],[75,94],[64,83],[75,114],[117,126],[70,91],[87,97],[108,120],[83,105],[93,105],[75,102],[94,121],[89,99],[97,111],[93,127],[93,102],[101,114],[95,124],[171,200],[79,88],[92,119],[123,128],[81,104],[108,132],[112,125],[97,103],[104,123],[135,148],[97,113],[86,116],[99,121],[103,127],[119,124],[85,125],[132,164],[103,128],[142,164],[140,157]],[[122,146],[135,171],[56,77],[73,97],[73,94],[74,94],[91,114],[65,81],[95,105],[103,134],[138,181],[69,82],[69,94],[73,92],[72,81],[83,106],[102,131],[68,81],[110,124],[127,136],[71,82],[98,111],[85,112],[84,105],[97,111],[85,97],[96,147],[79,92],[101,121],[129,143],[148,186],[89,97],[94,123],[123,127],[91,113],[84,110],[98,110],[97,113],[105,118],[134,139],[91,100],[96,113],[100,117],[116,125],[123,128],[113,138],[128,159],[105,127],[149,159],[130,155]],[[103,146],[146,171],[59,82],[74,92],[74,87],[71,94],[92,111],[74,85],[95,104],[109,129],[151,187],[74,82],[73,99],[74,88],[70,79],[82,106],[96,115],[68,86],[105,113],[109,131],[74,88],[91,109],[88,111],[88,102],[92,98],[93,103],[112,129],[65,102],[79,97],[107,128],[162,195],[83,110],[102,116],[130,138],[83,99],[124,144],[113,132],[103,111],[93,118],[115,145],[84,107],[84,105],[106,117],[109,120],[125,147],[110,122],[134,144],[98,115],[147,153],[154,165]],[[99,139],[145,158],[59,69],[67,92],[75,102],[72,96],[80,103],[65,79],[104,107],[107,112],[126,153],[69,87],[79,91],[86,104],[67,82],[84,102],[116,119],[63,88],[98,118],[132,147],[67,84],[73,100],[97,107],[85,113],[94,107],[86,98],[112,139],[80,98],[102,109],[103,127],[165,196],[72,104],[101,121],[136,141],[79,90],[96,138],[100,118],[98,112],[116,126],[119,149],[76,91],[89,124],[119,140],[94,103],[131,148],[96,121],[130,140],[93,118],[154,161],[156,172]],[[122,136],[154,162],[65,75],[71,90],[70,84],[73,89],[90,110],[66,77],[109,124],[117,134],[158,194],[67,78],[73,102],[80,90],[68,79],[66,90],[115,133],[74,85],[102,104],[88,108],[65,78],[81,95],[81,106],[86,99],[96,99],[73,88],[140,164],[77,111],[80,110],[91,104],[166,185],[107,120],[109,127],[134,140],[75,105],[85,104],[90,101],[100,110],[101,124],[90,106],[90,100],[118,122],[83,137],[100,118],[131,150],[99,139],[126,136],[100,124],[160,172],[151,167]]];
 function lv(i){
  const d=Math.min(prog.round,6),b=vary(LEVELS[i],i,prog.round),L={...b};
  // Cada vuelta: -2 % de movimientos, +4 % de pedido y +3 % de meta (tope en la 7.ª vuelta)
  L.moves=Math.max(12,Math.round(b.moves*(1-.02*d)));
  if(b.collect){L.collect={};for(const t in b.collect)L.collect[t]=Math.ceil(b.collect[t]*(1+.04*d))}
- if(b.target){L.target=Math.ceil(b.target*(1+.03*d)/100)*100;L.stars=[L.target,...b.stars.slice(1).map(v=>Math.round(v*(1+.03*d)/100)*100)]}
- else L.stars=b.stars.slice();
+ if(b.target)L.target=Math.ceil(b.target*(1+.03*d)/100)*100;
+ // Estrellas calibradas por vuelta con el simulador: 2★ ≈ 90 % y 3★ ≈ 70 % de las partidas ganadas
+ const st=STARS_T[d][i];let s2=st[0]*100,s3=st[1]*100;if(L.target){s2=Math.max(s2,L.target+100);s3=Math.max(s3,s2+200)}
+ L.stars=[L.target||b.stars[0],s2,Math.max(s3,s2+100)];
  return L;
 }
 // ---------- Pantalla de inicio: tarjeta del siguiente pedido, accesos y paneles ----------
@@ -1631,7 +1635,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.15';
+const APP_V='3.16';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){

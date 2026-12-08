@@ -5,7 +5,7 @@ Juega cada nivel muchas veces con un jugador automático para medir su dificulta
 **Calibración usada (diciembre 2026)**
 - Una persona del equipo rinde como el bot con el **70 %** de los movimientos (comparado con las marcas reales del reto del día).
 - Curva objetivo (% de partidas ganadas): diente de sierra por capítulo. Sube dentro de cada capítulo, respiro en los niveles 5 y 8, jefe en el 10. Cada capítulo empieza algo más difícil que el anterior.
-- Estrellas: 1 al completar, 2 ≈ percentil 40 de las puntuaciones ganadoras, 3 ≈ percentil 75.
+- Estrellas (v3.16): tabla STARS_T por vuelta (1.ª a 7.ª) y pedido. 2★ = percentil 10 y 3★ = percentil 30 de las puntuaciones ganadoras del bot (≈ 90 % y 70 % de las victorias). Se mide con `node star_audit.js <vuelta-1> 40`.
 - Vueltas: -2 % movimientos, +4 % pedido, +3 % meta por vuelta (tope en la 7.ª).
 
 **Uso (Node 18+ y Python 3)**
