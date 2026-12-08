@@ -152,8 +152,8 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .garage-hero i{position:absolute;right:calc(50% + 92px);bottom:30px;width:12px;height:12px;border-radius:50%;background:#efe2cf;opacity:0;animation:gardust .9s linear infinite}.garage-hero i:nth-of-type(2){animation-delay:.3s}.garage-hero i:nth-of-type(3){animation-delay:.6s}
 @keyframes gardust{0%{opacity:.9;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-30px,-10px) scale(1.5)}}
 .garname{margin:8px 0 0;text-align:center;font-size:20px;font-weight:700}
-.wheelL{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:#6b452b99}
-.wh-card{width:min(100%,380px);padding:20px 18px 18px;border-radius:24px;background:var(--bg);color:var(--txt);text-align:center;box-shadow:0 8px 0 #dcc3a2}
+.wheelL{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:#f3e8d6b8}
+.wh-card{width:min(100%,380px);padding:20px 18px 18px;border-radius:24px;background:var(--bg);color:var(--txt);text-align:center;box-shadow:0 8px 0 #dcc3a2,0 12px 34px #8a5a3a40}
 .wh-card h2{margin:0 0 4px;font-size:24px}
 .champ{display:flex;flex-direction:column;align-items:center;gap:6px}
 .ch-k{font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#9a6a48}
@@ -232,7 +232,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .fire{position:absolute;z-index:4;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#fff 0 12%,#ffe066 25%,#ff8a3d 48%,#ff4b2a88 62%,transparent 72%)}
 .rring{position:absolute;z-index:5;pointer-events:none;width:37.5%;height:37.5%;border-radius:50%;background:conic-gradient(#ff5d73,#ffc145,#8ef06b,#5ad1ff,#b78cff,#ff5d73);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
 .angryL .tk-skip{top:max(20px,env(safe-area-inset-top));bottom:auto}
-.angryL{position:fixed;inset:0;z-index:25;overflow:hidden;cursor:pointer;background:radial-gradient(ellipse at 50% 80%,#c0705c55,#6b452b99)}
+.angryL{position:fixed;inset:0;z-index:25;overflow:hidden;cursor:pointer;background:#f3e8d6b8}
 .baker{position:absolute;left:50%;bottom:max(0px,env(safe-area-inset-bottom));width:min(62vw,270px);margin-left:calc(min(62vw,270px) / -2);transform:translateY(110%)}
 .bk-in{position:relative;transform-origin:50% 100%}
 .bk-img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px #0008)}
@@ -265,7 +265,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 @keyframes bhead{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 @keyframes bvein{from{transform:scale(.8)}to{transform:scale(1.2)}}
 @keyframes bsteam{0%{opacity:.9;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-34px) scale(1.5)}}
-.truckL{position:fixed;inset:0;z-index:25;background:radial-gradient(ellipse at 50% 70%,#9a6a4855,#6b452b99);overflow:hidden;cursor:pointer}
+.truckL{position:fixed;inset:0;z-index:25;background:#f3e8d6b8;overflow:hidden;cursor:pointer}
 .truckL .road{position:absolute;left:0;right:0;top:calc(50% + 70px);height:26px;background:repeating-linear-gradient(90deg,#fff4e455 0 30px,transparent 30px 60px) center/100% 4px no-repeat,#8a5a3a;box-shadow:0 -2px 0 #9a6442}
 .tk{position:absolute;left:50%;top:calc(50% + 83px);width:min(56vw,220px);margin-left:calc(min(56vw,220px) / -2);transform:translateX(-130vw)}
 .tk-in{position:relative;transform:translateY(-100%) scaleX(-1)}
@@ -336,8 +336,8 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .tile{padding:12px 4px 10px!important}.tile small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .tutlink{display:block;width:100%;margin:10px 0 0;background:none;border:2px dashed var(--line);border-radius:14px;min-height:46px;color:var(--gold);font-weight:600;font-size:15px}
 .secH{display:flex;align-items:center;justify-content:space-between;margin:18px 0 6px;padding:8px 14px;border-radius:16px;background:#fffaf2;box-shadow:0 3px 0 #dcc3a2}.secH h2{margin:0;font-size:22px;font-weight:600}.secH span{color:var(--mute);font-size:15px}
-.sheet{position:fixed;inset:0;z-index:18;background:#6b452b99;display:flex;align-items:flex-end;justify-content:center}
-.sheet-card{width:100%;max-width:560px;max-height:88dvh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:16px 16px max(24px,calc(env(safe-area-inset-bottom) + 16px));box-shadow:0 -10px 30px #0008;animation:sheetup .32s cubic-bezier(.2,.9,.3,1)}
+.sheet{position:fixed;inset:0;z-index:18;background:#f3e8d6b8;display:flex;align-items:flex-end;justify-content:center}
+.sheet-card{width:100%;max-width:560px;max-height:88dvh;overflow:auto;background:var(--bg);box-shadow:0 -4px 0 #dcc3a2,0 -10px 30px #8a5a3a33;border-radius:26px 26px 0 0;padding:16px 16px max(24px,calc(env(safe-area-inset-bottom) + 16px));box-shadow:0 -10px 30px #0008;animation:sheetup .32s cubic-bezier(.2,.9,.3,1)}
 @keyframes sheetup{from{transform:translateY(100%)}}
 .sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.sheet-h h2{margin:0;font-size:24px;color:var(--txt)}
 /* superficies claras (hojas): texto marrón medio; dentro de las cajas vuelve el crema */
@@ -554,7 +554,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.25</p>
+<p class="sub ver">Juego interno del equipo · versión 3.26</p>
 </div>
 </div>
 </div>
@@ -574,7 +574,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <div id="truckL" class="truckL hidden" aria-hidden="true"><div class="tk" id="tk"><div class="tk-in"><img class="tk-img" src="img/camion.png" alt="" width="360" height="264" decoding="async"><i class="puff"></i><i class="puff p2"></i></div></div><p class="tk-skip">Toca para saltar</p></div>
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
 <style>
-.modal{position:fixed;inset:0;background:#6b452b99;display:grid;place-items:center;z-index:20;padding:20px}
+.modal{position:fixed;inset:0;background:#f3e8d6b8;display:grid;place-items:center;z-index:20;padding:20px}
 .card{background:var(--card);border-radius:22px;padding:24px 22px;max-width:360px;width:100%;text-align:center;box-shadow:0 10px 0 #9a6a48;border:3px solid var(--line)}
 .card h2{margin:0 0 6px;font-size:30px;line-height:1.1;color:var(--gold)}
 .card p{margin:8px 0;color:var(--mute)}
@@ -1640,7 +1640,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.25';
+const APP_V='3.26';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
