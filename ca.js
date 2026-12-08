@@ -259,6 +259,7 @@ var CA={
 'Nueva vuelta: sigue en el pedido':'Nova volta: continua a la comanda',
 'Ver el ganador de ayer':'Mostra el guanyador d\u2019ahir',
 'Ayer nadie jugó el reto':'Ahir ningú no va jugar el repte',
+'oros':'ors','oro':'or',
 /* ---- capítols, rangs, productes d'or ---- */
 'El horno de leña':'El forn de llenya',
 'La masa madre':'La massa mare',
