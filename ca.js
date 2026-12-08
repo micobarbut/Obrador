@@ -245,6 +245,8 @@ var CA={
 'Pon una Bandeja arcoíris donde quieras.':'Posa una Safata arc iris on vulguis.',
 '¡El premio gordo! Ya están en tu monedero.':'El premi gros! Ja són al moneder.',
 'Ya están en tu monedero.':'Ja són al moneder.',
+'Guárdalo y úsalo en el pedido que quieras.':'Guarda’l i fes-lo servir a la comanda que vulguis.',
+'Guárdala y úsala en el pedido que quieras.':'Guarda-la i fes-la servir a la comanda que vulguis.',
 /* ---- capítols, rangs, productes d'or ---- */
 'El horno de leña':'El forn de llenya',
 'La masa madre':'La massa mare',

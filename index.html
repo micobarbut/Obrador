@@ -532,7 +532,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.9</p>
+<p class="sub ver">Juego interno del equipo · versión 3.10</p>
 </div>
 </div>
 </div>
@@ -650,8 +650,8 @@ LEVELS.forEach(L=>{if(!L.stars)L.stars=L.target?[L.target,Math.round(L.target*1.
 const KEY='obrador-match3';
 const WEEKLY={moves:20,types:ALL,weekly:true,stars:[3000,5000,7000]};
 const SKIN_IDS=['clasico','rustico','lena','hojaldre','choco','fresa','donut','vintage','oro'];
-let prog={stars:LEVELS.map(()=>0),best:LEVELS.map(()=>0),week:WK,weekBest:0,day:TODAY,tries:0,wheat:30,inv:{spoon:0,roll:0,plus:0,bomb:0,tray:0},gift:{bomb:0,tray:0},golds:0,round:0,skins:['clasico'],skin:'clasico',spun:[]};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0);prog.gift1=!!s.gift1;prog.tutDone=!!s.tutDone;if(s.inv){prog.inv.bomb=Math.max(0,+s.inv.bomb||0);prog.inv.tray=Math.max(0,+s.inv.tray||0)}if(s.gift){prog.gift.bomb=Math.max(0,+s.gift.bomb||0);prog.gift.tray=Math.max(0,+s.gift.tray||0)}if(Array.isArray(s.skins))prog.skins=['clasico',...s.skins.filter(x=>x!=='clasico'&&SKIN_IDS.includes(x))];prog.skin=prog.skins.includes(s.skin)?s.skin:'clasico';if(Array.isArray(s.spun))prog.spun=s.spun.slice(-200)}}catch(e){}
+let prog={stars:LEVELS.map(()=>0),best:LEVELS.map(()=>0),week:WK,weekBest:0,day:TODAY,tries:0,wheat:30,inv:{spoon:0,roll:0,plus:0,bomb:0,tray:0},golds:0,round:0,skins:['clasico'],skin:'clasico',spun:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0);prog.gift1=!!s.gift1;prog.tutDone=!!s.tutDone;if(s.inv){prog.inv.bomb=Math.max(0,+s.inv.bomb||0);prog.inv.tray=Math.max(0,+s.inv.tray||0)}if(s.gift){prog.inv.bomb+=Math.max(0,+s.gift.bomb||0);prog.inv.tray+=Math.max(0,+s.gift.tray||0)}if(Array.isArray(s.skins))prog.skins=['clasico',...s.skins.filter(x=>x!=='clasico'&&SKIN_IDS.includes(x))];prog.skin=prog.skins.includes(s.skin)?s.skin:'clasico';if(Array.isArray(s.spun))prog.spun=s.spun.slice(-200)}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
 // Regalo de bienvenida (una vez por jugador): 2 cucharas, 1 amasador y 1 +5
 let giftNow=false;if(!prog.gift1){prog.inv.spoon+=2;prog.inv.roll+=1;prog.inv.plus+=1;prog.gift1=true;giftNow=true;save()}
@@ -670,7 +670,7 @@ const hdr=()=>{const h={apikey:SB.k,'Content-Type':'application/json'};if(/^eyJ/
 const rpc=(fn,body)=>fetch(SB.u+'/rest/v1/rpc/'+fn,{method:'POST',headers:hdr(),body:JSON.stringify(body)}).then(async r=>{const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw{status:r.status,msg:String((j&&j.message)||t)};return j});
 function push(){
  if(!SB||!me.name||me.taken)return;
- const body={p_id:me.id,p_secret:me.secret,p_name:me.name,p_best:prog.best.slice(),p_stars:prog.stars.slice(),p_week:WK,p_week_best:prog.weekBest,p_day:TODAY,p_tries:prog.tries,p_wheat:prog.wheat,p_inv:[prog.inv.spoon,prog.inv.roll,prog.inv.plus,prog.inv.bomb,prog.inv.tray,prog.gift.bomb,prog.gift.tray],p_golds:prog.golds,p_round:prog.round,p_skins:prog.skins.slice(),p_skin:prog.skin,p_spun:prog.spun.slice(-300)};
+ const body={p_id:me.id,p_secret:me.secret,p_name:me.name,p_best:prog.best.slice(),p_stars:prog.stars.slice(),p_week:WK,p_week_best:prog.weekBest,p_day:TODAY,p_tries:prog.tries,p_wheat:prog.wheat,p_inv:[prog.inv.spoon,prog.inv.roll,prog.inv.plus,prog.inv.bomb,prog.inv.tray,0,0],p_golds:prog.golds,p_round:prog.round,p_skins:prog.skins.slice(),p_skin:prog.skin,p_spun:prog.spun.slice(-300)};
  wq=wq.then(()=>rpc('submit_score',body)).then(()=>{loadRank();if(!me.code)fetchCode().then(showMe)}).catch(e=>{if(e&&/name_taken/.test(e.msg)){me.taken=true;saveMe();showMe()}else note('No se ha podido enviar tu puntuación. Se reintentará en la próxima partida.')});
 }
 const note=t=>{$('rankNote').textContent=t};
@@ -1020,7 +1020,7 @@ function begin(){
  const st=new Map();for(let r=0;r<N;r++)for(let c=0;c<N;c++)st.set(G[r][c].id,r-N);
  busy=true;sync(st,(r,c)=>c*35+(N-1-r)*22);
  sfx('start');
- setTimeout(()=>{els.forEach(e=>e.style.transitionDelay='');busy=false;armHint();toast(L.weekly?'¡Reto del día!':giftMsg||'¡A hornear!')},RM?50:900);
+ setTimeout(()=>{els.forEach(e=>e.style.transitionDelay='');busy=false;armHint();toast(L.weekly?'¡Reto del día!':'¡A hornear!')},RM?50:900);
 }
 function winModal(st,gain=0){
  const last=li===LEVELS.length-1;confetti();sfx('win');sfx('stars',st);vib([40,60,40,60,120]);
@@ -1058,11 +1058,6 @@ function startLevel(i){
  do{G=Array.from({length:N},()=>Array(N).fill(null));
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){let t;do t=pick();while((c>=2&&G[r][c-1].t===t&&G[r][c-2].t===t)||(r>=2&&G[r-1][c].t===t&&G[r-2][c].t===t));G[r][c]=np(t)}
  }while(!findMove());
- const gifts=[];if(!wk&&!(L&&L.tut)){const free=()=>{let r,c,n=0;do{r=Math.random()*N|0;c=Math.random()*N|0;n++}while(G[r][c].s&&n<50);return[r,c]};
-  if(prog.gift.bomb>0){const[r,c]=free();G[r][c].s='b';prog.gift.bomb--;gifts.push('Horno')}
-  if(prog.gift.tray>0){const[r,c]=free();G[r][c]=np(6);prog.gift.tray--;gifts.push('Bandeja arcoíris')}
-  if(gifts.length)save()}
- giftMsg=gifts.length?'Regalo de la ruleta en el tablero: '+gifts.join(' y '):'';
  $('lvlName').textContent=title;show('game');hud();
  modal(`<h2>${title}</h2><div class="goals">${goalChips()}</div><p>${goalText()}</p><div class="row"><button class="btn" id="m-go">Empezar</button><button class="btn ghost" id="m-map">Volver al mapa</button></div>`,{'m-go':begin,'m-map':()=>goMap()});
 }
@@ -1182,12 +1177,12 @@ const WPRIZE=[
  {k:'spoon',n:'Cuchara',t:'Ya está en tu tienda para usarla en los pedidos.'},
  {k:'wheat',v:30,n:'30 espigas',t:'Ya están en tu monedero.'},
  {k:'roll',n:'Amasador',t:'Ya está en tu tienda para usarlo en los pedidos.'},
- {k:'bomb',n:'Horno',t:'Aparecerá en una pieza al azar de tu próximo pedido.'},
+ {k:'bomb',n:'Horno',t:'Guárdalo y úsalo en el pedido que quieras.'},
  {k:'wheat',v:15,n:'15 espigas',t:'Ya están en tu monedero.'},
  {k:'spoon',n:'Cuchara',t:'Ya está en tu tienda para usarla en los pedidos.'},
  {k:'plus',n:'+5 movimientos',t:'Ya está en tu tienda para usarlo en los pedidos.'},
  {k:'wheat',v:75,n:'75 espigas',t:'¡El premio gordo! Ya están en tu monedero.'},
- {k:'tray',n:'Bandeja arcoíris',t:'Aparecerá en el tablero de tu próximo pedido.'}];
+ {k:'tray',n:'Bandeja arcoíris',t:'Guárdala y úsala en el pedido que quieras.'}];
 const WSEG=360/WPRIZE.length,WCOL=['#ff9bb3','#ffd66b','#9fd8f5','#ffb07a','#c9b2ff'];
 const wIcon=p=>p.k==='wheat'?`<span class="wh-wheat"><svg viewBox="0 0 24 24"><use href="#wheatI"/></svg><b>${p.v}</b></span>`:p.k==='bomb'?sym(0):p.k==='tray'?sym(6):BICON[p.k];
 function wheel(){return new Promise(done=>{
@@ -1200,7 +1195,7 @@ function wheel(){return new Promise(done=>{
   const k=Math.random()*WPRIZE.length|0,turns=5+(Math.random()*2|0),end=turns*360+(360-(k*WSEG+WSEG/2))+(Math.random()*WSEG*.6-WSEG*.3),dur=RM?300:4200;
   const an=disc.animate([{transform:'rotate(0deg)'},{transform:`rotate(${end}deg)`}],{duration:dur,easing:'cubic-bezier(.12,.75,.2,1)',fill:'forwards'});
   let last=0;const tick=()=>{if(an.playState!=='running')return;const t=an.currentTime||0,x=Math.min(1,t/dur);const ang=end*(1-Math.pow(1-x,3.2));const seg=Math.floor(ang/WSEG);if(seg!==last){last=seg;sfx('click')}requestAnimationFrame(tick)};requestAnimationFrame(tick);
-  an.finished.then(()=>{const p=WPRIZE[k];if(p.k==='wheat')prog.wheat+=p.v;else if(p.k==='bomb'||p.k==='tray')prog.gift[p.k]++;else prog.inv[p.k]=(prog.inv[p.k]||0)+1;save();push();renderShop();
+  an.finished.then(()=>{const p=WPRIZE[k];if(p.k==='wheat')prog.wheat+=p.v;else prog.inv[p.k]=(prog.inv[p.k]||0)+1;save();push();renderShop();
    $('whIc').innerHTML=wIcon(p);$('whName').textContent='¡Te ha tocado: '+p.n+'!';$('whTxt').textContent=p.t;
    $('whRes').classList.remove('hidden');$('whOk').classList.remove('hidden');sfx('win');vib([30,50,30])});
  };
@@ -1521,7 +1516,7 @@ function askRecover(then){
     if(r.week===WK)prog.weekBest=Math.max(prog.weekBest,+r.week_best||0);
     if(r.day===TODAY)prog.tries=Math.max(prog.tries,Math.min(MAXT,+r.tries||0));
     if(r.wheat!==undefined)prog.wheat=Math.max(prog.wheat,+r.wheat||0);
-    if(Array.isArray(r.inv)){BOOSTS.forEach((b,i)=>prog.inv[b]=Math.max(prog.inv[b]||0,+r.inv[i]||0));prog.gift.bomb=Math.max(prog.gift.bomb,+r.inv[5]||0);prog.gift.tray=Math.max(prog.gift.tray,+r.inv[6]||0)}
+    if(Array.isArray(r.inv)){BOOSTS.forEach((b,i)=>prog.inv[b]=Math.max(prog.inv[b]||0,+r.inv[i]||0));prog.inv.bomb+=Math.max(0,+r.inv[5]||0);prog.inv.tray+=Math.max(0,+r.inv[6]||0)}
     if(Array.isArray(r.skins))r.skins.forEach(x=>{if(SKIN_IDS.includes(x)&&!prog.skins.includes(x))prog.skins.push(x)});if(r.skin&&prog.skins.includes(r.skin))prog.skin=r.skin;
     if(Array.isArray(r.spun))r.spun.forEach(x=>{if(!prog.spun.includes(x))prog.spun.push(x)});applySkin();
     if(r.golds!==undefined){prog.golds=Math.max(prog.golds,Math.min(6,+r.golds||0));prog.round=Math.max(prog.round,+r.round||0)}
@@ -1576,7 +1571,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.9';
+const APP_V='3.10';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
