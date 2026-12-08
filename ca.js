@@ -255,6 +255,8 @@ var CA={
 '¡Tenemos ganador!':'Tenim guanyador!',
 '¡Eres tú! Te espera una tirada en la ruleta.':'Ets tu! T\u2019espera una tirada a la ruleta.',
 '¡A por el reto de hoy!':'A pel repte d\u2019avui!',
+'Ver el mapa':'Mostra el mapa',
+'Nueva vuelta: sigue en el pedido':'Nova volta: continua a la comanda',
 /* ---- capítols, rangs, productes d'or ---- */
 'El horno de leña':'El forn de llenya',
 'La masa madre':'La massa mare',

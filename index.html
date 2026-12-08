@@ -549,11 +549,11 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.14</p>
+<p class="sub ver">Juego interno del equipo · versión 3.15</p>
 </div>
 </div>
 </div>
-<div id="goldL" class="goldL hidden" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="rays"></div><div class="gstage"><div class="gitem" id="gItem"></div><h2 id="gTitle"></h2><p id="gSub"></p><div class="gshelf" id="gShelf"></div><div class="grank" id="gRank"></div><p class="gnote" id="gNote">La ruta continúa con 50 pedidos nuevos, un poco más difíciles.</p><div class="row"><button class="btn" id="gGo">Empezar nueva vuelta</button><button class="btn ghost" id="gLater">Más tarde</button></div></div></div>
+<div id="goldL" class="goldL hidden" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="rays"></div><div class="gstage"><div class="gitem" id="gItem"></div><h2 id="gTitle"></h2><p id="gSub"></p><div class="gshelf" id="gShelf"></div><div class="grank" id="gRank"></div><p class="gnote" id="gNote">La ruta continúa con 50 pedidos nuevos, un poco más difíciles.</p><div class="row"><button class="btn" id="gGo">Empezar nueva vuelta</button><button class="btn ghost" id="gLater">Ver el mapa</button></div></div></div>
 <div id="angryL" class="angryL hidden" aria-hidden="true"><div class="bubble" id="angryB"><svg viewBox="0 0 300 215" aria-hidden="true"><path d="M140 173Q138 196 116 210Q166 203 185 173A136 82 0 1 0 140 173Z" fill="#fef5e4" stroke="#482617" stroke-width="3.6" stroke-linejoin="round"/></svg><div class="bt" id="angryT"></div></div><div class="baker" id="baker"><div class="bk-in"><img class="bk-img" src="img/panadero.png" alt="" width="420" height="580" decoding="async"><div class="bk-flush"></div><i class="bk-puff l"></i><i class="bk-puff r"></i><i class="bk-puff l d"></i><i class="bk-puff r d"></i></div></div><p class="tk-skip">Toca para continuar</p></div>
 <div id="champL" class="wheelL hidden" role="dialog" aria-modal="true" aria-labelledby="chT">
 <div class="wh-card champ"><small class="ch-k">Reto del día de ayer</small><h2 id="chT">¡Tenemos ganador!</h2>
@@ -869,7 +869,9 @@ async function endTurn(){
   const goldNow=li===LEVELS.length-1&&first&&prog.golds<6&&prog.golds<=prog.round;if(goldNow)prog.golds++;
   save();push();await truck();
   {const key=prog.round+':'+li;if(li%10===9&&first&&!prog.spun.includes(key)){prog.spun.push(key);save();await wheel()}}
-  if(goldNow){const go=await goldShow(prog.golds-1);if(go)newRound();goMap();return}
+  if(li===LEVELS.length-1){
+   if(goldNow){const go=await goldShow(prog.golds-1);newRound();if(go)startLevel(0);else goMap();return}
+   newRound();winModal(st,gain,true);return}
   winModal(st,gain);return}
  if(moves<=0){busy=true;if(L.weekly)weeklyModal();else{await angry();loseModal()}return}
  if(!findMove()){await shuffle();await cascade()}
@@ -1045,10 +1047,10 @@ function begin(){
  sfx('start');
  setTimeout(()=>{els.forEach(e=>e.style.transitionDelay='');busy=false;armHint();toast(L.weekly?'¡Reto del día!':'¡A hornear!')},RM?50:900);
 }
-function winModal(st,gain=0){
- const last=li===LEVELS.length-1;confetti();sfx('win');sfx('stars',st);vib([40,60,40,60,120]);
+function winModal(st,gain=0,rolled=false){
+ const last=li===LEVELS.length-1&&!rolled;confetti();sfx('win');sfx('stars',st);vib([40,60,40,60,120]);
  modal(`<h2>${last?'¡Todos los pedidos listos!':'¡Hornada lista!'}</h2><div class="big-stars">${[0,1,2].map(i=>i<st?'<b>★</b>':'★').join('')}</div><p>${fmt(score)} puntos · pedido entregado</p>${gain?`<div class="gain">${WHEAT}+${gain} espigas</div>`:''}<div class="row">${last?'':'<button class="btn" id="m-next">Siguiente pedido</button>'}<button class="btn ghost" id="m-again">Repetir pedido</button><button class="btn ghost" id="m-map">Volver al mapa</button></div>`,
- {'m-next':()=>startLevel(li+1),'m-again':()=>startLevel(li),'m-map':()=>goMap()});
+ {'m-next':()=>startLevel(rolled?0:li+1),'m-again':()=>startLevel(li),'m-map':()=>goMap()});
  if(last&&pending()){const r=document.createElement('button');r.className='btn';r.textContent='Empezar nueva vuelta';r.onclick=()=>{closeModal();askNewRound();goMap()};$('card').querySelector('.row').prepend(r)}
 }
 function loseModal(){
@@ -1629,7 +1631,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.14';
+const APP_V='3.15';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
@@ -1654,6 +1656,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!
 optUI();
 document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
 {let up=false;LEVELS.forEach((_,i)=>{if(prog.best[i]>0&&prog.stars[i]>0){const L2=lv(i),b=prog.best[i],s=b>=L2.stars[2]?3:b>=L2.stars[1]?2:1;if(s>prog.stars[i]){prog.stars[i]=s;up=true}}});if(up)save()}
+if(prog.stars.every(x=>x>0)){newRound();setTimeout(()=>toast('Nueva vuelta: sigue en el pedido '+PN(0)),900)}
 applySkin();
 renderMap();
 initOnline();
