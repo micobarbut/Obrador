@@ -160,9 +160,10 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .ch-stage{position:relative;width:100%;height:156px;margin:4px 0;padding:8px 0 12px;box-sizing:border-box;border-radius:20px;background:#fffaf2;box-shadow:0 4px 0 #dcc3a2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden}
 .ch-cup{display:block;flex:none;width:37px!important;height:41px!important;max-width:37px;max-height:41px;object-fit:contain;margin-bottom:4px}
 .cupi{display:inline-block;width:18px!important;height:20px!important;max-width:18px;object-fit:contain;vertical-align:-4px;margin-right:4px}
-.ch-tk{flex:none;width:auto;height:87px;max-height:87px;max-width:220px;object-fit:contain;transform:scaleX(-1)!important;animation:none!important}
-/* camión y trofeo se mueven juntos, como una sola pieza */
-.ch-grp{display:flex;align-items:flex-end;gap:10px;padding-bottom:10px;animation:trkrollR .32s ease-in-out infinite alternate;transform-origin:50% 50%}
+.ch-tk{flex:none;width:auto;height:87px;max-height:87px;max-width:220px;object-fit:contain;transform:scaleX(-1);animation:trkroll .32s ease-in-out infinite alternate!important;transform-origin:50% 50%}
+.ch-grp{display:flex;align-items:flex-end;gap:10px;padding-bottom:10px}
+/* cada uno se balancea sobre su propio centro, con el mismo ritmo y a la vez */
+.ch-grp .ch-cup{animation:trkrollR .32s ease-in-out infinite alternate;transform-origin:50% 50%}
 @keyframes chcup{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
 .ch-name{font-size:28px;line-height:1.1;max-width:100%;overflow-wrap:anywhere}
 .ch-pts{font-size:16px}.ch-pts b{font-size:18px}
@@ -553,7 +554,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.19</p>
+<p class="sub ver">Juego interno del equipo · versión 3.20</p>
 </div>
 </div>
 </div>
@@ -1639,7 +1640,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.19';
+const APP_V='3.20';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
