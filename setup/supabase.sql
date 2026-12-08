@@ -139,3 +139,4 @@ alter table public.scores
 --   los camiones se suman a los ya guardados (nunca se pierden)
 -- restore_player devuelve también skins, skin y spun.
 -- v3.11 · La vista leaderboard incluye skin (camión de cada jugador para la clasificación)
+-- v3.12 · daily_results (mejor marca por día y jugador, rellenada por trigger) y claim_daily_spins(p_id, p_secret, p_today): tirada de ruleta para el ganador de cada reto diario

@@ -497,6 +497,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <div class="view" data-view="reto">
 <div class="weekly">
 <div><p>Un tablero nuevo cada día, el mismo para todo el equipo. 20 movimientos y 3 intentos: gana quien más puntos haga.</p>
+<p class="wk wkprize">🏆 Quien gane el reto del día se lleva una tirada en la ruleta.</p>
 <p class="wk"><span id="wkLabel">Hoy</span> · Tu mejor: <b id="wkBest">—</b></p>
 <p class="wk">Intentos hoy: <span id="wkTries">3 de 3</span><span class="dots" id="wkDots"></span></p></div>
 <button class="btn" id="playWeek">Jugar reto</button>
@@ -537,7 +538,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.11</p>
+<p class="sub ver">Juego interno del equipo · versión 3.12</p>
 </div>
 </div>
 </div>
@@ -655,8 +656,8 @@ LEVELS.forEach(L=>{if(!L.stars)L.stars=L.target?[L.target,Math.round(L.target*1.
 const KEY='obrador-match3';
 const WEEKLY={moves:20,types:ALL,weekly:true,stars:[3000,5000,7000]};
 const SKIN_IDS=['clasico','rustico','lena','hojaldre','choco','fresa','donut','vintage','oro'];
-let prog={stars:LEVELS.map(()=>0),best:LEVELS.map(()=>0),week:WK,weekBest:0,day:TODAY,tries:0,wheat:30,inv:{spoon:0,roll:0,plus:0,bomb:0,tray:0},golds:0,round:0,skins:['clasico'],skin:'clasico',spun:[]};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0);prog.gift1=!!s.gift1;prog.tutDone=!!s.tutDone;if(s.inv){prog.inv.bomb=Math.max(0,+s.inv.bomb||0);prog.inv.tray=Math.max(0,+s.inv.tray||0)}if(s.gift){prog.inv.bomb+=Math.max(0,+s.gift.bomb||0);prog.inv.tray+=Math.max(0,+s.gift.tray||0)}if(Array.isArray(s.skins))prog.skins=['clasico',...s.skins.filter(x=>x!=='clasico'&&SKIN_IDS.includes(x))];prog.skin=prog.skins.includes(s.skin)?s.skin:'clasico';if(Array.isArray(s.spun))prog.spun=s.spun.slice(-200)}}catch(e){}
+let prog={stars:LEVELS.map(()=>0),best:LEVELS.map(()=>0),week:WK,weekBest:0,day:TODAY,tries:0,wheat:30,inv:{spoon:0,roll:0,plus:0,bomb:0,tray:0},pend:[],golds:0,round:0,skins:['clasico'],skin:'clasico',spun:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0);prog.gift1=!!s.gift1;prog.tutDone=!!s.tutDone;if(s.inv){prog.inv.bomb=Math.max(0,+s.inv.bomb||0);prog.inv.tray=Math.max(0,+s.inv.tray||0)}if(s.gift){prog.inv.bomb+=Math.max(0,+s.gift.bomb||0);prog.inv.tray+=Math.max(0,+s.gift.tray||0)}if(Array.isArray(s.skins))prog.skins=['clasico',...s.skins.filter(x=>x!=='clasico'&&SKIN_IDS.includes(x))];prog.skin=prog.skins.includes(s.skin)?s.skin:'clasico';if(Array.isArray(s.spun))prog.spun=s.spun.slice(-200);if(Array.isArray(s.pend))prog.pend=s.pend.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)).slice(-7)}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
 // Regalo de bienvenida (una vez por jugador): 2 cucharas, 1 amasador y 1 +5
 let giftNow=false;if(!prog.gift1){prog.inv.spoon+=2;prog.inv.roll+=1;prog.inv.plus+=1;prog.gift1=true;giftNow=true;save()}
@@ -1012,7 +1013,7 @@ function armHint(){stopHint();hintT=setTimeout(()=>{if(busy)return;const m=findM
 function modal(html,binds){$('card').innerHTML=html;$('modal').classList.remove('hidden');for(const id in binds){const el=$(id);if(el)el.onclick=binds[id]}}
 const closeModal=()=>$('modal').classList.add('hidden');
 function show(id){$('map').classList.toggle('hidden',id!=='map');$('game').classList.toggle('hidden',id!=='game');window.scrollTo(0,0)}
-function goMap(to){
+function goMap(to){setTimeout(runSpins,900);
  $('game').classList.remove('tut');board.querySelectorAll('.tmark').forEach(e=>e.remove());$('finger').style.display='none';
  closeModal();stopHint();busy=true;renderMap();show('map');
  closeSheet();
@@ -1190,8 +1191,9 @@ const WPRIZE=[
  {k:'tray',n:'Bandeja arcoíris',t:'Guárdala y úsala en el pedido que quieras.'}];
 const WSEG=360/WPRIZE.length,WCOL=['#ff9bb3','#ffd66b','#9fd8f5','#ffb07a','#c9b2ff'];
 const wIcon=p=>p.k==='wheat'?`<span class="wh-wheat"><svg viewBox="0 0 24 24"><use href="#wheatI"/></svg><b>${p.v}</b></span>`:p.k==='bomb'?sym(0):p.k==='tray'?sym(6):BICON[p.k];
-function wheel(){return new Promise(done=>{
+function wheel(o){o=o||{};return new Promise(done=>{
  const lay=$('wheelL'),disc=$('whDisc'),go=$('whGo');
+ $('whT').textContent=o.t||'¡Ruleta del capítulo!';$('whS').textContent=o.s||'Has completado un capítulo. Gira la ruleta y llévate un regalo.';
  disc.style.background='conic-gradient('+WPRIZE.map((p,i)=>`${WCOL[i%5]} ${i*WSEG}deg ${(i+1)*WSEG}deg`).join(',')+')';
  disc.innerHTML=WPRIZE.map((p,i)=>{const d=i*WSEG+WSEG/2,a=d*Math.PI/180,rr=36;return `<div class="wh-seg${p.k==='bomb'?' bomb':''}" style="left:${50+Math.sin(a)*rr}%;top:${50-Math.cos(a)*rr}%;transform:rotate(${d}deg)">${wIcon(p)}</div>`}).join('');
  disc.style.transform='rotate(0deg)';$('whRes').classList.add('hidden');$('whOk').classList.add('hidden');go.disabled=false;go.classList.remove('hidden');
@@ -1561,8 +1563,21 @@ async function loadRank(){
   weekDocs=Array.isArray(w)?w:[];allDocs=Array.isArray(a)?a:[];renderRank();if(!$('map').classList.contains('hidden'))renderHome();
  }catch(e){if(weekDocs===null)rankMsg('No se puede conectar con la clasificación. Puedes seguir jugando.')}
 }
+// ---------- Premio al ganador del reto del día: una tirada en la ruleta ----------
+function claimDaily(){if(!SB||!me.id||!me.secret||me.taken)return;
+ rpc('claim_daily_spins',{p_id:me.id,p_secret:me.secret,p_today:TODAY}).then(r=>{if(Array.isArray(r)&&r.length){r.forEach(d=>{if(!prog.pend.includes(d))prog.pend.push(d)});save();runSpins()}}).catch(()=>{})}
+let spinning=false;
+async function runSpins(){
+ if(spinning||!prog.pend.length||$('map').classList.contains('hidden')||!$('modal').classList.contains('hidden')||!$('wheelL').classList.contains('hidden'))return;
+ spinning=true;closeSheet();
+ while(prog.pend.length){const d=prog.pend[0];
+  let f=d;try{f=new Date(d+'T12:00').toLocaleDateString(window.LANG==='ca'?'ca-ES':'es-ES',{weekday:'long',day:'numeric',month:'long'})}catch(e){}
+  await wheel({t:'¡Has ganado el reto del día!',s:'Fuiste quien más puntos hizo el '+f+'. Tu premio: una tirada en la ruleta.'});
+  prog.pend.shift();save();push()}
+ spinning=false}
 function initOnline(){
- showMe();loadRank();if(SB&&me.name){fetchCode().then(()=>{showMe();if(!me.taken&&sum(prog.best)+prog.weekBest>0)push()})}
+ showMe();loadRank();if(SB&&me.name){fetchCode().then(()=>{showMe();if(!me.taken&&sum(prog.best)+prog.weekBest>0)push();claimDaily()})}
+ setTimeout(runSpins,1200);document.addEventListener('visibilitychange',()=>{if(!document.hidden){claimDaily();runSpins()}});
  setInterval(()=>{if(!document.hidden&&!$('map').classList.contains('hidden'))loadRank()},30000);
 }
 const isStand=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -1577,7 +1592,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.11';
+const APP_V='3.12';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){

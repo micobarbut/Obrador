@@ -247,6 +247,10 @@ var CA={
 'Ya están en tu monedero.':'Ja són al moneder.',
 'Guárdalo y úsalo en el pedido que quieras.':'Guarda’l i fes-lo servir a la comanda que vulguis.',
 'Guárdala y úsala en el pedido que quieras.':'Guarda-la i fes-la servir a la comanda que vulguis.',
+'Quien gane el reto del día se lleva una tirada en la ruleta.':'Qui guanyi el repte del dia s\u2019emporta una tirada a la ruleta.',
+'¡Has ganado el reto del día!':'Has guanyat el repte del dia!',
+'Fuiste quien más puntos hizo el':'Has estat qui ha fet més punts el',
+'. Tu premio: una tirada en la ruleta.':'. El teu premi: una tirada a la ruleta.',
 /* ---- capítols, rangs, productes d'or ---- */
 'El horno de leña':'El forn de llenya',
 'La masa madre':'La massa mare',
