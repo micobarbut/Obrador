@@ -257,6 +257,8 @@ var CA={
 '¡A por el reto de hoy!':'A pel repte d\u2019avui!',
 'Ver el mapa':'Mostra el mapa',
 'Nueva vuelta: sigue en el pedido':'Nova volta: continua a la comanda',
+'Ver el ganador de ayer':'Mostra el guanyador d\u2019ahir',
+'Ayer nadie jugó el reto':'Ahir ningú no va jugar el repte',
 /* ---- capítols, rangs, productes d'or ---- */
 'El horno de leña':'El forn de llenya',
 'La masa madre':'La massa mare',

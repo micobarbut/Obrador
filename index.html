@@ -545,12 +545,13 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button id="chgName">Cambiar nombre</button>
 <button id="recover">Recuperar jugador en este móvil</button>
 <button id="tutBtn2">Ver el tutorial</button>
+<button id="optChamp">Ver el ganador de ayer</button>
 <button id="optLang" translate="no">Idioma: Castellano</button>
 <button id="optSnd">Sonido: sí</button>
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.17</p>
+<p class="sub ver">Juego interno del equipo · versión 3.18</p>
 </div>
 </div>
 </div>
@@ -1592,12 +1593,12 @@ function claimDaily(){if(!SB||!me.id||!me.secret||me.taken)return;
  rpc('claim_daily_spins',{p_id:me.id,p_secret:me.secret,p_today:TODAY}).then(r=>{if(Array.isArray(r)&&r.length){r.forEach(d=>{if(!prog.pend.includes(d))prog.pend.push(d)});save();runSpins()}}).catch(()=>{})}
 // ---------- Pantalla con el ganador del reto de ayer (una vez al día, al abrir) ----------
 let champDone=false;
-async function showChamp(){
- if(!SB||prog.seenWin===TODAY){champDone=true;runSpins();return}
+async function showChamp(force){
+ if(!SB||(!force&&prog.seenWin===TODAY)){champDone=true;runSpins();return}
  const y=new Date(_d.getFullYear(),_d.getMonth(),_d.getDate()-1),YD=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
  let w=null;try{w=await rpc('daily_winner',{p_day:YD})}catch(e){champDone=true;runSpins();return}
  prog.seenWin=TODAY;save();
- if(!w||!w.name){champDone=true;runSpins();return}
+ if(!w||!w.name){champDone=true;if(force)toast('Ayer nadie jugó el reto');runSpins();return}
  const go=()=>{if(!$('map').classList.contains('hidden')&&$('modal').classList.contains('hidden')&&$('wheelL').classList.contains('hidden'))open();else setTimeout(go,800)};
  const open=()=>{closeSheet();
   $('chName').textContent=w.name;$('chPts').textContent=fmt(+w.score||0);$('chTk').src=skinOf(w.skin).img;
@@ -1636,7 +1637,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.17';
+const APP_V='3.18';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
@@ -1653,6 +1654,7 @@ async function checkVer(){
 checkVer();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('optLang').textContent=window.LANG==='ca'?'Idioma: Català':'Idioma: Castellano';
+$('optChamp').onclick=()=>{closeSheet();showChamp(true)};
 $('optLang').onclick=()=>{try{localStorage.setItem('obrador-lang',window.LANG==='ca'?'es':'ca')}catch(e){}location.reload()};
 $('sndBtn').onclick=()=>{OPT.snd=!OPT.snd;saveOpt();optUI();if(OPT.snd)sfx('click')};
 $('optSnd').onclick=()=>{OPT.snd=!OPT.snd;saveOpt();optUI();if(OPT.snd)sfx('click')};
