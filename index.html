@@ -546,7 +546,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <p class="code" id="meCode" hidden></p>
 <div class="setlist">
 <button id="chgName">Cambiar nombre</button>
-<button id="recover">Recuperar jugador en este móvil</button>
+<button id="recover">Usar mi jugador en este móvil</button>
 <button id="tutBtn2">Ver el tutorial</button>
 <button id="optChamp">Ver el ganador de ayer</button>
 <button id="optLang" translate="no">Idioma: Castellano</button>
@@ -554,7 +554,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.32</p>
+<p class="sub ver">Juego interno del equipo · versión 3.33</p>
 </div>
 </div>
 </div>
@@ -679,7 +679,9 @@ const KEY='obrador-match3';
 const WEEKLY={moves:20,types:ALL,weekly:true,stars:[3000,5000,7000]};
 const SKIN_IDS=['clasico','rustico','lena','hojaldre','choco','fresa','donut','vintage','oro'];
 let prog={stars:LEVELS.map(()=>0),best:LEVELS.map(()=>0),week:WK,weekBest:0,day:TODAY,tries:0,wheat:30,inv:{spoon:0,roll:0,plus:0,bomb:0,tray:0},pend:[],prevStars:0,prevTotal:0,golds:0,round:0,skins:['clasico'],skin:'clasico',spun:[]};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0);prog.gift1=!!s.gift1;prog.tutDone=!!s.tutDone;if(s.inv){prog.inv.bomb=Math.max(0,+s.inv.bomb||0);prog.inv.tray=Math.max(0,+s.inv.tray||0)}if(s.gift){prog.inv.bomb+=Math.max(0,+s.gift.bomb||0);prog.inv.tray+=Math.max(0,+s.gift.tray||0)}if(Array.isArray(s.skins))prog.skins=['clasico',...s.skins.filter(x=>x!=='clasico'&&SKIN_IDS.includes(x))];prog.skin=prog.skins.includes(s.skin)?s.skin:'clasico';if(Array.isArray(s.spun))prog.spun=s.spun.slice(-200);if(typeof s.seenWin==='string')prog.seenWin=s.seenWin;prog.prevStars=Math.max(0,+s.prevStars||0);prog.prevTotal=Math.max(0,+s.prevTotal||0);if(prog.round>0&&prog.prevStars<prog.round*50)prog.prevStars=prog.round*50;if(Array.isArray(s.pend))prog.pend=s.pend.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)).slice(-7)}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0);prog.gift1=!!s.gift1;prog.tutDone=!!s.tutDone;if(s.inv){prog.inv.bomb=Math.max(0,+s.inv.bomb||0);prog.inv.tray=Math.max(0,+s.inv.tray||0)}if(s.gift){prog.inv.bomb+=Math.max(0,+s.gift.bomb||0);prog.inv.tray+=Math.max(0,+s.gift.tray||0)}if(Array.isArray(s.skins))prog.skins=['clasico',...s.skins.filter(x=>x!=='clasico'&&SKIN_IDS.includes(x))];prog.skin=prog.skins.includes(s.skin)?s.skin:'clasico';if(Array.isArray(s.spun))prog.spun=s.spun.slice(-200);if(typeof s.seenWin==='string')prog.seenWin=s.seenWin;prog.prevStars=Math.max(0,+s.prevStars||0);prog.prevTotal=Math.max(0,+s.prevTotal||0);if(prog.round>0&&prog.prevStars<prog.round*50)prog.prevStars=prog.round*50;if(Array.isArray(s.pend))prog.pend=s.pend.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)).slice(-7);
+ if(s.sb&&Array.isArray(s.sb.inv))prog.sb={wheat:+s.sb.wheat||0,inv:s.sb.inv.slice(0,5).map(x=>+x||0)};
+ if(s.sp&&s.sp.tok&&Array.isArray(s.sp.si)&&Array.isArray(s.sp.di))prog.sp=s.sp}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
 // Regalo de bienvenida (una vez por jugador): 2 cucharas, 1 amasador y 1 +5
 let giftNow=false;if(!prog.gift1){prog.inv.spoon+=2;prog.inv.roll+=1;prog.inv.plus+=1;prog.gift1=true;giftNow=true;save()}
@@ -696,10 +698,52 @@ const saveMe=()=>{try{localStorage.setItem('obrador-player',JSON.stringify(me))}
 const uid=me.id;
 const hdr=()=>{const h={apikey:SB.k,'Content-Type':'application/json'};if(/^eyJ/.test(SB.k))h.Authorization='Bearer '+SB.k;return h};
 const rpc=(fn,body)=>fetch(SB.u+'/rest/v1/rpc/'+fn,{method:'POST',headers:hdr(),body:JSON.stringify(body)}).then(async r=>{const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw{status:r.status,msg:String((j&&j.message)||t)};return j});
+// ── Un jugador en varios móviles ──
+// Cada móvil juega con su copia y sync_player la fusiona con la del servidor (mejor marca de cada pedido, vuelta más avanzada,
+// intentos del reto gastados en cualquier móvil). Espigas y objetos viajan como lo ganado o gastado desde la última
+// sincronización (prog.sb = lo que había en el servidor), así lo de un móvil no borra lo del otro.
+// prog.sp guarda el envío pendiente con su ficha (tok): si se pierde la respuesta, el reintento no suma dos veces.
+const INVK=['spoon','roll','plus','bomb','tray'];
+let syncP=null,syncAgain=false;
 function push(){
- if(!SB||!me.name||me.taken)return;
- const body={p_id:me.id,p_secret:me.secret,p_name:me.name,p_best:prog.best.slice(),p_stars:prog.stars.slice(),p_week:WK,p_week_best:prog.weekBest,p_day:TODAY,p_tries:prog.tries,p_wheat:prog.wheat,p_inv:[prog.inv.spoon,prog.inv.roll,prog.inv.plus,prog.inv.bomb,prog.inv.tray,0,0],p_golds:prog.golds,p_round:prog.round,p_skins:prog.skins.slice(),p_skin:prog.skin,p_spun:prog.spun.slice(-300),p_prev_stars:prog.prevStars,p_prev_total:prog.prevTotal};
- wq=wq.then(()=>rpc('submit_score',body)).then(()=>{loadRank();if(!me.code)fetchCode().then(showMe)}).catch(e=>{if(e&&/name_taken/.test(e.msg)){me.taken=true;saveMe();showMe()}else note('No se ha podido enviar tu puntuación. Se reintentará en la próxima partida.')});
+ if(!SB||!me.name||me.taken)return Promise.resolve();
+ if(syncP){syncAgain=true;return syncP}
+ syncP=doSync().catch(()=>note('Sin conexión: tu progreso se guardará en cuanto vuelva la conexión.')).finally(()=>{syncP=null;if(syncAgain){syncAgain=false;push()}});
+ return syncP;
+}
+async function doSync(){
+ const full=!prog.sb;
+ if(!prog.sp||prog.sp.full!==full){
+  const sw=prog.wheat,si=INVK.map(k=>prog.inv[k]||0);
+  prog.sp={tok:uuid(),full,sw,si,dw:full?sw:sw-prog.sb.wheat,di:full?si:si.map((v,i)=>v-(prog.sb.inv[i]||0))};save();
+ }
+ const sp=prog.sp;
+ const body={p_id:me.id,p_secret:me.secret,p:{name:me.name,full:sp.full,tok:sp.tok,round:prog.round,best:prog.best.slice(),stars:prog.stars.slice(),golds:prog.golds,prev_stars:prog.prevStars,prev_total:prog.prevTotal,week:WK,week_best:prog.weekBest,day:TODAY,tries:prog.tries,wheat:sp.dw,inv:sp.di,skins:prog.skins.slice(),skin:prog.skin,spun:prog.spun.slice(-300)}};
+ const r=await rpc('sync_player',body);
+ if(!r)return;
+ if(r.error==='name_taken'){me.taken=true;saveMe();showMe();return}
+ if(r.error){note('No se ha podido guardar tu progreso.');return}
+ // Espigas y objetos: lo del servidor más lo que haya cambiado en este móvil mientras viajaba el envío
+ prog.wheat=Math.max(0,(+r.wheat||0)+(prog.wheat-sp.sw));
+ INVK.forEach((k,i)=>{prog.inv[k]=Math.max(0,(+(r.inv||[])[i]||0)+((prog.inv[k]||0)-sp.si[i]))});
+ prog.sb={wheat:+r.wheat||0,inv:INVK.map((_,i)=>+(r.inv||[])[i]||0)};prog.sp=null;
+ // Pedidos: la vuelta más avanzada manda; en la misma vuelta, lo mejor de cada móvil
+ const rr=+r.round||0,rb=r.best||[],rs=r.stars||[];
+ if(rr>prog.round){prog.round=rr;prog.best=LEVELS.map((_,i)=>+rb[i]||0);prog.stars=LEVELS.map((_,i)=>Math.min(3,+rs[i]||0))}
+ else if(rr===prog.round)LEVELS.forEach((_,i)=>{prog.best[i]=Math.max(prog.best[i],+rb[i]||0);prog.stars[i]=Math.max(prog.stars[i],Math.min(3,+rs[i]||0))});
+ prog.golds=Math.max(prog.golds,Math.min(6,+r.golds||0));
+ prog.prevStars=Math.max(prog.prevStars,+r.prev_stars||0);prog.prevTotal=Math.max(prog.prevTotal,+r.prev_total||0);
+ if(r.week===WK)prog.weekBest=Math.max(prog.weekBest,+r.week_best||0);
+ if(r.day===TODAY)prog.tries=Math.max(prog.tries,Math.min(MAXT,+r.tries||0));
+ (r.skins||[]).forEach(x=>{if(SKIN_IDS.includes(x)&&!prog.skins.includes(x))prog.skins.push(x)});
+ if(r.skin&&prog.skins.includes(r.skin))prog.skin=r.skin;
+ (r.spun||[]).forEach(x=>{if(!prog.spun.includes(x))prog.spun.push(x)});
+ if(r.code&&r.code!==me.code){me.code=r.code;saveMe()}
+ save();note('');
+ showMe();applySkin();
+ if(!$('map').classList.contains('hidden'))renderMap();
+ try{renderShop()}catch(e){}
+ loadRank();
 }
 const note=t=>{$('rankNote').textContent=t};
 
@@ -1574,7 +1618,7 @@ function askName(then,onSkip){
  $('m-name').value=me.name||'';setTimeout(()=>$('m-name').focus(),50);
 }
 function askRecover(then){
- modal(`<h2>Recuperar jugador</h2><p>Escribe tu nombre y el código de 6 letras que aparece en tu otro móvil, debajo de «Juegas como».</p><input class="field" id="m-rn" maxlength="24" placeholder="Tu nombre"><input class="field" id="m-rc" maxlength="9" placeholder="Código (p. ej. K7PM3Q)" autocapitalize="characters" autocomplete="off"><p class="err" id="m-err"></p><div class="row"><button class="btn" id="m-ok">Recuperar</button><button class="btn ghost" id="m-no">Cancelar</button></div>`,
+ modal(`<h2>Jugar en este móvil</h2><p>Escribe tu nombre y el código de 6 letras que aparece en tu otro móvil, debajo de «Juegas como».</p><input class="field" id="m-rn" maxlength="24" placeholder="Tu nombre"><input class="field" id="m-rc" maxlength="9" placeholder="Código (p. ej. K7PM3Q)" autocapitalize="characters" autocomplete="off"><p class="err" id="m-err"></p><div class="row"><button class="btn" id="m-ok">Recuperar</button><button class="btn ghost" id="m-no">Cancelar</button></div>`,
  {'m-ok':async()=>{
    const n=$('m-rn').value.trim(),c=$('m-rc').value.replace(/[^a-z0-9]/gi,'').toUpperCase();if(!n||!c){$('m-err').textContent='Escribe el nombre y el código.';return}
    const b=$('m-ok');b.disabled=true;$('m-err').textContent='Comprobando…';
@@ -1582,17 +1626,9 @@ function askRecover(then){
     const r=await rpc('restore_player',{p_name:n,p_code:c});
     if(!r||!r.id){$('m-err').textContent='Nombre o código incorrectos.';b.disabled=false;return}
     me={id:r.id,secret:r.secret,name:r.name,code:r.code,taken:false};saveMe();
-    LEVELS.forEach((_,i)=>{prog.best[i]=Math.max(prog.best[i],+(r.best||[])[i]||0);prog.stars[i]=Math.max(prog.stars[i],Math.min(3,+(r.stars||[])[i]||0))});
-    if(r.week===WK)prog.weekBest=Math.max(prog.weekBest,+r.week_best||0);
-    if(r.day===TODAY)prog.tries=Math.max(prog.tries,Math.min(MAXT,+r.tries||0));
-    if(r.wheat!==undefined)prog.wheat=Math.max(prog.wheat,+r.wheat||0);
-    if(Array.isArray(r.inv)){BOOSTS.forEach((b,i)=>prog.inv[b]=Math.max(prog.inv[b]||0,+r.inv[i]||0));prog.inv.bomb+=Math.max(0,+r.inv[5]||0);prog.inv.tray+=Math.max(0,+r.inv[6]||0)}
-    if(Array.isArray(r.skins))r.skins.forEach(x=>{if(SKIN_IDS.includes(x)&&!prog.skins.includes(x))prog.skins.push(x)});if(r.skin&&prog.skins.includes(r.skin))prog.skin=r.skin;
-    prog.prevStars=Math.max(prog.prevStars,+r.prev_stars||0);prog.prevTotal=Math.max(prog.prevTotal,+r.prev_total||0);
-    if(Array.isArray(r.spun))r.spun.forEach(x=>{if(!prog.spun.includes(x))prog.spun.push(x)});applySkin();
-    if(r.golds!==undefined){prog.golds=Math.max(prog.golds,Math.min(6,+r.golds||0));prog.round=Math.max(prog.round,+r.round||0)}
-    save();renderMap();showMe();push();
-    modal(`<h2>¡Hola de nuevo!</h2><p>Ya juegas como <b id="m-who"></b> en este móvil, con tu progreso y tus intentos de hoy.</p><div class="row"><button class="btn" id="m-go2">Seguir</button></div>`,{'m-go2':()=>{closeModal();if(then)then()}});$('m-who').textContent=me.name;
+    // Este móvil se une al jugador: la primera sincronización junta lo de aquí con lo del servidor
+    prog.sb=null;prog.sp=null;save();await push();renderMap();showMe();
+    modal(`<h2>¡Hola de nuevo!</h2><p>Ya juegas como <b id="m-who"></b> en este móvil.</p><p>Tu progreso, tus espigas y tus objetos son los mismos en todos tus móviles.</p><div class="row"><button class="btn" id="m-go2">Seguir</button></div>`,{'m-go2':()=>{closeModal();if(then)then()}});$('m-who').textContent=me.name;
    }catch(e){$('m-err').textContent='Sin conexión. Inténtalo de nuevo en un momento.';b.disabled=false}
   },'m-no':closeModal});
  $('m-rn').value=me.name||'';
@@ -1612,8 +1648,8 @@ async function fetchCode(){
 function showMe(){
  $('meName').textContent=me.name?(me.name+(me.taken?' (ocupado)':'')):'sin nombre';
  const el=$('meCode');
- if(me.code&&!me.taken){el.hidden=false;el.textContent='';el.append('Tu código: ');const b=document.createElement('b');b.textContent=me.code;el.append(b,' · guárdalo para jugar en otro móvil sin perder tu progreso.')}
- else if(me.taken){el.hidden=false;el.textContent='Ese nombre lo usa otro jugador: cámbialo o pulsa «Recuperar jugador» si eres tú.'}
+ if(me.code&&!me.taken){el.hidden=false;el.textContent='';el.append('Tu código: ');const b=document.createElement('b');b.textContent=me.code;el.append(b,' · úsalo para jugar con este jugador en otros móviles.')}
+ else if(me.taken){el.hidden=false;el.textContent='Ese nombre lo usa otro jugador: cámbialo o pulsa «Usar mi jugador en este móvil» si eres tú.'}
  else el.hidden=true;
 }
 $('chgName').onclick=()=>askName();
@@ -1659,7 +1695,8 @@ async function runSpins(){
   prog.pend.shift();save();push()}
  spinning=false}
 function initOnline(){
- showMe();loadRank();if(SB&&me.name){fetchCode().then(()=>{showMe();if(!me.taken&&sum(prog.best)+prog.weekBest>0)push();claimDaily()})}
+ showMe();loadRank();if(SB&&me.name){fetchCode().then(()=>{showMe();push();claimDaily()})}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)push()});
  setTimeout(runSpins,1200);setTimeout(showChamp,700);document.addEventListener('visibilitychange',()=>{if(!document.hidden)showChamp()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){claimDaily();runSpins()}});
  setInterval(()=>{if(!document.hidden&&!$('map').classList.contains('hidden'))loadRank()},30000);
 }
@@ -1675,7 +1712,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.32';
+const APP_V='3.33';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){

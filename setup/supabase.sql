@@ -142,3 +142,4 @@ alter table public.scores
 -- v3.12 · daily_results (mejor marca por día y jugador, rellenada por trigger) y claim_daily_spins(p_id, p_secret, p_today): tirada de ruleta para el ganador de cada reto diario
 -- v3.13 · daily_winner(p_day): nombre, puntos y camión del ganador de un reto diario cerrado (pantalla de ganador al abrir)
 -- v3.28 · prev_stars y prev_total: estrellas y puntos de vueltas terminadas; submit_score(…, p_prev_stars, p_prev_total); recuperación mínima: 50 estrellas por vuelta terminada
+-- v3.33 · sync_player(p_id, p_secret, p jsonb): un jugador en varios móviles (ver setup/sync_player.sql); la app ya no usa submit_score
