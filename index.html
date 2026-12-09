@@ -450,8 +450,6 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 @keyframes flash{30%{box-shadow:inset 0 0 60px 20px #fff}}
 #toast{position:absolute;left:0;right:0;top:40%;text-align:center;z-index:6;font-size:clamp(28px,9vw,40px);font-weight:700;color:#fff3c4;text-shadow:2px 0 #b83a5c,-2px 0 #b83a5c,0 2px #b83a5c,0 -2px #b83a5c,0 5px 0 #7a1f38,0 0 22px #ff6f91;pointer-events:none;opacity:0;padding:0 10px;line-height:1.1}
 #toast.show{animation:toast 1.15s}
-#sndChip{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;font:inherit;font-size:17px;font-weight:700;padding:12px 20px;border-radius:999px;border:3px solid #fff3c4;background:var(--pink);color:#fff;box-shadow:0 5px 0 #7a1f38,0 8px 18px rgba(0,0,0,.25);display:none;white-space:nowrap}
-#sndChip.on{display:block}
 @keyframes toast{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.05)}75%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
 .boosts{display:flex;justify-content:space-evenly;gap:6px;width:100%;width:min(100%,max(300px,calc(100dvh - 310px)));margin:18px auto 0}
 .boosts .bo{flex:0 1 62px;min-width:0}
@@ -556,7 +554,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.31</p>
+<p class="sub ver">Juego interno del equipo · versión 3.32</p>
 </div>
 </div>
 </div>
@@ -936,47 +934,49 @@ function toast(m){toastEl.textContent=m;toastEl.classList.remove('show');void to
 const OPT={snd:true,vib:true};
 try{const o=JSON.parse(localStorage.getItem('obrador-opts'));if(o){OPT.snd=o.snd!==false;OPT.vib=o.vib!==false}}catch(e){}
 const saveOpt=()=>{try{localStorage.setItem('obrador-opts',JSON.stringify(OPT))}catch(e){}};
-let AC=null,MG=null,acNew=true,acKick=true,acCheck=false;
-// Pista muda en <audio>: en iOS es lo que vuelve a encender la salida de sonido del sistema al regresar de otra app
-const KEEP=(()=>{try{const n=4000,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
- w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
- const a=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));a.preload='auto';a.setAttribute('playsinline','');a.setAttribute('x-webkit-airplay','deny');return a}catch(e){return null}})();
-function newAC(){
- try{if(AC)AC.close()}catch(e){}AC=null;
- try{AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.7;const cp=AC.createDynamicsCompressor();MG.connect(cp).connect(AC.destination)}catch(e){AC=null}
- acNew=false;acCheck=true;
-}
-// Los sonidos solo usan un contexto ya creado dentro de un toque; fuera de un toque iOS lo deja mudo
-function ac(){
- if(!OPT.snd||!AC||AC.state==='closed')return null;
- if(AC.state!=='running'){try{AC.resume().catch(()=>{})}catch(e){}}
+// ── Audio ──
+// Un solo contexto de audio para toda la vida de la app: nunca se cierra ni se rehace.
+// iOS da permiso de sonido a ese contexto en el primer toque; un contexto nuevo volvería a pedir un toque (como un vídeo).
+// Al salir de la app el juego lo pausa él mismo y al volver lo reanuda solo, sin esperar a ningún toque.
+let AC=null,MG=null,acAway=false,acOk=false,acTry=0,acT=0;
+function makeAC(){
+ if(AC)return AC;
+ try{AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.7;const cp=AC.createDynamicsCompressor();MG.connect(cp).connect(AC.destination)}catch(e){AC=null;return null}
+ // Si iOS lo para por su cuenta (llamada, Siri, otra app con sonido) estando el juego delante, se reanuda
+ AC.addEventListener('statechange',()=>{if(AC.state==='running')acOk=true;else if(!acAway&&!document.hidden&&OPT.snd){acTry=0;wake()}});
  return AC;
 }
-// iOS solo acepta como gesto válido un toque (no un arrastre): se intenta en todos y, si no ha bastado, se pide un toque
-const sndChip=document.createElement('button');sndChip.id='sndChip';sndChip.type='button';sndChip.textContent='🔊 Toca para activar el sonido';document.body.appendChild(sndChip);
-sndChip.addEventListener('click',()=>{setTimeout(()=>{if(audioOk())sfx('click')},120)});
-const audioOk=()=>!!(AC&&!acNew&&AC.state==='running');
-let chipT=0;
-function chipCheck(){clearTimeout(chipT);chipT=setTimeout(()=>{sndChip.classList.toggle('on',!!(OPT.snd&&!document.hidden&&!audioOk()))},700)}
-function unlockAudio(){
- if(!OPT.snd){sndChip.classList.remove('on');return}
- if(acNew||!AC||AC.state==='closed')newAC();
- if(!AC)return;
- if(acKick&&KEEP){acKick=false;try{KEEP.currentTime=0;const p=KEEP.play();if(p&&p.catch)p.catch(()=>{acKick=true})}catch(e){acKick=true}}
- if(AC.state!=='running'){try{AC.resume().catch(()=>{})}catch(e){}}
- try{const b=AC.createBuffer(1,1,22050),src=AC.createBufferSource();src.buffer=b;src.connect(AC.destination);src.start(0)}catch(e){}
- // Comprobación: iOS a veces dice «running» con el reloj parado (sin sonido); si pasa, se rehace en el siguiente toque
- if(acCheck){acCheck=false;const a=AC;setTimeout(()=>{const t0=a.currentTime;setTimeout(()=>{if(AC===a&&!document.hidden&&(a.state!=='running'||a.currentTime===t0)){acNew=true;acKick=true;chipCheck()}},350)},150)}
- chipCheck();
+function ac(){
+ if(!OPT.snd)return null;
+ const a=makeAC();if(a&&a.state!=='running'&&!acAway)wake();
+ return a;
 }
-['touchstart','pointerdown','touchend','pointerup','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
-// Al salir de la app se cierra el audio por completo; al volver, el primer toque lo crea de nuevo y reactiva la salida
-function audioOff(){sndChip.classList.remove('on');if(AC){try{AC.close()}catch(e){}AC=null}acNew=true;acKick=true;if(KEEP){try{KEEP.pause()}catch(e){}}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)audioOff()});
-window.addEventListener('pagehide',audioOff);
-window.addEventListener('pageshow',e=>{if(e.persisted)audioOff()});
-window.addEventListener('blur',()=>{if(document.hidden)audioOff()});
-if(navigator.audioSession){try{navigator.audioSession.type='ambient'}catch(e){}}
+// Reanuda con reintentos: al volver a primer plano iOS tarda unos instantes en devolver la salida de sonido
+function wake(){
+ clearTimeout(acT);
+ if(!AC||!OPT.snd||acAway||document.hidden||AC.state==='running'||AC.state==='closed')return;
+ try{AC.resume().catch(()=>{})}catch(e){}
+ if(acTry<10){acTry++;acT=setTimeout(wake,150*acTry)}
+}
+// iOS a veces dice «running» con el reloj parado y sin sonido: se comprueba y, si pasa, se hace pausa y reanudación
+function checkClock(){
+ if(!AC||acAway||document.hidden||!OPT.snd)return;const a=AC,t0=a.currentTime;
+ setTimeout(()=>{if(a===AC&&!acAway&&!document.hidden&&a.state==='running'&&a.currentTime===t0){try{a.suspend().then(()=>{acTry=0;wake()}).catch(()=>{})}catch(e){}}},500);
+}
+// Primer toque: es el permiso que pide iOS. Después los toques solo aseguran que siga sonando.
+function onGesture(){
+ if(!OPT.snd)return;const a=makeAC();if(!a)return;
+ acAway=false;
+ if(a.state!=='running'){try{a.resume().catch(()=>{})}catch(e){}}
+ if(!acOk){try{const b=a.createBuffer(1,1,22050),src=a.createBufferSource();src.buffer=b;src.connect(a.destination);src.start(0)}catch(e){}}
+}
+['touchstart','touchend','pointerdown','pointerup','click','keydown'].forEach(ev=>document.addEventListener(ev,onGesture,{capture:true,passive:true}));
+function audioAway(){acAway=true;clearTimeout(acT);if(AC&&AC.state==='running'){try{AC.suspend().catch(()=>{})}catch(e){}}}
+function audioBack(){if(document.hidden)return;acAway=false;acTry=0;wake();setTimeout(checkClock,400)}
+document.addEventListener('visibilitychange',()=>{document.hidden?audioAway():audioBack()});
+window.addEventListener('pagehide',audioAway);
+window.addEventListener('pageshow',audioBack);
+window.addEventListener('focus',audioBack);
 
 function tone(f,d,o={}){
  const a=ac();if(!a||a.state!=='running')return;const t=a.currentTime+(o.at||0),os=a.createOscillator(),g=a.createGain();
@@ -1675,7 +1675,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.31';
+const APP_V='3.32';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
@@ -1694,8 +1694,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()
 $('optLang').textContent=window.LANG==='ca'?'Idioma: Català':'Idioma: Castellano';
 $('optChamp').onclick=()=>{closeSheet();showChamp(true)};
 $('optLang').onclick=()=>{try{localStorage.setItem('obrador-lang',window.LANG==='ca'?'es':'ca')}catch(e){}location.reload()};
-$('sndBtn').onclick=()=>{OPT.snd=!OPT.snd;saveOpt();optUI();if(OPT.snd){unlockAudio();sfx('click')}else audioOff()};
-$('optSnd').onclick=()=>{OPT.snd=!OPT.snd;saveOpt();optUI();if(OPT.snd){unlockAudio();sfx('click')}else audioOff()};
+$('sndBtn').onclick=()=>{OPT.snd=!OPT.snd;saveOpt();optUI();if(OPT.snd){onGesture();sfx('click')}else audioAway()};
+$('optSnd').onclick=()=>{OPT.snd=!OPT.snd;saveOpt();optUI();if(OPT.snd){onGesture();sfx('click')}else audioAway()};
 $('optVib').onclick=()=>{OPT.vib=!OPT.vib;saveOpt();optUI();vib(30)};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.classList.contains('bo')&&b.id!=='sndBtn'&&b.id!=='optSnd')sfx('click')});
 optUI();
