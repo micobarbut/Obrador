@@ -450,6 +450,8 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 @keyframes flash{30%{box-shadow:inset 0 0 60px 20px #fff}}
 #toast{position:absolute;left:0;right:0;top:40%;text-align:center;z-index:6;font-size:clamp(28px,9vw,40px);font-weight:700;color:#fff3c4;text-shadow:2px 0 #b83a5c,-2px 0 #b83a5c,0 2px #b83a5c,0 -2px #b83a5c,0 5px 0 #7a1f38,0 0 22px #ff6f91;pointer-events:none;opacity:0;padding:0 10px;line-height:1.1}
 #toast.show{animation:toast 1.15s}
+#sndChip{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;font:inherit;font-size:17px;font-weight:700;padding:12px 20px;border-radius:999px;border:3px solid #fff3c4;background:var(--pink);color:#fff;box-shadow:0 5px 0 #7a1f38,0 8px 18px rgba(0,0,0,.25);display:none;white-space:nowrap}
+#sndChip.on{display:block}
 @keyframes toast{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.05)}75%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
 .boosts{display:flex;justify-content:space-evenly;gap:6px;width:100%;width:min(100%,max(300px,calc(100dvh - 310px)));margin:18px auto 0}
 .boosts .bo{flex:0 1 62px;min-width:0}
@@ -554,7 +556,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.30</p>
+<p class="sub ver">Juego interno del equipo · versión 3.31</p>
 </div>
 </div>
 </div>
@@ -950,20 +952,26 @@ function ac(){
  if(AC.state!=='running'){try{AC.resume().catch(()=>{})}catch(e){}}
  return AC;
 }
-// iOS solo acepta como gesto válido el final del toque (touchend/click), no el inicio
+// iOS solo acepta como gesto válido un toque (no un arrastre): se intenta en todos y, si no ha bastado, se pide un toque
+const sndChip=document.createElement('button');sndChip.id='sndChip';sndChip.type='button';sndChip.textContent='🔊 Toca para activar el sonido';document.body.appendChild(sndChip);
+sndChip.addEventListener('click',()=>{setTimeout(()=>{if(audioOk())sfx('click')},120)});
+const audioOk=()=>!!(AC&&!acNew&&AC.state==='running');
+let chipT=0;
+function chipCheck(){clearTimeout(chipT);chipT=setTimeout(()=>{sndChip.classList.toggle('on',!!(OPT.snd&&!document.hidden&&!audioOk()))},700)}
 function unlockAudio(){
- if(!OPT.snd)return;
+ if(!OPT.snd){sndChip.classList.remove('on');return}
  if(acNew||!AC||AC.state==='closed')newAC();
  if(!AC)return;
  if(acKick&&KEEP){acKick=false;try{KEEP.currentTime=0;const p=KEEP.play();if(p&&p.catch)p.catch(()=>{acKick=true})}catch(e){acKick=true}}
  if(AC.state!=='running'){try{AC.resume().catch(()=>{})}catch(e){}}
  try{const b=AC.createBuffer(1,1,22050),src=AC.createBufferSource();src.buffer=b;src.connect(AC.destination);src.start(0)}catch(e){}
  // Comprobación: iOS a veces dice «running» con el reloj parado (sin sonido); si pasa, se rehace en el siguiente toque
- if(acCheck){acCheck=false;const a=AC;setTimeout(()=>{const t0=a.currentTime;setTimeout(()=>{if(AC===a&&!document.hidden&&(a.state!=='running'||a.currentTime===t0)){acNew=true;acKick=true}},350)},150)}
+ if(acCheck){acCheck=false;const a=AC;setTimeout(()=>{const t0=a.currentTime;setTimeout(()=>{if(AC===a&&!document.hidden&&(a.state!=='running'||a.currentTime===t0)){acNew=true;acKick=true;chipCheck()}},350)},150)}
+ chipCheck();
 }
-['touchend','pointerup','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
+['touchstart','pointerdown','touchend','pointerup','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
 // Al salir de la app se cierra el audio por completo; al volver, el primer toque lo crea de nuevo y reactiva la salida
-function audioOff(){if(AC){try{AC.close()}catch(e){}AC=null}acNew=true;acKick=true;if(KEEP){try{KEEP.pause()}catch(e){}}}
+function audioOff(){sndChip.classList.remove('on');if(AC){try{AC.close()}catch(e){}AC=null}acNew=true;acKick=true;if(KEEP){try{KEEP.pause()}catch(e){}}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)audioOff()});
 window.addEventListener('pagehide',audioOff);
 window.addEventListener('pageshow',e=>{if(e.persisted)audioOff()});
@@ -1667,7 +1675,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.30';
+const APP_V='3.31';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){

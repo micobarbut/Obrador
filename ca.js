@@ -84,6 +84,7 @@ var CA={
 ') sigue en la clasificación':') continua a la classificació',
 '¿Primera vez? Aprende a jugar en 2 minutos':'Primera vegada? Aprèn a jugar en 2 minuts',
 'Toca una fila para pasarle el rodillo':'Toca una fila per passar-hi el corró',
+'🔊 Toca para activar el sonido':'🔊 Toca per activar el so',
 'Toca la pieza que quieres quitar':'Toca la peça que vols treure',
 'Toca una pieza de la fila marcada':'Toca una peça de la fila marcada',
 'Toca la pieza marcada':'Toca la peça marcada',
