@@ -1,14 +1,7 @@
 /* Obrador · traducció al català.
-   El joc s'escriu en castellà; si l'idioma és el català, aquest fitxer tradueix
-   el text que apareix a la pantalla (també el que es crea després) frase a frase. */
-(function(){
-var LANG='es';
-try{LANG=localStorage.getItem('obrador-lang')||(/^ca\b/i.test(navigator.language||'')?'ca':'es')}catch(e){}
-window.LANG=LANG;
-if(LANG!=='ca')return;
-document.documentElement.lang='ca';
-
-var CA={
+   El joc s'escriu en castellà; si l'idioma triat és el català, i18n.js fa servir aquest diccionari
+   per traduir frase a frase el text que apareix a la pantalla (també el que es crea després). */
+window.obrLang&&obrLang('ca',{
 /* ---- frases llargues ---- */
 'Junta tres o más productos iguales, completa el pedido del día y saca la hornada antes de quedarte sin movimientos.':'Ajunta tres o més productes iguals, completa la comanda del dia i treu la fornada abans de quedar-te sense moviments.',
 'Un tablero nuevo cada día, el mismo para todo el equipo. 20 movimientos y 3 intentos: gana quien más puntos haga.':'Un tauler nou cada dia, el mateix per a tot l’equip. 20 moviments i 3 intents: guanya qui faci més punts.',
@@ -298,30 +291,7 @@ var CA={
 'Hoy':'Avui','Vas ':'Posició ','.º hoy':' avui',
 'Cuchara':'Cullera','Amasador':'Pastadora',
 'barras':'barres','napolitanas':'napolitanes','dónuts':'dònuts'
-,' y ':' i '
+,' y ':' i ',
+'Reparto:':'Repartiment:','Oro:':'Or:','(tú)':'(tu)','Comprobando…':'Comprovant…','Meta':'Objectiu','Tu nombre':'El teu nom','Descongela toda la masa':'Descongela tota la massa','Descongela la masa':'Descongela la massa','Oficial de primera':'Oficial de primera'
 
-};
-
-var keys=Object.keys(CA).sort(function(a,b){return b.length-a.length});
-var W='A-Za-z0-9_À-ÿ';
-var esc=function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
-var RE=new RegExp(keys.map(function(k){var p=esc(k);if(new RegExp('^['+W+']').test(k))p='(?<!['+W+'])'+p;if(new RegExp('['+W+']$').test(k))p+='(?!['+W+'])';return p}).join('|'),'g');
-var tr=window.trCA=function(t){return t.replace(RE,function(m){return CA[m]})};
-var ATTR=['aria-label','placeholder','title','alt'];
-var skip=function(el){return !el||el.closest('script,style,[translate="no"],input,textarea')};
-function node(n){
- if(n.nodeType===3){if(skip(n.parentElement))return;var v=n.nodeValue,w=tr(v);if(w!==v)n.nodeValue=w;return}
- if(n.nodeType!==1||skip(n))return;
- for(var i=0;i<ATTR.length;i++){var v=n.getAttribute(ATTR[i]);if(v){var w=tr(v);if(w!==v)n.setAttribute(ATTR[i],w)}}
- for(var c=n.firstChild;c;c=c.nextSibling)node(c);
-}
-function start(){
- document.title=tr(document.title);node(document.body);
- new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];
-  if(m.type==='characterData')node(m.target);
-  else if(m.type==='attributes')node(m.target);
-  else for(var j=0;j<m.addedNodes.length;j++)node(m.addedNodes[j]);
- }}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
-}
-if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
-})();
+});

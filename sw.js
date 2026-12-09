@@ -1,6 +1,6 @@
 // Obrador: guarda el juego en el móvil para que abra rápido y funcione sin conexión.
-const CACHE = 'obrador-v56';
-const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './img/camion.png', './img/panadero.png', './ca.js', './img/trofeo.png', './img/skins/rustico.png', './img/skins/lena.png', './img/skins/hojaldre.png', './img/skins/choco.png', './img/skins/fresa.png', './img/skins/donut.png', './img/skins/vintage.png', './img/skins/oro.png', './img/fondos/r0-espigas.jpg', './img/fondos/r1-masa.jpg', './img/fondos/r2-merengue.jpg', './img/fondos/r3-azulejo.jpg'];
+const CACHE = 'obrador-v57';
+const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './img/camion.png', './img/panadero.png', './i18n.js', './ca.js', './en.js', './img/trofeo.png', './img/skins/rustico.png', './img/skins/lena.png', './img/skins/hojaldre.png', './img/skins/choco.png', './img/skins/fresa.png', './img/skins/donut.png', './img/skins/vintage.png', './img/skins/oro.png', './img/fondos/r0-espigas.jpg', './img/fondos/r1-masa.jpg', './img/fondos/r2-merengue.jpg', './img/fondos/r3-azulejo.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
 
   // Páginas, configuración y traducciones: primero la red, para recibir actualizaciones.
   // Con cobertura débil (campo, túneles) no se espera más de 3 s: se abre la copia guardada y la red la actualiza por detrás.
-  if (same && (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('config.js') || url.pathname.endsWith('ca.js') || url.pathname.endsWith('/'))) {
+  if (same && (req.mode === 'navigate' || url.pathname.endsWith('.html') || (url.pathname.endsWith('.js') && !url.pathname.endsWith('sw.js')) || url.pathname.endsWith('/'))) {
     const nav = req.mode === 'navigate';
     const saved = () => caches.match(req, { ignoreSearch: nav }).then(r => r || (nav ? caches.match('./index.html') : undefined));
     const net = fetch(req.url, { cache: 'no-store', credentials: 'same-origin' }).then(r => {
