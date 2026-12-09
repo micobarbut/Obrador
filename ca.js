@@ -72,6 +72,7 @@ var CA={
 ' · úsalo para jugar con este jugador en otros móviles.':' · fes-lo servir per jugar amb aquest jugador en altres mòbils.',
 ' en este móvil.':' en aquest mòbil.',
 'Tu progreso, tus espigas y tus objetos son los mismos en todos tus móviles.':'El teu progrés, les teves espigues i els teus objectes són els mateixos a tots els teus mòbils.',
+'Sin conexión · tu progreso se guarda en el móvil':'Sense connexió · el teu progrés es desa al mòbil',
 'Jugar en este móvil':'Juga en aquest mòbil',
 'Usar mi jugador en este móvil':'Fes servir el meu jugador en aquest mòbil',
 'Sin conexión: tu progreso se guardará en cuanto vuelva la conexión.':'Sense connexió: el teu progrés es desarà quan torni la connexió.',
