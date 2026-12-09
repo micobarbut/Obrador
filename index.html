@@ -554,7 +554,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.28</p>
+<p class="sub ver">Juego interno del equipo · versión 3.29</p>
 </div>
 </div>
 </div>
@@ -891,7 +891,8 @@ async function recover(e){
 async function useBoost0(r,c){
  if(L.tut){const st=tutStep();if(st.boost!==mode||(st.tgt&&(r!==st.tgt[0]||(st.tgt[1]>=0&&c!==st.tgt[1])))){sfx('nope');return}}
  const b=mode;mode=null;if(!(avail(b)>0)){hud();return}
- if(b==='bomb'||b==='tray'){use1(b);sfx('boost');vib(20);const p=G[r][c];if(b==='bomb'){if(p.t===6)G[r][c]=np(pick());G[r][c].s='b'}else G[r][c]=np(6);sync();hud();armHint();return}
+ if(b==='bomb'||b==='tray'){use1(b);sfx('boost');vib(20);const p=G[r][c];const drop=()=>{const o=els.get(p.id);if(o){o.remove();els.delete(p.id)}};
+  if(b==='bomb'){if(p.t===6){drop();G[r][c]=np(pick())}G[r][c].s='b'}else{drop();G[r][c]=np(6)}sync();hud();armHint();return}
  use1(b);busy=true;stopHint();sfx('boost');vib(20);
  const fx=[];const set=b==='spoon'?new Set([K(r,c)]):new Set(rowK(r));if(b==='roll')fx.push({k:'row',r});
  hud();await step(set,null,1,fx);await cascade();return endTurn();
@@ -933,9 +934,10 @@ function toast(m){toastEl.textContent=m;toastEl.classList.remove('show');void to
 const OPT={snd:true,vib:true};
 try{const o=JSON.parse(localStorage.getItem('obrador-opts'));if(o){OPT.snd=o.snd!==false;OPT.vib=o.vib!==false}}catch(e){}
 const saveOpt=()=>{try{localStorage.setItem('obrador-opts',JSON.stringify(OPT))}catch(e){}};
-let AC=null,MG=null;
+let AC=null,MG=null,acStale=false;
 function ac(){
  if(!OPT.snd)return null;
+ if(AC&&acStale){acStale=false;try{AC.close()}catch(e){}AC=null}
  if(!AC||AC.state==='closed'){try{AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.7;const cp=AC.createDynamicsCompressor();MG.connect(cp).connect(AC.destination)}catch(e){AC=null}}
  // Safari deja el audio «suspended» o «interrupted» al bloquear el móvil, cambiar de app o recibir una llamada
  if(AC&&AC.state!=='running'){try{AC.resume().catch(()=>{})}catch(e){}}
@@ -944,8 +946,11 @@ function ac(){
 // Safari solo desbloquea el audio con un toque completo: se intenta en cada gesto con un sonido mudo
 function unlockAudio(){const a=ac();if(!a)return;try{const b=a.createBuffer(1,1,22050),src=a.createBufferSource();src.buffer=b;src.connect(a.destination);src.start(0)}catch(e){}}
 ['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running'){try{AC.resume().catch(()=>{})}catch(e){}}});
-window.addEventListener('pageshow',()=>{if(AC&&AC.state!=='running'){try{AC.resume().catch(()=>{})}catch(e){}}});
+// iOS puede dejar el contexto «running» pero mudo tras bloquear el móvil o cambiar de app: se rehace en el siguiente toque
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(AC){try{AC.suspend()}catch(e){}}}else if(AC){acStale=true}});
+if(navigator.audioSession){try{navigator.audioSession.type='ambient'}catch(e){}}
+window.addEventListener('pageshow',e=>{if(AC&&(e.persisted||AC.state!=='running'))acStale=true});
+
 function tone(f,d,o={}){
  const a=ac();if(!a||a.state!=='running')return;const t=a.currentTime+(o.at||0),os=a.createOscillator(),g=a.createGain();
  os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);
@@ -1525,7 +1530,7 @@ function renderRank(){
 }
 document.querySelectorAll('.tabs button[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('.tabs button[data-tab]').forEach(x=>x.classList.toggle('on',x===b));renderRank()});
 $('playWeek').onclick=()=>{if(SB&&(!me.name||me.taken))askName(()=>startLevel('w'));else startLevel('w')};
-function askName(then){
+function askName(then,onSkip){
  modal(`<h2>${me.taken?'Ese nombre ya tiene dueño':'¿Cómo te llamas?'}</h2><p>${me.taken?'Si eres tú en otro móvil, pulsa «Soy yo» y usa tu código. Si no, elige otro nombre.':'Es el nombre que verá el equipo en la clasificación. Cada nombre es único.'}</p><input class="field" id="m-name" maxlength="24" autocomplete="nickname" placeholder="Tu nombre o apodo"><p class="err" id="m-err"></p><div class="row"><button class="btn" id="m-ok">Guardar</button><button class="btn ghost" id="m-rec">Soy yo: tengo un código</button><button class="btn ghost" id="m-no">Cancelar</button></div>`,
  {'m-ok':async()=>{
    const v=$('m-name').value.trim().replace(/\s+/g,' ').slice(0,24);if(!v){$('m-name').focus();return}
@@ -1538,7 +1543,7 @@ function askName(then){
     me.name=v;me.taken=false;saveMe();await fetchCode();showMe();closeModal();push();if(then)then();
    }catch(e){$('m-err').textContent='Sin conexión. Inténtalo de nuevo en un momento.';b.disabled=false}
   },
-  'm-rec':()=>askRecover(then),'m-no':closeModal});
+  'm-rec':()=>askRecover(then),'m-no':()=>{closeModal();if(onSkip)onSkip()}});
  $('m-name').value=me.name||'';setTimeout(()=>$('m-name').focus(),50);
 }
 function askRecover(then){
@@ -1643,7 +1648,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.28';
+const APP_V='3.29';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
@@ -1673,9 +1678,11 @@ if(prog.stars.every(x=>x>0)){newRound();setTimeout(()=>toast('Nueva vuelta: sigu
 applySkin();
 renderMap();
 initOnline();
-if(giftNow)setTimeout(()=>{const nuevo=!prog.tutDone&&!prog.stars.some(v=>v>0);
+const giftFlow=()=>{if(giftNow)setTimeout(()=>{const nuevo=!prog.tutDone&&!prog.stars.some(v=>v>0);
  modal(`<h2>${nuevo?'¡Bienvenido al obrador!':'¡Tienes un regalo!'}</h2><div class="giftrow">${['spoon','spoon','roll','plus'].map(b=>`<div class="ic">${BICON[b]}</div>`).join('')}</div><p>2 cucharas, 1 amasador y 1 +5 movimientos ya están en tu tienda para usarlos en los pedidos.${nuevo?' ¿Aprendes a jugar en dos minutos?':' Y hay un tutorial nuevo por si quieres repasar cómo funciona cada pieza.'}</p><div class="row"><button class="btn" id="m-go">${nuevo?'Empezar tutorial':'Ver tutorial'}</button><button class="btn ghost" id="m-no">${nuevo?'Ahora no':'Seguir'}</button></div>`,
- {'m-go':()=>{closeModal();startTutorial()},'m-no':closeModal})},700);
+ {'m-go':()=>{closeModal();startTutorial()},'m-no':closeModal})},400)};
+// sin nombre de jugador: se pide al abrir el juego, antes del regalo y del tutorial
+if(SB&&!me.name)setTimeout(()=>askName(giftFlow,giftFlow),500);else giftFlow();
 })();
 </script>
 </body>
