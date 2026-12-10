@@ -7,6 +7,7 @@
 <meta name="description" content="El match-3 de panadería del equipo.">
 <meta name="theme-color" content="#efe2cf">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -355,7 +356,9 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .sheet-card .tabs button{color:var(--txt);border-color:var(--line)}
 .sheet-card .ico svg,.sheet-card .ico svg [stroke]{stroke:var(--txt)}
 .sheet-card .ico{border-color:var(--line)}
-.logo{text-shadow:0 3px 0 #b5743f}
+.logo{text-shadow:none;-webkit-text-stroke:0}
+.logo img{display:block;height:clamp(44px,12.5vw,58px);width:auto;max-width:62vw;object-fit:contain}
+body.tv .logo img{height:8vh;max-width:none}
 .view{display:none}.view.on{display:block}
 .sheet .weekly{margin:0}
 .wallet.big{display:inline-flex;font-size:16px;padding:8px 18px 8px 12px;margin-bottom:6px}.wallet.big b{font-size:26px}.wallet.big .wh{width:28px;height:28px}
@@ -370,7 +373,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .foot button{background:none;border:2px solid var(--line);border-radius:99px;padding:8px 14px;min-height:44px;font-size:14px}
 </style>
 <header class="top">
-<h1 class="logo">Obrador</h1>
+<h1 class="logo"><img src="img/logo.png" alt="Obrador" width="760" height="312"></h1>
 <div class="chips">
 <button class="ico" id="openSet" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="#fff4e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div>
@@ -613,7 +616,7 @@ body.tv .tvhelp{display:block}
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.39</p>
+<p class="sub ver">Juego interno del equipo · versión 3.40</p>
 </div>
 </div>
 </div>
@@ -1828,7 +1831,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.39';
+const APP_V='3.40';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
