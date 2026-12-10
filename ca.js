@@ -293,5 +293,6 @@ window.obrLang&&obrLang('ca',{
 'barras':'barres','napolitanas':'napolitanes','dónuts':'dònuts'
 ,' y ':' i ',
 'Reparto:':'Repartiment:','Oro:':'Or:','(tú)':'(tu)','Comprobando…':'Comprovant…','Meta':'Objectiu','Tu nombre':'El teu nom','Descongela toda la masa':'Descongela tota la massa','Descongela la masa':'Descongela la massa','Oficial de primera':'Oficial de primera'
-
+,
+'Vuelta actual':'Volta actual'
 });

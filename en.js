@@ -309,5 +309,6 @@ window.obrLang&&obrLang('en',{
 'Meta':'Target','Idioma':'Language','Mapa':'Map','(tú)':'(you)','Comprobando…':'Checking…',
 ' de 150 ★':' of 150 ★',' de 3':' of 3',
 ' en ':' in ',
-' y ':' and '
+' y ':' and ',
+'Vuelta actual':'Current round'
 });
