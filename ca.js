@@ -294,5 +294,6 @@ window.obrLang&&obrLang('ca',{
 ,' y ':' i ',
 'Reparto:':'Repartiment:','Oro:':'Or:','(tú)':'(tu)','Comprobando…':'Comprovant…','Meta':'Objectiu','Tu nombre':'El teu nom','Descongela toda la masa':'Descongela tota la massa','Descongela la masa':'Descongela la massa','Oficial de primera':'Oficial de primera'
 ,
-'Vuelta actual':'Volta actual'
+'Vuelta actual':'Volta actual',
+'Mando: flechas para moverte · OK para elegir una pieza y después una flecha para cambiarla · Atrás para salir.':'Comandament: fletxes per moure\u2019t · OK per triar una peça i després una fletxa per canviar-la · Enrere per sortir.'
 });

@@ -310,5 +310,6 @@ window.obrLang&&obrLang('en',{
 ' de 150 ★':' of 150 ★',' de 3':' of 3',
 ' en ':' in ',
 ' y ':' and ',
-'Vuelta actual':'Current round'
+'Vuelta actual':'Current round',
+'Mando: flechas para moverte · OK para elegir una pieza y después una flecha para cambiarla · Atrás para salir.':'Remote: arrows to move · OK to pick a piece, then an arrow to swap it · Back to leave.'
 });
