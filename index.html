@@ -343,7 +343,11 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 @media (display-mode:standalone){.safetop{display:block}}
 .safetop{display:none;position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60;pointer-events:none}
 .xmas{position:relative;display:flex;align-items:center;gap:12px;margin:10px 0 8px;padding:12px 16px;border-radius:18px;background:#c8323c;color:#fff;box-shadow:0 4px 0 #8e1f27;overflow:hidden}
-.xmas::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,#fff 0 14px,#f3e9da 14px 28px);opacity:.9}
+/* nieve acumulada sobre la caja: capa blanca con bultos irregulares */
+.xmas{padding-top:18px!important}
+.xmas::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;pointer-events:none;
+ background:radial-gradient(circle at 50% 0,#fff 0 11px,transparent 11.5px) 0 2px/34px 16px repeat-x,radial-gradient(circle at 50% 0,#fff 0 8px,transparent 8.5px) 17px 4px/34px 16px repeat-x,radial-gradient(circle at 50% 0,#fff 0 6px,transparent 6.5px) 9px 5px/23px 16px repeat-x,linear-gradient(#fff,#fff) 0 0/100% 7px no-repeat;
+ filter:drop-shadow(0 2px 0 #e7dccd)}
 .xm-ic{font-size:34px;line-height:1;animation:xmhop 1.6s ease-in-out infinite}
 @keyframes xmhop{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-3px) rotate(4deg)}}
 .xm-tx{display:flex;flex-direction:column;line-height:1.15;min-width:0}.xm-tx b{font-size:17px}
@@ -629,7 +633,7 @@ body.tv .tvhelp{display:block}
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.45</p>
+<p class="sub ver">Juego interno del equipo · versión 3.46</p>
 </div>
 </div>
 </div>
@@ -1846,7 +1850,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.45';
+const APP_V='3.46';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
