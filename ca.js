@@ -346,5 +346,15 @@ window.obrLang&&obrLang('ca',{
 'Abrir la caja de regalo':"Obrir la caixa de regal",
 'cupcakes':"cupcakes",
 'el Cupcake':"el Cupcake",
-'Cupcake de Oro':"Cupcake d’Or"
+'Cupcake de Oro':"Cupcake d’Or",
+'Arrastra el panettone marcado hacia abajo para juntar tres en línea.':"Arrossega el panettone marcat cap avall per ajuntar-ne tres en línia.",
+'Ahora junta cuatro panettones en línea.':"Ara ajunta quatre panettones en línia.",
+'Junta el Rodillo con otros dos panettones para activarlo.':"Ajunta el Corró amb dos panettones més per activar-lo.",
+'Junta cinco panettones en forma de L.':"Ajunta cinc panettones en forma de L.",
+'Junta el Horno con otros dos panettones.':"Ajunta el Forn amb dos panettones més.",
+'Junta cinco panettones en línea recta.':"Ajunta cinc panettones en línia recta.",
+'Volver a la Navidad':"Tornar al Nadal",
+'Jugar al clásico':"Jugar al clàssic",
+'Juego clásico activado. Puedes volver a la Navidad cuando quieras.':"Joc clàssic activat. Pots tornar al Nadal quan vulguis.",
+'¡Feliz Navidad! Vuelve la decoración navideña.':"Bon Nadal! Torna la decoració nadalenca."
 });

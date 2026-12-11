@@ -372,5 +372,15 @@ window.obrLang&&obrLang('en',{
 'cupcakes':"cupcakes",
 'el Cupcake':"the Cupcake",
 'Cupcake de Oro':"Golden Cupcake",
-'¡¡Has conseguido el Cupcake de Oro!!':"You won the Golden Cupcake!!"
+'¡¡Has conseguido el Cupcake de Oro!!':"You won the Golden Cupcake!!",
+'Arrastra el panettone marcado hacia abajo para juntar tres en línea.':"Drag the marked panettone down to line up three in a row.",
+'Ahora junta cuatro panettones en línea.':"Now line up four panettones in a row.",
+'Junta el Rodillo con otros dos panettones para activarlo.':"Match the Rolling Pin with two more panettones to set it off.",
+'Junta cinco panettones en forma de L.':"Match five panettones in an L shape.",
+'Junta el Horno con otros dos panettones.':"Match the Oven with two more panettones.",
+'Junta cinco panettones en línea recta.':"Match five panettones in a straight line.",
+'Volver a la Navidad':"Back to Christmas",
+'Jugar al clásico':"Play classic",
+'Juego clásico activado. Puedes volver a la Navidad cuando quieras.':"Classic game on. You can go back to Christmas any time.",
+'¡Feliz Navidad! Vuelve la decoración navideña.':"Merry Christmas! The Christmas look is back."
 });
