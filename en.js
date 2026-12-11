@@ -382,5 +382,11 @@ window.obrLang&&obrLang('en',{
 'Volver a la Navidad':"Back to Christmas",
 'Jugar al clásico':"Play classic",
 'Juego clásico activado. Puedes volver a la Navidad cuando quieras.':"Classic game on. You can go back to Christmas any time.",
-'¡Feliz Navidad! Vuelve la decoración navideña.':"Merry Christmas! The Christmas look is back."
+'¡Feliz Navidad! Vuelve la decoración navideña.':"Merry Christmas! The Christmas look is back.",
+'¡Los roscones no se hornean solos!':"The king cakes won't bake themselves!",
+'¡Papá Noel sigue esperando sus galletas!':"Santa is still waiting for his cookies!",
+'¡Así no llegan los turrones a Nochebuena!':"At this rate the turrón won't make it to Christmas Eve!",
+'¡Se me está bajando el merengue!':"My meringue is going flat!",
+'¡Ni una galleta en el trineo!':"Not a single cookie on the sleigh!",
+'¡Este año te dejo carbón en el horno!':"This year you're getting coal in the oven!"
 });

@@ -356,5 +356,11 @@ window.obrLang&&obrLang('ca',{
 'Volver a la Navidad':"Tornar al Nadal",
 'Jugar al clásico':"Jugar al clàssic",
 'Juego clásico activado. Puedes volver a la Navidad cuando quieras.':"Joc clàssic activat. Pots tornar al Nadal quan vulguis.",
-'¡Feliz Navidad! Vuelve la decoración navideña.':"Bon Nadal! Torna la decoració nadalenca."
+'¡Feliz Navidad! Vuelve la decoración navideña.':"Bon Nadal! Torna la decoració nadalenca.",
+'¡Los roscones no se hornean solos!':"Els tortells no es couen sols!",
+'¡Papá Noel sigue esperando sus galletas!':"El Pare Noel encara espera les seves galetes!",
+'¡Así no llegan los turrones a Nochebuena!':"Així els torrons no arriben a la Nit de Nadal!",
+'¡Se me está bajando el merengue!':"Se m'està abaixant el merengue!",
+'¡Ni una galleta en el trineo!':"Ni una galeta al trineu!",
+'¡Este año te dejo carbón en el horno!':"Aquest any et deixo carbó al forn!"
 });

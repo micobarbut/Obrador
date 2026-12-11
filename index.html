@@ -259,6 +259,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .bk-flush{position:absolute;left:51.6%;top:50%;width:42%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#ff2a1a 0 38%,#ff2a1a00 70%);mix-blend-mode:multiply;opacity:0;transition:opacity .5s;pointer-events:none}
 .bk-puff{position:absolute;top:28%;width:11%;aspect-ratio:1;border-radius:50%;background:#fff3dd;border:3px solid #8a5a3a;opacity:0}
 .bk-puff.l{left:6%}.bk-puff.r{left:87%}
+.baker.elf .bk-flush{top:45%;left:50%;width:36%}.baker.elf .bk-puff{top:24%}
 .mad .bk-in{animation:bkstomp .5s ease-in-out infinite}
 .mad .bk-img{animation:bkshake .08s linear infinite alternate}
 .mad .bk-flush{opacity:.6;animation:bkflush .6s ease-in-out infinite alternate}
@@ -691,7 +692,7 @@ body.tv .tvhelp{display:block}
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.60</p>
+<p class="sub ver">Juego interno del equipo · versión 3.61</p>
 </div>
 </div>
 </div>
@@ -1406,13 +1407,17 @@ function rainbowFx(f){
  if(!raf)raf=requestAnimationFrame(tick);
 }
 const ANGRY=['¡¿Dónde está mi pedido?!','¡Llevo toda la mañana esperando!','¡Así no se puede trabajar!','¡Mis clientes se van sin pan!','¡Esto no es lo que pedí!'];
+// En Navidad se enfada el duende pastelero
+const XANGRY=['¡Los roscones no se hornean solos!','¡Papá Noel sigue esperando sus galletas!','¡Así no llegan los turrones a Nochebuena!','¡Se me está bajando el merengue!','¡Ni una galleta en el trineo!','¡Este año te dejo carbón en el horno!'];
 async function angry(){
  if(RM)return;
  const lay=$('angryL'),bk=$('baker'),bub=$('angryB');let fast=false;const anims=[];
  const A=(el,kf,o)=>{const a=el.animate(kf,{fill:'forwards',...o,duration:fast?1:o.duration,delay:fast?0:(o.delay||0)});anims.push(a);return a.finished.catch(()=>{})};
  let loop=null;const stopLoop=()=>{if(loop){clearInterval(loop);loop=null}};
  const wait=ms=>new Promise(r=>{const t=setTimeout(r,ms);lay.onclick=()=>{fast=true;stopLoop();anims.forEach(a=>{try{a.finish()}catch(e){}});clearTimeout(t);r()}});
- $('angryT').textContent=ANGRY[Math.random()*ANGRY.length|0];bk.classList.remove('mad');lay.classList.remove('hidden');
+ const XA=xmasDeco(),AL=XA?XANGRY:ANGRY;$('angryT').textContent=AL[Math.random()*AL.length|0];bk.classList.toggle('elf',XA);bk.querySelector('.bk-img').src=XA?'img/duende.png':'img/panadero.png';
+ if(XA){const bi=bk.querySelector('.bk-img');if(bi.decode)await Promise.race([bi.decode().catch(()=>{}),sleep(400)])}
+ bk.classList.remove('mad');lay.classList.remove('hidden');
  A(lay,[{opacity:0},{opacity:1}],{duration:200});sfx('bkin');
  await A(bk,[{transform:'translateY(110%)'},{transform:'translateY(-6%)',offset:.75},{transform:'translateY(0)'}],{duration:550,easing:'cubic-bezier(.2,.8,.3,1)'});
  if(!fast){bk.classList.add('mad');sfx('growl');vib([80,60,80,60,120]);
@@ -1962,7 +1967,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.60';
+const APP_V='3.61';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
