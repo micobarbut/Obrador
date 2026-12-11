@@ -380,7 +380,10 @@ body.tv .logo img{height:8vh;max-width:none}
 .langrow{background:var(--card);border-radius:14px;padding:10px 12px 12px;color:var(--ink)}.langlbl{display:block;font-size:16px;font-weight:500;margin:2px 4px 8px}.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.setlist .langs button{min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;text-align:center;font-size:14px;font-weight:600;border:2px solid transparent;border-radius:12px;background:rgba(255,255,255,.12);color:var(--ink)}.setlist .langs button.on{border-color:var(--gold);background:rgba(255,255,255,.28)}.langs .flag{display:block;width:36px;height:24px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.18)}.langs .flag svg{display:block;width:100%;height:100%}
 
 .setlist button{min-height:50px;border:0;border-radius:14px;background:var(--card);text-align:left;padding:0 16px;font-size:16px;font-weight:500}
-.ver{margin-top:14px;text-align:center}
+.ver{margin-top:14px;text-align:center;-webkit-user-select:none;user-select:none}
+.xprev{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:center;margin:0;padding:7px 8px 7px 12px;border:0;border-radius:999px;background:#2f7d4f;color:#fff;font:700 13px/1 inherit;font-family:inherit;box-shadow:0 3px 0 #1f5a37,0 6px 14px rgba(0,0,0,.18);cursor:pointer}
+.xprev b{display:inline-block;margin-left:8px;width:20px;height:20px;line-height:20px;border-radius:50%;background:rgba(255,255,255,.22);font-size:11px}
+body.tv .xprev{font-size:2vh;left:1.5vh;bottom:1.5vh}
 .sheet .vitrina{margin:0 0 10px}
 .copy{margin:22px 0 0;text-align:center;font-size:13px;color:var(--mute);opacity:.8;letter-spacing:.3px}
 .foot{color:var(--mute);font-size:14px;margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
@@ -633,7 +636,7 @@ body.tv .tvhelp{display:block}
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.47</p>
+<p class="sub ver">Juego interno del equipo · versión 3.48</p>
 </div>
 </div>
 </div>
@@ -1850,7 +1853,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.47';
+const APP_V='3.48';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
@@ -1941,13 +1944,31 @@ if(IS_TV){
  ['.tvhelp','.tip','.boosts'].forEach(q=>{const e=g.querySelector(':scope > '+q);if(e)Rr.appendChild(e)});
  const C=document.createElement('div');C.className='tvC';g.insertBefore(C,tr);const sc=g.querySelector(':scope > .score');if(sc)C.appendChild(sc);C.appendChild(tr);
  setTimeout(()=>{const b=$('nextGo');if(b)b.focus()},1200)}
-// ---------- Cuenta atrás de Navidad: domingo 13 de diciembre de 2026 a las 18:00 (hora peninsular) ----------
-const XMAS=Date.UTC(2026,11,13,17,0,0);
-(function xmasTick(){const el=$('xmas');if(!el)return;const left=XMAS-Date.now();
- if(left<=0){el.hidden=true;return}
- el.hidden=false;const t=Math.floor(left/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sec=t%60,z=v=>String(v).padStart(2,'0');
- $('xmasCd').textContent=(d?d+' d ':'')+z(h)+':'+z(m)+':'+z(sec);
- setTimeout(xmasTick,1000-Date.now()%1000+5)})();
+// ---------- Modo Navidad: del domingo 13 de diciembre de 2026 a las 18:00 hasta el 6 de enero incluido (hora peninsular) ----------
+// Vista previa privada: abrir con ?navidad=ver (salir con ?navidad=no) o tocar 5 veces el texto de la versión en Ajustes.
+const XMAS=Date.UTC(2026,11,13,17,0,0),XMAS_END=Date.UTC(2027,0,6,23,0,0);
+let XPREV=false;
+try{const q=new URLSearchParams(location.search).get('navidad');
+ if(q==='ver')localStorage.setItem('obrador-xmas-prev','1');if(q==='no')localStorage.removeItem('obrador-xmas-prev');
+ if(q!==null)history.replaceState(null,'',location.pathname);
+ XPREV=localStorage.getItem('obrador-xmas-prev')==='1'}catch(e){}
+const xmasLive=()=>{const n=Date.now();return n>=XMAS&&n<XMAS_END};
+const xmasOn=()=>XPREV||xmasLive();
+function xmasPrevBadge(){let b=$('xprev');
+ if(!XPREV){if(b)b.remove();return}
+ if(b)return;b=document.createElement('button');b.id='xprev';b.type='button';b.className='xprev';
+ b.innerHTML='<span>🎄 Vista previa Navidad</span><b aria-hidden="true">✕</b>';b.setAttribute('aria-label','Salir de la vista previa de Navidad');
+ b.onclick=()=>xmasSetPrev(false);document.body.appendChild(b)}
+function xmasSetPrev(on){XPREV=on;try{on?localStorage.setItem('obrador-xmas-prev','1'):localStorage.removeItem('obrador-xmas-prev')}catch(e){}
+ toast(on?'Vista previa de Navidad activada':'Vista previa de Navidad desactivada');xmasApply()}
+function xmasApply(){document.body.classList.toggle('xmas-on',xmasOn());xmasPrevBadge()}
+(function xmasTick(){const el=$('xmas');xmasApply();const left=XMAS-Date.now();
+ if(el){if(left<=0){el.hidden=true}else{
+  el.hidden=false;const t=Math.floor(left/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sec=t%60,z=v=>String(v).padStart(2,'0');
+  $('xmasCd').textContent=(d?d+' d ':'')+z(h)+':'+z(m)+':'+z(sec)}}
+ if(Date.now()<XMAS_END+864e5)setTimeout(xmasTick,1000-Date.now()%1000+5)})();
+(function(){const v=document.querySelector('.ver');if(!v)return;let n=0,tm=0;
+ v.addEventListener('click',()=>{n++;clearTimeout(tm);tm=setTimeout(()=>n=0,1500);if(n>=5){n=0;xmasSetPrev(!XPREV)}})})();
 const giftFlow=()=>{if(giftNow)setTimeout(()=>{const nuevo=!prog.tutDone&&!prog.stars.some(v=>v>0);
  modal(`<h2>${nuevo?'¡Bienvenido al obrador!':'¡Tienes un regalo!'}</h2><div class="giftrow">${['spoon','spoon','roll','plus'].map(b=>`<div class="ic">${BICON[b]}</div>`).join('')}</div><p>2 cucharas, 1 amasador y 1 +5 movimientos ya están en tu tienda para usarlos en los pedidos.${nuevo?' ¿Aprendes a jugar en dos minutos?':' Y hay un tutorial nuevo por si quieres repasar cómo funciona cada pieza.'}</p><div class="row"><button class="btn" id="m-go">${nuevo?'Empezar tutorial':'Ver tutorial'}</button><button class="btn ghost" id="m-no">${nuevo?'Ahora no':'Seguir'}</button></div>`,
  {'m-go':()=>{closeModal();startTutorial()},'m-no':closeModal})},400)};

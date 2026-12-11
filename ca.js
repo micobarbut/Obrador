@@ -296,5 +296,9 @@ window.obrLang&&obrLang('ca',{
 ,
 'Vuelta actual':'Volta actual',
 'Mando: flechas para moverte · OK para elegir una pieza y después una flecha para cambiarla · Atrás para salir.':'Comandament: fletxes per moure\u2019t · OK per triar una peça i després una fletxa per canviar-la · Enrere per sortir.',
-'Papá Noel está llegando...':'El Pare Noel està arribant...'
+'Papá Noel está llegando...':'El Pare Noel està arribant...',
+'Vista previa de Navidad activada':'Vista prèvia de Nadal activada',
+'Vista previa de Navidad desactivada':'Vista prèvia de Nadal desactivada',
+'Salir de la vista previa de Navidad':'Sortir de la vista prèvia de Nadal',
+'Vista previa Navidad':'Vista prèvia Nadal'
 });

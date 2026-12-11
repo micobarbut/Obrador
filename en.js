@@ -313,5 +313,9 @@ window.obrLang&&obrLang('en',{
 'Vuelta actual':'Current round',
 'Mando: flechas para moverte · OK para elegir una pieza y después una flecha para cambiarla · Atrás para salir.':'Remote: arrows to move · OK to pick a piece, then an arrow to swap it · Back to leave.',
 'Papá Noel está llegando...':'Santa is coming…',
-'GRATIS':'FREE'
+'GRATIS':'FREE',
+'Vista previa de Navidad activada':'Christmas preview on',
+'Vista previa de Navidad desactivada':'Christmas preview off',
+'Salir de la vista previa de Navidad':'Leave the Christmas preview',
+'Vista previa Navidad':'Christmas preview'
 });
