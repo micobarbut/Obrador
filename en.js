@@ -311,5 +311,7 @@ window.obrLang&&obrLang('en',{
 ' en ':' in ',
 ' y ':' and ',
 'Vuelta actual':'Current round',
-'Mando: flechas para moverte · OK para elegir una pieza y después una flecha para cambiarla · Atrás para salir.':'Remote: arrows to move · OK to pick a piece, then an arrow to swap it · Back to leave.'
+'Mando: flechas para moverte · OK para elegir una pieza y después una flecha para cambiarla · Atrás para salir.':'Remote: arrows to move · OK to pick a piece, then an arrow to swap it · Back to leave.',
+'Papá Noel está llegando...':'Santa is on his way...',
+'GRATIS':'FREE'
 });

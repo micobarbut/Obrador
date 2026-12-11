@@ -1,5 +1,5 @@
 // Obrador: guarda el juego en el móvil para que abra rápido y funcione sin conexión.
-const CACHE = 'obrador-v66';
+const CACHE = 'obrador-v67';
 const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/icon-maskable-512.png', './icons/favicon-64.png', './img/logo.png', './img/camion.png', './img/panadero.png', './i18n.js', './ca.js', './en.js', './img/trofeo.png', './img/skins/rustico.png', './img/skins/lena.png', './img/skins/hojaldre.png', './img/skins/choco.png', './img/skins/fresa.png', './img/skins/donut.png', './img/skins/vintage.png', './img/skins/oro.png', './img/fondos/r0-espigas.jpg', './img/fondos/r1-masa.jpg', './img/fondos/r2-merengue.jpg', './img/fondos/r3-azulejo.jpg'];
 
 self.addEventListener('install', e => {

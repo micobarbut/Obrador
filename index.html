@@ -342,6 +342,15 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 /* franja lisa bajo la hora y la batería (solo con la app instalada): iOS no mezcla ahí el patrón del fondo */
 @media (display-mode:standalone){.safetop{display:block}}
 .safetop{display:none;position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60;pointer-events:none}
+.xmas{position:relative;display:flex;align-items:center;gap:12px;margin:10px 0 8px;padding:12px 16px;border-radius:18px;background:#c8323c;color:#fff;box-shadow:0 4px 0 #8e1f27;overflow:hidden}
+.xmas::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,#fff 0 14px,#f3e9da 14px 28px);opacity:.9}
+.xm-ic{font-size:34px;line-height:1;animation:xmhop 1.6s ease-in-out infinite}
+@keyframes xmhop{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-3px) rotate(4deg)}}
+.xm-tx{display:flex;flex-direction:column;line-height:1.15;min-width:0}.xm-tx b{font-size:17px}
+.xm-cd{margin-top:2px;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.5px;color:#ffe3a3}
+.xm-sn{margin-left:auto;font-size:26px;color:#fff;opacity:.85;animation:xmspin 6s linear infinite}
+@keyframes xmspin{to{transform:rotate(360deg)}}
+body.tv .xm-ic,body.tv .xm-sn{animation:none}
 .rounds{display:flex;gap:8px;overflow-x:auto;margin:18px -2px 0;padding:2px 2px 6px;scrollbar-width:none}.rounds::-webkit-scrollbar{display:none}
 .rounds .rd{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:96px;padding:8px 12px;border:0;border-radius:14px;background:#fffaf2;color:var(--txt);box-shadow:0 3px 0 #dcc3a2;font:inherit}
 .rounds .rd b{font-size:15px}.rounds .rd small{font-size:11px;color:#9a6a48;white-space:nowrap}
@@ -381,6 +390,7 @@ body.tv .logo img{height:8vh;max-width:none}
 </header>
 <div class="install hidden" id="install"><button class="btn hidden" id="instBtn">Instalar en el móvil</button><p id="instHint"></p></div>
 <button class="banner hidden" id="newRoundHome"></button>
+<div class="xmas" id="xmas" hidden><span class="xm-ic" aria-hidden="true">🎅</span><div class="xm-tx"><b>Papá Noel está llegando...</b><span class="xm-cd" id="xmasCd" translate="no">0 d 00:00:00</span></div><span class="xm-sn" aria-hidden="true">❄</span></div>
 <div class="statrow">
 <button class="chip stat" id="chipRank" aria-label="Tu rango y productos de oro"><svg class="ci goldf" viewBox="0 0 100 100" aria-hidden="true"><use href="#p0"/></svg><span id="rankChip">Aprendiz</span></button>
 <button class="chip stat" id="chipWheat" aria-label="Espigas: abrir la tienda"><svg class="wh" viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg><b id="wheatTop">0</b></button>
@@ -473,6 +483,8 @@ body.tv .logo img{height:8vh;max-width:none}
 .ic-bomb{display:grid!important;place-items:center;width:44px!important;height:44px!important;margin:auto}.ic-bomb svg{width:44px!important;height:44px!important;padding:5px}.ic-bomb::after{top:0!important;right:0!important;bottom:0!important;left:0!important}.bo-bomb,.ic-bomb{position:relative}.bo-bomb::after,.ic-bomb::after{content:"";position:absolute;top:6px;right:6px;bottom:6px;left:6px;border-radius:50%;background:repeating-conic-gradient(#ffe066 0 15deg,#ff6b35 0 30deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));pointer-events:none}
 .bo{position:relative;width:62px;height:62px;border-radius:18px;border:0;background:var(--card);box-shadow:0 4px 0 #9a6a48;display:grid;place-items:center}
 .bo svg{width:40px;height:40px}
+.bo .fr{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);padding:1px 6px;border-radius:99px;background:#2f8a4f;color:#fff;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.3px;white-space:nowrap;box-shadow:0 2px 0 #1f5e36}
+body.tv #game .boosts .bo .fr{left:auto;right:1.2vh;bottom:1vh;transform:none;font-size:1.3vh;padding:.2vh .8vh}
 .bo i{position:absolute;right:-7px;top:-7px;background:var(--pink);font-style:normal;font-size:13px;font-weight:700;border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center}
 .bo.on{outline:3px solid var(--gold);background:#6b3f28}
 .bo:disabled{opacity:.4;cursor:default}
@@ -617,7 +629,7 @@ body.tv .tvhelp{display:block}
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.44</p>
+<p class="sub ver">Juego interno del equipo · versión 3.45</p>
 </div>
 </div>
 </div>
@@ -1057,7 +1069,9 @@ function hud(){
  $('goals').innerHTML=goalChips();
  if(!L.weekly){const ch=$('goals').children;vals.forEach((v,i)=>{if(prevG[i]!==undefined&&prevG[i]!==v&&ch[i])ch[i].classList.add('bump')})}prevG=vals;
  $('moves').parentElement.classList.toggle('low',moves>0&&moves<=5);
- document.querySelectorAll('.bo').forEach(btn=>{const b=btn.dataset.b,n=avail(b);btn.querySelector('i').textContent=n;btn.disabled=!(n>0);if(b==='bomb'||b==='tray')btn.hidden=!(n>0);btn.classList.toggle('on',mode===b)});
+ document.querySelectorAll('.bo').forEach(btn=>{const b=btn.dataset.b,n=avail(b),fr=boosts[b]||0;btn.querySelector('i').textContent=n-fr;
+  let f=btn.querySelector('.fr');if(fr>0){if(!f){f=document.createElement('em');f.className='fr';btn.appendChild(f)}f.textContent=fr>1?fr+' GRATIS':'GRATIS'}else if(f)f.remove();
+  btn.disabled=!(n>0);if(b==='bomb'||b==='tray')btn.hidden=!(n>0);btn.classList.toggle('on',mode===b)});
  $('tip').textContent=mode==='spoon'?'Toca la pieza que quieres quitar':mode==='roll'?'Toca una fila para pasarle el rodillo':mode==='bomb'?'Toca la pieza donde quieres el Horno':mode==='tray'?'Toca la pieza que quieres cambiar por la Bandeja arcoíris':'';
 }
 function toast(m){toastEl.textContent=m;toastEl.classList.remove('show');void toastEl.offsetWidth;toastEl.classList.add('show')}
@@ -1832,7 +1846,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.44';
+const APP_V='3.45';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
@@ -1923,6 +1937,13 @@ if(IS_TV){
  ['.tvhelp','.tip','.boosts'].forEach(q=>{const e=g.querySelector(':scope > '+q);if(e)Rr.appendChild(e)});
  const C=document.createElement('div');C.className='tvC';g.insertBefore(C,tr);const sc=g.querySelector(':scope > .score');if(sc)C.appendChild(sc);C.appendChild(tr);
  setTimeout(()=>{const b=$('nextGo');if(b)b.focus()},1200)}
+// ---------- Cuenta atrás de Navidad: domingo 13 de diciembre de 2026 a las 18:00 (hora peninsular) ----------
+const XMAS=Date.UTC(2026,11,13,17,0,0);
+(function xmasTick(){const el=$('xmas');if(!el)return;const left=XMAS-Date.now();
+ if(left<=0){el.hidden=true;return}
+ el.hidden=false;const t=Math.floor(left/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sec=t%60,z=v=>String(v).padStart(2,'0');
+ $('xmasCd').textContent=(d?d+' d ':'')+z(h)+':'+z(m)+':'+z(sec);
+ setTimeout(xmasTick,1000-Date.now()%1000+5)})();
 const giftFlow=()=>{if(giftNow)setTimeout(()=>{const nuevo=!prog.tutDone&&!prog.stars.some(v=>v>0);
  modal(`<h2>${nuevo?'¡Bienvenido al obrador!':'¡Tienes un regalo!'}</h2><div class="giftrow">${['spoon','spoon','roll','plus'].map(b=>`<div class="ic">${BICON[b]}</div>`).join('')}</div><p>2 cucharas, 1 amasador y 1 +5 movimientos ya están en tu tienda para usarlos en los pedidos.${nuevo?' ¿Aprendes a jugar en dos minutos?':' Y hay un tutorial nuevo por si quieres repasar cómo funciona cada pieza.'}</p><div class="row"><button class="btn" id="m-go">${nuevo?'Empezar tutorial':'Ver tutorial'}</button><button class="btn ghost" id="m-no">${nuevo?'Ahora no':'Seguir'}</button></div>`,
  {'m-go':()=>{closeModal();startTutorial()},'m-no':closeModal})},400)};
