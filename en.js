@@ -368,5 +368,9 @@ window.obrLang&&obrLang('en',{
 'Ya está en tu Garaje y en uso.':"It's in your Garage and in use.",
 '¡Tu regalo de Navidad!':"Your Christmas gift!",
 'Toca la caja para abrirla':"Tap the box to open it",
-'Abrir la caja de regalo':"Open the gift box"
+'Abrir la caja de regalo':"Open the gift box",
+'cupcakes':"cupcakes",
+'el Cupcake':"the Cupcake",
+'Cupcake de Oro':"Golden Cupcake",
+'¡¡Has conseguido el Cupcake de Oro!!':"You won the Golden Cupcake!!"
 });

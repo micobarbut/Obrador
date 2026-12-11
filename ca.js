@@ -343,5 +343,8 @@ window.obrLang&&obrLang('ca',{
 'Ya está en tu Garaje y en uso.':"Ja és al teu Garatge i en ús.",
 '¡Tu regalo de Navidad!':"El teu regal de Nadal!",
 'Toca la caja para abrirla':"Toca la caixa per obrir-la",
-'Abrir la caja de regalo':"Obrir la caixa de regal"
+'Abrir la caja de regalo':"Obrir la caixa de regal",
+'cupcakes':"cupcakes",
+'el Cupcake':"el Cupcake",
+'Cupcake de Oro':"Cupcake d’Or"
 });
