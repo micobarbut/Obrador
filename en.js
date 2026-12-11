@@ -365,5 +365,8 @@ window.obrLang&&obrLang('en',{
 'Ya están en tu tienda para usarlas en los pedidos.':"They're in your shop, ready to use in orders.",
 'Ya están en tu tienda para usarlos en los pedidos.':"They're in your shop, ready to use in orders.",
 'Ya lo tenías, así que te llevas su precio: ':"You already had it, so you get its price: ",
-'Ya está en tu Garaje y en uso.':"It's in your Garage and in use."
+'Ya está en tu Garaje y en uso.':"It's in your Garage and in use.",
+'¡Tu regalo de Navidad!':"Your Christmas gift!",
+'Toca la caja para abrirla':"Tap the box to open it",
+'Abrir la caja de regalo':"Open the gift box"
 });

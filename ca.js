@@ -340,5 +340,8 @@ window.obrLang&&obrLang('ca',{
 'Ya están en tu tienda para usarlas en los pedidos.':"Ja són a la teva botiga per fer-les servir a les comandes.",
 'Ya están en tu tienda para usarlos en los pedidos.':"Ja són a la teva botiga per fer-los servir a les comandes.",
 'Ya lo tenías, así que te llevas su precio: ':"Ja el tenies, així que t’endus el seu preu: ",
-'Ya está en tu Garaje y en uso.':"Ja és al teu Garatge i en ús."
+'Ya está en tu Garaje y en uso.':"Ja és al teu Garatge i en ús.",
+'¡Tu regalo de Navidad!':"El teu regal de Nadal!",
+'Toca la caja para abrirla':"Toca la caixa per obrir-la",
+'Abrir la caja de regalo':"Obrir la caixa de regal"
 });
