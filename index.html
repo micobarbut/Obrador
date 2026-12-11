@@ -394,7 +394,7 @@ body.tv .logo img{height:8vh;max-width:none}
 </header>
 <div class="install hidden" id="install"><button class="btn hidden" id="instBtn">Instalar en el móvil</button><p id="instHint"></p></div>
 <button class="banner hidden" id="newRoundHome"></button>
-<div class="xmas" id="xmas" hidden><span class="xm-ic" aria-hidden="true">🎅</span><div class="xm-tx"><b>Papá Noel está llegando...</b><span class="xm-cd" id="xmasCd" translate="no">0 d 00:00:00</span></div><span class="xm-sn" aria-hidden="true">❄</span></div>
+<div class="xmas" id="xmas" hidden><span class="xm-ic" aria-hidden="true">🎅🏻</span><div class="xm-tx"><b>Papá Noel está llegando...</b><span class="xm-cd" id="xmasCd" translate="no">0 d 00:00:00</span></div><span class="xm-sn" aria-hidden="true">❄</span></div>
 <div class="statrow">
 <button class="chip stat" id="chipRank" aria-label="Tu rango y productos de oro"><svg class="ci goldf" viewBox="0 0 100 100" aria-hidden="true"><use href="#p0"/></svg><span id="rankChip">Aprendiz</span></button>
 <button class="chip stat" id="chipWheat" aria-label="Espigas: abrir la tienda"><svg class="wh" viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg><b id="wheatTop">0</b></button>
@@ -633,7 +633,7 @@ body.tv .tvhelp{display:block}
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.46</p>
+<p class="sub ver">Juego interno del equipo · versión 3.47</p>
 </div>
 </div>
 </div>
@@ -1850,7 +1850,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.46';
+const APP_V='3.47';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
