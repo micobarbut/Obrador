@@ -159,6 +159,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .skin b{font-size:15px;font-weight:700;line-height:1.15}.skin small{font-size:12px;color:#f6e2cb}
 .skin .tier{position:static;align-self:center;margin-bottom:2px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#fffaf2;color:var(--txt)}
 .skin .tier.t-esp{background:#ffd6e0}.skin .tier.t-pre{background:#cfe6ff}.skin .tier.t-leg{background:var(--gold)}
+.skin .tier.t-mit{background:#c8323c;color:#fff;box-shadow:0 2px 0 #8e1f27}.skin.mit{box-shadow:0 0 0 3px #c8323c inset}
 .skin .buy,.skin .use{margin-top:4px;min-height:40px;width:100%;justify-content:center}
 .skin .use{border:0;border-radius:99px;background:#fffaf2;color:var(--txt);font-weight:700;font-size:15px;box-shadow:0 3px 0 #dcc3a2}
 .skin.on{outline:3px solid var(--gold);outline-offset:-3px}.skin.on .use{background:var(--gold);box-shadow:0 3px 0 #a8730f}
@@ -394,6 +395,23 @@ body.tv .logo img{height:8vh;max-width:none}
 .setlist button{min-height:50px;border:0;border-radius:14px;background:var(--card);text-align:left;padding:0 16px;font-size:16px;font-weight:500}
 .xmas-on[data-th]{--bg:#f4e8da;background-color:#f4e8da;background-image:url(img/fondos/navidad.jpg);background-size:440px 440px;background-position:0 0}
 #snow{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.xbox{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:15;width:96px;margin:0;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.xbox img{width:88px;height:auto;display:block;filter:drop-shadow(0 4px 0 rgba(122,74,43,.25)) drop-shadow(0 0 10px rgba(255,214,107,.9));animation:xbwig 2.4s ease-in-out infinite;transform-origin:50% 90%}
+.xbox span{margin-top:-4px;padding:4px 9px;border-radius:999px;background:#c8323c;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 2px 0 #8e1f27}
+.xbox.done img{animation:none;filter:grayscale(.35) opacity(.75) drop-shadow(0 3px 0 rgba(122,74,43,.2))}.xbox.done span{background:#fffaf0;color:var(--txt);box-shadow:0 2px 0 #dcc3a2}
+.xbox.open img{animation:xbopen .45s ease-in forwards}
+@keyframes xbwig{0%,62%,100%{transform:rotate(0) scale(1)}66%{transform:rotate(-9deg) scale(1.06)}72%{transform:rotate(8deg) scale(1.06)}78%{transform:rotate(-6deg)}84%{transform:rotate(4deg)}90%{transform:rotate(0)}}
+@keyframes xbopen{40%{transform:scale(1.25,.8)}100%{transform:scale(1.5) translateY(-20px);opacity:0}}
+body.tv .xbox{width:14vh;right:2vh;bottom:2vh}body.tv .xbox img{width:12vh;animation:none}
+@media (prefers-reduced-motion:reduce){.xbox img{animation:none}}
+.wh-art{display:block;width:150px;height:auto;margin:-86px auto 2px;filter:drop-shadow(0 6px 8px rgba(122,74,43,.25))}.wh-art.sm{width:96px;margin-top:-60px}
+.wheelL{overflow-y:auto}
+.wheelL.xm .wh-card{border:4px solid #c8323c;box-shadow:0 8px 0 #8e1f27,0 12px 34px #8a5a3a40;position:relative;overflow:visible}
+.wheelL.xm .wh-ptr{border-top-color:#c8323c;filter:drop-shadow(0 3px 0 #8e1f27)}.wheelL.xm .wh-go{background:#c8323c;box-shadow:0 4px 0 #8e1f27}
+.wh-skin{width:46px;height:auto;display:block}.wh-seg.big{transform-origin:center}.wh-seg.big .wh-skin{width:54px;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 6px #ffc145)}
+.wh-ic .wh-skin{width:120px}.wh-ic:has(.wh-skin){width:auto;height:auto}
+.wh-n{position:relative;display:grid;place-items:center}.wh-n em{position:absolute;right:-8px;bottom:-6px;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--txt);border-radius:99px;padding:1px 5px}
+.xcf{position:absolute;top:0;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:5}
 .ver{margin-top:14px;text-align:center;-webkit-user-select:none;user-select:none}
 .xprev{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:center;margin:0;padding:7px 8px 7px 12px;border:0;border-radius:999px;background:#2f7d4f;color:#fff;font:700 13px/1 inherit;font-family:inherit;box-shadow:0 3px 0 #1f5a37,0 6px 14px rgba(0,0,0,.18);cursor:pointer}
 .xprev b{display:inline-block;margin-left:8px;width:20px;height:20px;line-height:20px;border-radius:50%;background:rgba(255,255,255,.22);font-size:11px}
@@ -411,6 +429,7 @@ body.tv .xprev{font-size:2vh;left:1.5vh;bottom:1.5vh}
 </header>
 <div class="install hidden" id="install"><button class="btn hidden" id="instBtn">Instalar en el móvil</button><p id="instHint"></p></div>
 <button class="banner hidden" id="newRoundHome"></button>
+<button class="xbox" id="xbox" type="button" hidden><img src="img/caja.png" alt="" width="300" height="266"><span id="xboxT">¡Tu regalo de hoy!</span></button>
 <div class="xmas" id="xmas" hidden><span class="xm-ic" aria-hidden="true">🎅🏻</span><div class="xm-tx"><b>Papá Noel está llegando...</b><span class="xm-cd" id="xmasCd" translate="no">0 d 00:00:00</span></div><span class="xm-sn" aria-hidden="true">❄</span></div>
 <div class="statrow">
 <button class="chip stat" id="chipRank" aria-label="Tu rango y productos de oro"><svg class="ci goldf" viewBox="0 0 100 100" aria-hidden="true"><use href="#p0"/></svg><span id="rankChip">Aprendiz</span></button>
@@ -650,7 +669,7 @@ body.tv .tvhelp{display:block}
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.49</p>
+<p class="sub ver">Juego interno del equipo · versión 3.50</p>
 </div>
 </div>
 </div>
@@ -663,7 +682,7 @@ body.tv .tvhelp{display:block}
 <p class="ch-me hidden" id="chMe">¡Eres tú! Te espera una tirada en la ruleta.</p>
 <div class="row"><button class="btn" id="chGo">¡A por el reto de hoy!</button><button class="btn ghost" id="chX">Cerrar</button></div></div></div>
 <div id="wheelL" class="wheelL hidden" role="dialog" aria-modal="true" aria-labelledby="whT">
-<div class="wh-card"><h2 id="whT">¡Ruleta del capítulo!</h2><p id="whS">Has completado un capítulo. Gira la ruleta y llévate un regalo.</p>
+<div class="wh-card"><img class="wh-art" id="whArt" alt="" hidden><h2 id="whT">¡Ruleta del capítulo!</h2><p id="whS">Has completado un capítulo. Gira la ruleta y llévate un regalo.</p>
 <div class="wheel"><div class="wh-ptr"></div><div class="wh-disc" id="whDisc"></div><button class="wh-go" id="whGo">Girar</button></div>
 <div class="wh-res hidden" id="whRes"><div class="wh-ic" id="whIc"></div><b id="whName"></b><span id="whTxt"></span></div>
 <button class="btn hidden" id="whOk" style="width:100%">Recoger</button></div></div>
@@ -796,7 +815,7 @@ try{const q=new URLSearchParams(location.search).get('navidad');
  if(XPREV&&!localStorage.getItem('obrador-match3-xmasprev')){const real=localStorage.getItem('obrador-match3');if(real){const c=JSON.parse(real);delete c.sb;delete c.sp;localStorage.setItem('obrador-match3-xmasprev',JSON.stringify(c))}}}catch(e){}
 const KEY=XPREV?'obrador-match3-xmasprev':'obrador-match3';
 const WEEKLY={moves:20,types:ALL,weekly:true,stars:[3000,5000,7000]};
-const SKIN_IDS=['clasico','rustico','lena','hojaldre','choco','fresa','donut','vintage','oro'];
+const SKIN_IDS=['clasico','rustico','lena','hojaldre','choco','fresa','donut','vintage','oro','navidad'];
 let prog={stars:LEVELS.map(()=>0),best:LEVELS.map(()=>0),week:WK,weekBest:0,day:TODAY,tries:0,wheat:30,inv:{spoon:0,roll:0,plus:0,bomb:0,tray:0},pend:[],prevStars:0,prevTotal:0,hist:[],golds:0,round:0,skins:['clasico'],skin:'clasico',spun:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0);prog.gift1=!!s.gift1;prog.tutDone=!!s.tutDone;if(s.inv){prog.inv.bomb=Math.max(0,+s.inv.bomb||0);prog.inv.tray=Math.max(0,+s.inv.tray||0)}if(s.gift){prog.inv.bomb+=Math.max(0,+s.gift.bomb||0);prog.inv.tray+=Math.max(0,+s.gift.tray||0)}if(Array.isArray(s.skins))prog.skins=['clasico',...s.skins.filter(x=>x!=='clasico'&&SKIN_IDS.includes(x))];prog.skin=prog.skins.includes(s.skin)?s.skin:'clasico';if(Array.isArray(s.spun))prog.spun=s.spun.slice(-200);if(typeof s.seenWin==='string')prog.seenWin=s.seenWin;prog.prevStars=Math.max(0,+s.prevStars||0);prog.prevTotal=Math.max(0,+s.prevTotal||0);if(Array.isArray(s.hist))prog.hist=s.hist.slice(0,prog.round).map(h=>({s:LEVELS.map((_,i)=>Math.min(3,Math.max(0,+((h||{}).s||[])[i]||0))),b:LEVELS.map((_,i)=>Math.max(0,+((h||{}).b||[])[i]||0))}));
 // vueltas terminadas antes de guardar su detalle: mínimo seguro de 1 estrella por pedido
@@ -1367,9 +1386,11 @@ const SKINS=[
  {id:'fresa',n:'Glaseado de fresa',p:300,tier:'esp'},
  {id:'donut',n:'Dónut glaseado',p:300,tier:'esp'},
  {id:'vintage',n:'Maestro pastelero',p:400,tier:'pre'},
- {id:'oro',n:'Trigo de oro',p:600,tier:'leg'}];
+ {id:'oro',n:'Trigo de oro',p:600,tier:'leg'},
+ {id:'navidad',n:'Camión navideño',p:1000,tier:'mit',xmas:true}];  // solo se consigue durante la Navidad
 SKINS.forEach(k=>{if(!k.img)k.img='img/skins/'+k.id+'.png'});
-const TIER={bas:'Básico',esp:'Especial',pre:'Premium',leg:'Legendario'};
+const TIER={bas:'Básico',esp:'Especial',pre:'Premium',leg:'Legendario',mit:'Mítico'};
+const skinVisible=k=>{if(!k.xmas||prog.skins.includes(k.id))return true;try{return xmasOn()}catch(e){return false}};
 const skinOf=id=>SKINS.find(k=>k.id===id)||SKINS[0];
 const skinSrc=()=>skinOf(prog.skin).img;
 function applySkin(){const k=skinOf(prog.skin);document.querySelectorAll('.skinImg,.tk-img').forEach(im=>{if(im.getAttribute('src')!==k.img)im.src=k.img});if($('tGarIc')){$('tGarIc').src=k.img;$('tGar').textContent=k.n}if($('garName'))$('garName').textContent=k.n}
@@ -1377,10 +1398,10 @@ function skinCard(k,shop){const own=prog.skins.includes(k.id),on=prog.skin===k.i
  const tier=k.tier?`<span class="tier t-${k.tier}">${TIER[k.tier]}</span>`:'';
  let act;if(shop)act=own?`<button class="use" data-use="${k.id}">${on?'En uso':'Usar'}</button>`:`<button class="buy" data-skin="${k.id}" ${prog.wheat<k.p?'disabled':''} aria-label="Comprar ${k.n} por ${k.p} espigas">${WHEAT}${k.p}</button>`;
  else act=own?`<button class="use" data-use="${k.id}">${on?'En uso':'Usar'}</button>`:`<button class="use" data-goshop="1">${WHEAT} ${k.p}</button>`;
- return `<div class="skin${on?' on':''}${own||shop?'':' lock'}">${tier}<img src="${k.img}" alt="" loading="lazy"><b>${k.n}</b>${act}</div>`}
-function renderGarage(){$('garSkins').innerHTML=SKINS.map(k=>skinCard(k,false)).join('');applySkin()}
+ return `<div class="skin${on?' on':''}${own||shop?'':' lock'}${k.tier==='mit'?' mit':''}">${tier}<img src="${k.img}" alt="" loading="lazy"><b>${k.n}</b>${act}</div>`}
+function renderGarage(){$('garSkins').innerHTML=SKINS.filter(skinVisible).map(k=>skinCard(k,false)).join('');applySkin()}
 function useSkin(id){if(!prog.skins.includes(id))return;prog.skin=id;save();sfx('click');vib(15);applySkin();renderShop();if($('garSkins'))renderGarage();renderMap()}
-function buySkin(id){const k=skinOf(id);if(prog.skins.includes(id)||prog.wheat<k.p)return;prog.wheat-=k.p;prog.skins.push(id);prog.skin=id;save();push();sfx('boost');vib([20,40,20]);toast('¡Nuevo camión: '+k.n+'!');applySkin();renderShop();renderMap()}
+function buySkin(id){const k=skinOf(id);if(prog.skins.includes(id)||prog.wheat<k.p||(k.xmas&&!skinVisible(k)))return;prog.wheat-=k.p;prog.skins.push(id);prog.skin=id;save();push();sfx('boost');vib([20,40,20]);toast('¡Nuevo camión: '+k.n+'!');applySkin();renderShop();renderMap()}
 let shopTab='ayudas';
 const BNAME={spoon:'Cuchara',roll:'Amasador',plus:'+5 movimientos',bomb:'Horno',tray:'Bandeja arcoíris'};
 const BDESC={spoon:'Quita la pieza que elijas.',roll:'Limpia una fila entera.',plus:'Cinco movimientos más.',bomb:'Convierte la pieza que elijas en un Horno.',tray:'Pon una Bandeja arcoíris donde quieras.'};
@@ -1395,7 +1416,7 @@ function renderShop(){
  document.querySelectorAll('.stabs button').forEach(x=>x.classList.toggle('on',x.dataset.stab===shopTab));
  $('shopItems').hidden=shopTab!=='ayudas';$('shopSkins').hidden=shopTab!=='camiones';
  $('shopSub').textContent=shopTab==='ayudas'?'Gana espigas completando pedidos y jugando el reto del día. Los objetos se usan en los pedidos, no en el reto.':'Tu camión reparte todos tus pedidos. Al comprar uno, se pone en uso; cámbialo cuando quieras en el Garaje.';
- $('shopSkins').innerHTML=SKINS.filter(k=>k.p).map(k=>skinCard(k,true)).join('');if($('wheatTop')){$('wheatTop').textContent=fmt(prog.wheat);$('tShop').textContent=fmt(prog.wheat)+' espigas'}
+ $('shopSkins').innerHTML=SKINS.filter(k=>k.p&&skinVisible(k)).map(k=>skinCard(k,true)).join('');if($('wheatTop')){$('wheatTop').textContent=fmt(prog.wheat);$('tShop').textContent=fmt(prog.wheat)+' espigas'}
  $('shopItems').innerHTML=BOOSTS.map(b=>`<div class="item"><div class="ic">${BICON[b]}</div><div class="tx"><b>${BNAME[b]}</b><span>${BDESC[b]}</span><small>Tienes ${prog.inv[b]||0}</small></div><button class="buy" data-buy="${b}" ${prog.wheat<PRICE[b]?'disabled':''} aria-label="Comprar ${BNAME[b]} por ${PRICE[b]} espigas">${WHEAT}${PRICE[b]}</button></div>`).join('');
 }
 function buy(b){
@@ -1422,20 +1443,29 @@ const WPRIZE=[
  {k:'wheat',v:75,n:'75 espigas',t:'¡El premio gordo! Ya están en tu monedero.'},
  {k:'tray',n:'Bandeja arcoíris',t:'Guárdala y úsala en el pedido que quieras.'}];
 const WSEG=360/WPRIZE.length,WCOL=['#ff9bb3','#ffd66b','#9fd8f5','#ffb07a','#c9b2ff'];
-const wIcon=p=>p.k==='wheat'?`<span class="wh-wheat"><svg viewBox="0 0 24 24"><use href="#wheatI"/></svg><b>${p.v}</b></span>`:p.k==='bomb'?sym(0):p.k==='tray'?sym(6):BICON[p.k];
+const wIcon=p=>p.k==='skin'?`<img class="wh-skin" src="${skinOf(p.id).img}" alt="">`:p.c>1?`<span class="wh-n">${p.k==='bomb'?sym(0):p.k==='tray'?sym(6):BICON[p.k]}<em>×${p.c}</em></span>`:p.k==='wheat'?`<span class="wh-wheat"><svg viewBox="0 0 24 24"><use href="#wheatI"/></svg><b>${p.v}</b></span>`:p.k==='bomb'?sym(0):p.k==='tray'?sym(6):BICON[p.k];
+// Entrega un premio de ruleta. Si ya tiene ese camión, recibe su precio de la tienda en espigas.
+function award(p){
+ if(p.k==='skin'){const k=skinOf(p.id);
+  if(prog.skins.includes(k.id)){prog.wheat+=k.p;return {ic:wIcon(p),n:'¡Te ha tocado: '+k.n+'!',t:'Ya lo tenías, así que te llevas su precio: '+k.p+' espigas.'}}
+  prog.skins.push(k.id);prog.skin=k.id;applySkin();return {ic:wIcon(p),n:'¡Te ha tocado: '+k.n+'!',t:'Ya está en tu Garaje y en uso.'}}
+ if(p.k==='wheat')prog.wheat+=p.v;else prog.inv[p.k]=(prog.inv[p.k]||0)+(p.c||1);
+ return {ic:wIcon(p),n:'¡Te ha tocado: '+p.n+'!',t:p.t}}
 function wheel(o){o=o||{};return new Promise(done=>{
- const lay=$('wheelL'),disc=$('whDisc'),go=$('whGo');
+ const lay=$('wheelL'),disc=$('whDisc'),go=$('whGo'),PZ=o.prizes||WPRIZE,SEG=360/PZ.length,COL=o.cols||WCOL;
+ $('whArt').hidden=!o.art;if(o.art)$('whArt').src=o.art;$('whArt').classList.remove('sm');$('whS').hidden=false;$('wheelL').classList.toggle('xm',!!o.xm);
  $('whT').textContent=o.t||'¡Ruleta del capítulo!';$('whS').textContent=o.s||'Has completado un capítulo. Gira la ruleta y llévate un regalo.';
- disc.style.background='conic-gradient('+WPRIZE.map((p,i)=>`${WCOL[i%5]} ${i*WSEG}deg ${(i+1)*WSEG}deg`).join(',')+')';
- disc.innerHTML=WPRIZE.map((p,i)=>{const d=i*WSEG+WSEG/2,a=d*Math.PI/180,rr=36;return `<div class="wh-seg${p.k==='bomb'?' bomb':''}" style="left:${50+Math.sin(a)*rr}%;top:${50-Math.cos(a)*rr}%;transform:rotate(${d}deg)">${wIcon(p)}</div>`}).join('');
+ disc.style.background='conic-gradient('+PZ.map((p,i)=>`${COL[i%COL.length]} ${i*SEG}deg ${(i+1)*SEG}deg`).join(',')+')';
+ disc.innerHTML=PZ.map((p,i)=>{const d=i*SEG+SEG/2,a=d*Math.PI/180,rr=36;return `<div class="wh-seg${p.k==='bomb'&&!(p.c>1)?' bomb':''}${p.big?' big':''}" style="left:${50+Math.sin(a)*rr}%;top:${50-Math.cos(a)*rr}%;transform:rotate(${d}deg)">${wIcon(p)}</div>`}).join('');
  disc.style.transform='rotate(0deg)';$('whRes').classList.add('hidden');$('whOk').classList.add('hidden');go.disabled=false;go.classList.remove('hidden');
  lay.classList.remove('hidden');sfx('boost');
  go.onclick=()=>{go.disabled=true;go.classList.add('hidden');
-  const k=Math.random()*WPRIZE.length|0,turns=5+(Math.random()*2|0),end=turns*360+(360-(k*WSEG+WSEG/2))+(Math.random()*WSEG*.6-WSEG*.3),dur=RM?300:4200;
+  const k=o.pick?o.pick():Math.random()*PZ.length|0,turns=5+(Math.random()*2|0),end=turns*360+(360-(k*SEG+SEG/2))+(Math.random()*SEG*.6-SEG*.3),dur=RM?300:4200;
+  if(o.onSpin)o.onSpin();
   const an=disc.animate([{transform:'rotate(0deg)'},{transform:`rotate(${end}deg)`}],{duration:dur,easing:'cubic-bezier(.12,.75,.2,1)',fill:'forwards'});
-  let last=0;const tick=()=>{if(an.playState!=='running')return;const t=an.currentTime||0,x=Math.min(1,t/dur);const ang=end*(1-Math.pow(1-x,3.2));const seg=Math.floor(ang/WSEG);if(seg!==last){last=seg;sfx('click')}requestAnimationFrame(tick)};requestAnimationFrame(tick);
-  an.finished.then(()=>{const p=WPRIZE[k];if(p.k==='wheat')prog.wheat+=p.v;else prog.inv[p.k]=(prog.inv[p.k]||0)+1;save();push();renderShop();
-   $('whIc').innerHTML=wIcon(p);$('whName').textContent='¡Te ha tocado: '+p.n+'!';$('whTxt').textContent=p.t;
+  let last=0;const tick=()=>{if(an.playState!=='running')return;const t=an.currentTime||0,x=Math.min(1,t/dur);const ang=end*(1-Math.pow(1-x,3.2));const seg=Math.floor(ang/SEG);if(seg!==last){last=seg;sfx('click')}requestAnimationFrame(tick)};requestAnimationFrame(tick);
+  an.finished.then(()=>{const p=PZ[k],r=award(p);save();push();renderShop();if($('garSkins'))renderGarage();
+   $('whIc').innerHTML=r.ic;$('whName').textContent=r.n;$('whTxt').textContent=r.t;if(p.big)xConfetti();if(o.xm){$('whS').hidden=true;$('whArt').classList.add('sm')}
    $('whRes').classList.remove('hidden');$('whOk').classList.remove('hidden');sfx('win');vib([30,50,30])});
  };
  $('whOk').onclick=()=>{lay.classList.add('hidden');done()};
@@ -1876,7 +1906,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.49';
+const APP_V='3.50';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
@@ -2002,8 +2032,38 @@ function snow(on){
     cx.lineCap='round';cx.lineWidth=4.2;cx.strokeStyle='rgba(150,108,78,.45)';cx.stroke();cx.lineWidth=2.2;cx.strokeStyle='#fff';cx.stroke()}
    else{cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fillStyle='#fff';cx.fill();cx.lineWidth=1.3;cx.strokeStyle='rgba(150,108,78,.5)';cx.stroke()}}
   cx.globalAlpha=1};snowRAF=requestAnimationFrame(tick)}
-function xmasApply(){const on=xmasOn();document.body.classList.toggle('xmas-on',on);xmasPrevBadge();
+function xmasApply(){const on=xmasOn();document.body.classList.toggle('xmas-on',on);xmasPrevBadge();if(typeof xBox==='function')xBox();
  if(on!==xmasState){xmasState=on;xmasPieces(on);snow(on);if(xmasState!==null&&typeof renderHome==='function'&&!$('map').classList.contains('hidden'))try{renderHome()}catch(e){}}}
+// ---------- Caja de regalo diaria y ruleta de Navidad ----------
+// Una tirada al día durante el evento. El día abierto se guarda en prog.spun como 'xMMDD' (se sincroniza entre móviles).
+const XPRIZE=[
+ {k:'wheat',v:50,n:'50 espigas',t:'Ya están en tu monedero.',w:16},
+ {k:'spoon',c:2,n:'2 cucharas',t:'Ya están en tu tienda para usarlas en los pedidos.',w:12},
+ {k:'skin',id:'vintage',n:'Maestro pastelero',w:5},
+ {k:'wheat',v:100,n:'100 espigas',t:'Ya están en tu monedero.',w:10},
+ {k:'bomb',n:'Horno',t:'Guárdalo y úsalo en el pedido que quieras.',w:10},
+ {k:'skin',id:'navidad',n:'Camión navideño',big:true,w:3},
+ {k:'plus',c:2,n:'2 × +5 movimientos',t:'Ya están en tu tienda para usarlos en los pedidos.',w:10},
+ {k:'wheat',v:200,n:'200 espigas',t:'¡Un buen pellizco! Ya están en tu monedero.',w:8},
+ {k:'tray',n:'Bandeja arcoíris',t:'Guárdala y úsala en el pedido que quieras.',w:9},
+ {k:'skin',id:'oro',n:'Trigo de oro',w:2}];
+const XCOL=['#f6a3a3','#bfe3b0','#ffe2a8','#f9c6d2','#cfe7f3'];
+const xKey=()=>{const d=new Date();return 'x'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+const xReady=()=>xmasOn()&&!prog.spun.includes(xKey());
+function xPick(){const tot=XPRIZE.reduce((a,p)=>a+p.w,0);let r=Math.random()*tot;for(let i=0;i<XPRIZE.length;i++){r-=XPRIZE[i].w;if(r<0)return i}return 0}
+let xBoxSt='';
+function xBox(){const b=$('xbox');if(!b)return;const st=!xmasOn()?'off':xReady()?'on':'done';if(st===xBoxSt)return;xBoxSt=st;
+ b.hidden=st==='off';b.classList.toggle('done',st==='done');
+ $('xboxT').textContent=st==='done'?'Mañana, otra caja':'¡Tu regalo de hoy!';b.setAttribute('aria-label',st==='done'?'Caja de regalo: vuelve mañana':'Abrir la caja de regalo de hoy')}
+function xConfetti(){if(RM)return;const c=['#c8323c','#ffc145','#4fa35a','#fff','#7ee0ff'];const host=document.querySelector('#wheelL .wh-card');
+ for(let i=0;i<(LITE?14:40);i++){const f=document.createElement('i');f.className='xcf';f.style.left=Math.random()*100+'%';f.style.background=c[i%c.length];host.appendChild(f);
+  f.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translate(${(Math.random()-.5)*120}px,${260+Math.random()*200}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:1400+Math.random()*900,easing:'cubic-bezier(.2,.6,.4,1)',delay:Math.random()*300}).finished.then(()=>f.remove()).catch(()=>f.remove())}}
+$('xbox').onclick=()=>{if(!xmasOn())return;sfx('click');
+ if(!xReady()){toast('Ya has abierto la caja de hoy. ¡Mañana tendrás otra!');return}
+ const k=xKey(),b=$('xbox');b.classList.add('open');
+ setTimeout(()=>{b.classList.remove('open');
+  wheel({prizes:XPRIZE,cols:XCOL,pick:xPick,art:'img/trineo.png',xm:true,t:'¡Ruleta de Navidad!',s:'Tu regalo de hoy. Premio gordo: el Camión navideño, que solo se consigue en Navidad.',
+   onSpin:()=>{if(!prog.spun.includes(k))prog.spun.push(k);save();push();xBoxSt='';xBox()}})},RM?0:450)};
 (function xmasTick(){const el=$('xmas');xmasApply();const left=XMAS-Date.now();
  if(el){if(left<=0){el.hidden=true}else{
   el.hidden=false;const t=Math.floor(left/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sec=t%60,z=v=>String(v).padStart(2,'0');

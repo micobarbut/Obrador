@@ -20,7 +20,7 @@ declare
   c_stars int[] := array(select least(greatest(coalesce(x::int,0),0),3) from jsonb_array_elements_text(coalesce(p->'stars','[]')) x limit 50);
   c_inv   int[] := array(select least(greatest(coalesce((p->'inv'->>i)::int,0),-999),999) from generate_series(0,4) i);
   c_wheat int := least(greatest(coalesce((p->>'wheat')::int,0),-100000),100000);
-  v_ok    text[] := array['clasico','rustico','lena','hojaldre','choco','fresa','donut','vintage','oro'];
+  v_ok    text[] := array['clasico','rustico','lena','hojaldre','choco','fresa','donut','vintage','oro','navidad'];
   c_skins text[] := array(select distinct x from jsonb_array_elements_text(coalesce(p->'skins','[]')) x where x = any(v_ok));
   c_spun  text[] := array(select left(x,12) from jsonb_array_elements_text(coalesce(p->'spun','[]')) x limit 300);
   n_best int[]; n_stars int[]; n_round int; n_inv int[]; n_wheat int; n_golds int; n_pstars int; n_ptotal int;
