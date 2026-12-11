@@ -290,6 +290,9 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .tk-in::before{display:none;content:'';position:absolute;left:6%;right:6%;bottom:-4%;height:9%;border-radius:50%;background:#000;opacity:.35;filter:blur(3px)}
 .tk-img{position:relative;display:block;width:100%;height:auto;transform-origin:50% 50%}
 .tk.drive .tk-img{animation:rumble .18s infinite}
+.tk.sleigh .puff{display:none}.tk.sleigh.drive .tk-img{animation:sbob .32s ease-in-out infinite alternate}
+@keyframes sbob{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-5%) rotate(1.5deg)}}
+.truckL.sl .road{background:#fffaf2;box-shadow:0 -3px 0 #f0e2cc,0 3px 0 #e6d5bd}
 .tk .puff{position:absolute;right:-3%;bottom:14%;width:8%;aspect-ratio:1;border-radius:50%;background:#fff;opacity:0}
 .tk.drive .puff{animation:puff .6s ease-out infinite}.tk.drive .p2{animation-delay:.3s}
 @keyframes puff{0%{opacity:.75;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(18px,-10px) scale(1.7)}}
@@ -669,7 +672,7 @@ body.tv .tvhelp{display:block}
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.50</p>
+<p class="sub ver">Juego interno del equipo · versión 3.51</p>
 </div>
 </div>
 </div>
@@ -1184,6 +1187,25 @@ function noise(d,o={}){
  const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();src.buffer=b;f.type=o.type||'bandpass';f.frequency.setValueAtTime(o.f||1200,t);if(o.to)f.frequency.exponentialRampToValueAtTime(o.to,t+d);
  g.gain.setValueAtTime(o.v||.2,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(f).connect(g).connect(MG);src.start(t);src.stop(t+d+.02);
 }
+// «¡Jo, jo, jo!» de Papá Noel: voz grave sintetizada (pulso con formantes de la «o», aspiración y algo de sala)
+function hoho(a0){const a=a0||ac();if(!a||(!a0&&a.state!=='running'))return;const dst=a0?a.destination:MG,t0=a.currentTime+.08;
+ const out=a.createGain();out.gain.value=a0?.9:.35;const dl=a.createDelay(.5),fb=a.createGain(),wet=a.createGain();dl.delayTime.value=.085;fb.gain.value=.28;wet.gain.value=.22;
+ out.connect(dst);out.connect(dl);dl.connect(fb).connect(dl);dl.connect(wet).connect(dst);
+ [[0,.32,1,124],[.4,.28,.82,112],[.76,.5,1,104]].forEach(([at,d,v,f0])=>{const t=t0+at;
+  const os=a.createOscillator();os.type='sawtooth';os.frequency.setValueAtTime(f0*1.18,t);os.frequency.exponentialRampToValueAtTime(f0,t+.07);os.frequency.exponentialRampToValueAtTime(f0*.84,t+d);
+  const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=6;lg.gain.value=f0*.025;lfo.connect(lg).connect(os.frequency);
+  const g=a.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.045);g.gain.setValueAtTime(v,t+d*.55);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  [[450,6,1.6],[800,8,.9],[2500,10,.18]].forEach(([f,q,k])=>{const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;const fg=a.createGain();fg.gain.value=k;os.connect(bp).connect(fg).connect(g)});
+  const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=320;const pg=a.createGain();pg.gain.value=.25;os.connect(lp).connect(pg).connect(g);
+  g.connect(out);os.start(t);os.stop(t+d+.05);lfo.start(t);lfo.stop(t+d+.05);
+  // la «j» aspirada antes de cada sílaba
+  const n=Math.ceil(a.sampleRate*.09),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=Math.random()*2-1;
+  const src=a.createBufferSource(),bf=a.createBiquadFilter(),ng=a.createGain();src.buffer=b;bf.type='bandpass';bf.frequency.value=1300;bf.Q.value=.9;
+  ng.gain.setValueAtTime(.0001,t-.07);ng.gain.linearRampToValueAtTime(.1*v,t-.02);ng.gain.exponentialRampToValueAtTime(.0001,t+.05);src.connect(bf).connect(ng).connect(out);src.start(t-.07);src.stop(t+.06)})}
+// Cascabeles del trineo
+function bells(d){const a=ac();if(!a||a.state!=='running')return;const n=Math.round(d/.075);
+ for(let i=0;i<n;i++){const at=i*.075+Math.random()*.02,f=2300+Math.random()*900,v=(.022+Math.random()*.018)*(i%4===0?1.5:1);
+  tone(f,.14,{type:'triangle',v,at});tone(f*2.76,.08,{v:v*.5,at})}}
 const SC=[523.25,587.33,659.25,783.99,880,1046.5,1174.7,1318.5,1568,1760,2093];
 function sfx(k,x=0){
  if(!OPT.snd)return;
@@ -1472,12 +1494,14 @@ function wheel(o){o=o||{};return new Promise(done=>{
 })}
 async function truck(){
  if(RM)return;
- const lay=$('truckL'),tk=$('tk');lay.classList.remove('hidden');
+ const lay=$('truckL'),tk=$('tk'),XS=xmasOn(),tim=tk.querySelector('.tk-img');lay.classList.remove('hidden');
+ // En Navidad reparte el trineo de Papá Noel: cascabeles en vez de motor y «¡Jo, jo, jo!» en vez de claxon
+ lay.classList.toggle('sl',XS);tk.classList.toggle('sleigh',XS);if(XS)tim.src='img/trineo.png';else applySkin();
  const anims=[];let fast=false;const A=(el,kf,o)=>{const a=el.animate(kf,{fill:'forwards',...o,duration:fast?1:o.duration,delay:fast?0:(o.delay||0)});anims.push(a);return a.finished.catch(()=>{})};
  const wait=ms=>fast?Promise.resolve():sleep(ms);
  lay.onclick=()=>{fast=true;anims.forEach(a=>{try{a.finish()}catch(e){}})};
  A(lay,[{opacity:0},{opacity:1}],{duration:250});
- tk.classList.add('drive');noise(.9,{f:180,type:'lowpass',v:.18});
+ tk.classList.add('drive');if(XS)bells(.9);else noise(.9,{f:180,type:'lowpass',v:.18});
  await A(tk,[{transform:'translateX(-130vw)'},{transform:'translateX(4%)',offset:.85},{transform:'translateX(0)'}],{duration:1000,easing:'cubic-bezier(.2,.7,.3,1)'});
  tk.classList.remove('drive');
  const ir=tk.querySelector('.tk-img').getBoundingClientRect(),tx=ir.left+ir.width*.05,ty=ir.top+ir.height*.42;
@@ -1497,9 +1521,9 @@ async function truck(){
  await Promise.all(flights);
  A(tk.querySelector('.tk-img'),[{transform:'scale(1,1)'},{transform:'scale(1.03,.95)'},{transform:'scale(1,1)'}],{duration:280});sfx('click');
  await wait(250);
- sfx('honk');vib([30,60,30]);
- await wait(350);
- tk.classList.add('drive');noise(.9,{f:220,to:600,type:'lowpass',v:.2});
+ if(XS)hoho();else sfx('honk');vib([30,60,30]);
+ await wait(XS?1000:350);
+ tk.classList.add('drive');if(XS)bells(.9);else noise(.9,{f:220,to:600,type:'lowpass',v:.2});
  await A(tk,[{transform:'translateX(0)'},{transform:'translateX(-4%)',offset:.15},{transform:'translateX(140vw)'}],{duration:950,easing:'cubic-bezier(.6,0,.9,.6)'});
  tk.classList.remove('drive');
  await A(lay,[{opacity:1},{opacity:0}],{duration:250});
@@ -1906,7 +1930,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.50';
+const APP_V='3.51';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
@@ -2062,7 +2086,7 @@ $('xbox').onclick=()=>{if(!xmasOn())return;sfx('click');
  if(!xReady()){toast('Ya has abierto la caja de hoy. ¡Mañana tendrás otra!');return}
  const k=xKey(),b=$('xbox');b.classList.add('open');
  setTimeout(()=>{b.classList.remove('open');
-  wheel({prizes:XPRIZE,cols:XCOL,pick:xPick,art:'img/trineo.png',xm:true,t:'¡Ruleta de Navidad!',s:'Tu regalo de hoy. Premio gordo: el Camión navideño, que solo se consigue en Navidad.',
+  wheel({prizes:XPRIZE,cols:XCOL,pick:xPick,xm:true,t:'¡Ruleta de Navidad!',s:'Tu regalo de hoy. Premio gordo: el Camión navideño, que solo se consigue en Navidad.',
    onSpin:()=>{if(!prog.spun.includes(k))prog.spun.push(k);save();push();xBoxSt='';xBox()}})},RM?0:450)};
 (function xmasTick(){const el=$('xmas');xmasApply();const left=XMAS-Date.now();
  if(el){if(left<=0){el.hidden=true}else{
