@@ -692,7 +692,7 @@ body.tv .tvhelp{display:block}
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.61</p>
+<p class="sub ver">Juego interno del equipo · versión 3.62</p>
 </div>
 </div>
 </div>
@@ -836,6 +836,8 @@ try{const q=new URLSearchParams(location.search).get('navidad');
  if(q==='ver')localStorage.setItem('obrador-xmas-prev','1');if(q==='no'){localStorage.removeItem('obrador-xmas-prev');localStorage.removeItem('obrador-match3-xmasprev')}
  if(q!==null)history.replaceState(null,'',location.pathname);
  XPREV=localStorage.getItem('obrador-xmas-prev')==='1';
+ // Con la Navidad ya en marcha la vista previa sobra: se apaga sola y se vuelve a jugar con la cuenta de verdad
+ if(XPREV&&Date.now()>=Date.UTC(2026,11,13,17,0,0)){XPREV=false;localStorage.removeItem('obrador-xmas-prev');localStorage.removeItem('obrador-match3-xmasprev')}
  if(XPREV&&!localStorage.getItem('obrador-match3-xmasprev')){const real=localStorage.getItem('obrador-match3');if(real){const c=JSON.parse(real);delete c.sb;delete c.sp;localStorage.setItem('obrador-match3-xmasprev',JSON.stringify(c))}}}catch(e){}
 const KEY=XPREV?'obrador-match3-xmasprev':'obrador-match3';
 // Quien prefiera el juego de siempre durante la Navidad: sin decoración ni piezas navideñas (la caja y la ruleta siguen)
@@ -1967,7 +1969,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.61';
+const APP_V='3.62';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
