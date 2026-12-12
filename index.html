@@ -256,9 +256,10 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .baker{position:absolute;left:50%;bottom:max(0px,env(safe-area-inset-bottom));width:min(62vw,270px);margin-left:calc(min(62vw,270px) / -2);transform:translateY(110%)}
 .bk-in{position:relative;transform-origin:50% 100%}
 .bk-img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px #0008)}
-.bk-flush{position:absolute;left:51.6%;top:50%;width:42%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#ff2a1a 0 38%,#ff2a1a00 70%);mix-blend-mode:multiply;opacity:0;transition:opacity .5s;pointer-events:none}
+.bk-flush{position:absolute;left:51.6%;top:50%;width:42%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#ff2a1a 0 38%,#ff2a1a00 70%);mix-blend-mode:multiply;opacity:0;pointer-events:none}
 .bk-puff{position:absolute;top:28%;width:11%;aspect-ratio:1;border-radius:50%;background:#fff3dd;border:3px solid #8a5a3a;opacity:0}
 .bk-puff.l{left:6%}.bk-puff.r{left:87%}
+.baker.noimg .bk-flush{display:none}
 .baker.elf .bk-flush{top:45%;left:50%;width:36%}.baker.elf .bk-puff{top:24%}
 .mad .bk-in{animation:bkstomp .5s ease-in-out infinite}
 .mad .bk-img{animation:bkshake .08s linear infinite alternate}
@@ -402,6 +403,10 @@ body.tv .logo img{height:8vh;max-width:none}
 .setlist button{min-height:50px;border:0;border-radius:14px;background:var(--card);text-align:left;padding:0 16px;font-size:16px;font-weight:500}
 .xmas-on[data-th]{--bg:#f4e8da;background-color:#f4e8da;background-image:url(img/fondos/navidad.jpg);background-size:440px 440px;background-position:0 0}
 #snow{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.fdc{display:inline-block;padding:1px 6px;border-radius:99px;background:#efe2cf;font-size:10px;font-weight:700;color:var(--txt);vertical-align:middle}
+.pbr{color:#2f7d4f;font-weight:700;margin:4px 0}
+.tile{position:relative}.tdot{position:absolute;top:-7px;right:-4px;padding:3px 7px;border-radius:99px;background:#c8323c;color:#fff;font-style:normal;font-size:11px;font-weight:800;box-shadow:0 2px 0 #8e1f27;animation:tdot 1.6s ease-in-out infinite}
+@keyframes tdot{50%{transform:scale(1.08)}}@media (prefers-reduced-motion:reduce){.tdot{animation:none}}
 .xclassic{position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;align-items:center;gap:6px;margin:0;padding:9px 14px;border:0;border-radius:999px;background:#fffaf0;color:var(--txt);font:700 13px/1 inherit;font-family:inherit;box-shadow:0 3px 0 #dcc3a2,0 6px 14px rgba(122,74,43,.15);cursor:pointer}
 .xclassic.prev{bottom:calc(56px + env(safe-area-inset-bottom,0px))}
 body.tv .xclassic{font-size:2vh;left:2vh;bottom:2vh}
@@ -465,7 +470,7 @@ body.tv .xprev{font-size:2vh;left:1.5vh;bottom:1.5vh}
 </section>
 <div class="tiles">
 <button class="tile" data-sheet="reto"><span class="ti t1"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#p6"/></svg></span><b>Reto</b><small id="tReto">3 intentos</small></button>
-<button class="tile" data-sheet="tienda"><span class="ti t2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg></span><b>Tienda</b><small id="tShop">0 espigas</small></button>
+<button class="tile" data-sheet="tienda"><span class="ti t2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg></span><b>Tienda</b><small id="tShop">0 espigas</small><i class="tdot" id="shopDot" hidden>¡Camión!</i></button>
 <button class="tile" data-sheet="garaje"><span class="ti t4"><img id="tGarIc" src="img/camion.png" alt=""></span><b>Garaje</b><small id="tGar">Clásico</small></button>
 <button class="tile" data-sheet="ranking"><span class="ti t3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V14h5v7M9.5 21V9h5v12M16 21v-9h5v9" fill="#ffc145" stroke="#c98a2a" stroke-width=".8" stroke-linejoin="round"/><path d="M12 2.8l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="#fff6c8"/></svg></span><b>Ranking</b><small id="tRank">Hoy</small></button>
 </div>
@@ -692,7 +697,7 @@ body.tv .tvhelp{display:block}
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.62</p>
+<p class="sub ver">Juego interno del equipo · versión 3.63</p>
 </div>
 </div>
 </div>
@@ -845,7 +850,7 @@ let XOFF=false;try{XOFF=localStorage.getItem('obrador-xmas-off')==='1'}catch(e){
 const WEEKLY={moves:20,types:ALL,weekly:true,stars:[3000,5000,7000]};
 const SKIN_IDS=['clasico','rustico','lena','hojaldre','choco','fresa','donut','vintage','oro','navidad'];
 let prog={stars:LEVELS.map(()=>0),best:LEVELS.map(()=>0),week:WK,weekBest:0,day:TODAY,tries:0,wheat:30,inv:{spoon:0,roll:0,plus:0,bomb:0,tray:0},pend:[],prevStars:0,prevTotal:0,hist:[],golds:0,round:0,skins:['clasico'],skin:'clasico',spun:[]};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0);prog.gift1=!!s.gift1;prog.tutDone=!!s.tutDone;if(s.inv){prog.inv.bomb=Math.max(0,+s.inv.bomb||0);prog.inv.tray=Math.max(0,+s.inv.tray||0)}if(s.gift){prog.inv.bomb+=Math.max(0,+s.gift.bomb||0);prog.inv.tray+=Math.max(0,+s.gift.tray||0)}if(Array.isArray(s.skins))prog.skins=['clasico',...s.skins.filter(x=>x!=='clasico'&&SKIN_IDS.includes(x))];prog.skin=prog.skins.includes(s.skin)?s.skin:'clasico';if(Array.isArray(s.spun))prog.spun=s.spun.slice(-200);if(typeof s.seenWin==='string')prog.seenWin=s.seenWin;prog.prevStars=Math.max(0,+s.prevStars||0);prog.prevTotal=Math.max(0,+s.prevTotal||0);if(Array.isArray(s.hist))prog.hist=s.hist.slice(0,prog.round).map(h=>({s:LEVELS.map((_,i)=>Math.min(3,Math.max(0,+((h||{}).s||[])[i]||0))),b:LEVELS.map((_,i)=>Math.max(0,+((h||{}).b||[])[i]||0))}));
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(6,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0);prog.gift1=!!s.gift1;prog.tutDone=!!s.tutDone;prog.retoRec=+s.retoRec||0;if(s.inv){prog.inv.bomb=Math.max(0,+s.inv.bomb||0);prog.inv.tray=Math.max(0,+s.inv.tray||0)}if(s.gift){prog.inv.bomb+=Math.max(0,+s.gift.bomb||0);prog.inv.tray+=Math.max(0,+s.gift.tray||0)}if(Array.isArray(s.skins))prog.skins=['clasico',...s.skins.filter(x=>x!=='clasico'&&SKIN_IDS.includes(x))];prog.skin=prog.skins.includes(s.skin)?s.skin:'clasico';if(Array.isArray(s.spun))prog.spun=s.spun.slice(-200);if(typeof s.seenWin==='string')prog.seenWin=s.seenWin;prog.prevStars=Math.max(0,+s.prevStars||0);prog.prevTotal=Math.max(0,+s.prevTotal||0);if(Array.isArray(s.hist))prog.hist=s.hist.slice(0,prog.round).map(h=>({s:LEVELS.map((_,i)=>Math.min(3,Math.max(0,+((h||{}).s||[])[i]||0))),b:LEVELS.map((_,i)=>Math.max(0,+((h||{}).b||[])[i]||0))}));
 // vueltas terminadas antes de guardar su detalle: mínimo seguro de 1 estrella por pedido
 while(prog.hist.length<prog.round)prog.hist.push({s:LEVELS.map(()=>1),b:LEVELS.map(()=>0)});
 if(prog.round>0&&prog.prevStars<prog.round*50)prog.prevStars=prog.round*50;if(Array.isArray(s.pend))prog.pend=s.pend.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)).slice(-7);
@@ -872,6 +877,18 @@ const rpc=(fn,body)=>fetch(SB.u+'/rest/v1/rpc/'+fn,{method:'POST',headers:hdr(),
 // intentos del reto gastados en cualquier móvil). Espigas y objetos viajan como lo ganado o gastado desde la última
 // sincronización (prog.sb = lo que había en el servidor), así lo de un móvil no borra lo del otro.
 // prog.sp guarda el envío pendiente con su ficha (tok): si se pierde la respuesta, el reintento no suma dos veces.
+// ── Registro de partidas ──
+// Guarda en el servidor lo mínimo para entender cómo se juega: aperturas, pedidos empezados, ganados, perdidos o
+// abandonados, y uso de la tienda. Sin datos personales nuevos. Va en cola y se envía por lotes. No cuenta en la vista previa.
+let EVQ=[];try{EVQ=JSON.parse(localStorage.getItem('obrador-evq')||'[]')||[]}catch(e){EVQ=[]}
+let DEV='';try{DEV=localStorage.getItem('obrador-dev')||'';if(!DEV){DEV=uuid().slice(0,12);localStorage.setItem('obrador-dev',DEV)}}catch(e){}
+function ev(name,o){if(XPREV)return;o=o||{};EVQ.push({e:name,r:o.r??null,l:o.l??null,v:o.v??null,x:o.x||null,t:Date.now()});
+ if(EVQ.length>200)EVQ=EVQ.slice(-200);try{localStorage.setItem('obrador-evq',JSON.stringify(EVQ))}catch(e){}}
+let evBusy=false;
+function evFlush(){if(XPREV||!SB||evBusy||!EVQ.length)return;evBusy=true;const batch=EVQ.slice(0,50);
+ rpc('log_events',{p_id:me.id,p_secret:me.secret,p_dev:DEV,evs:batch}).then(()=>{EVQ=EVQ.slice(batch.length);try{localStorage.setItem('obrador-evq',JSON.stringify(EVQ))}catch(e){}})
+  .catch(()=>{}).finally(()=>{evBusy=false})}
+setInterval(evFlush,20000);document.addEventListener('visibilitychange',()=>{if(document.hidden)evFlush()});
 const INVK=['spoon','roll','plus','bomb','tray'];
 let syncP=null,syncAgain=false;
 function push(){
@@ -1090,7 +1107,11 @@ async function bonus(){
 async function endTurn(){
  hud();
  if(L.tut){tutSuccess();return}
- if(won()){busy=true;await bonus();const st=score>=L.stars[2]?3:score>=L.stars[1]?2:1;const S=RS(PR),B=RB(PR),cur=PR===prog.round;const first=!S[li];const gain=earn(first?10+st*4:st);S[li]=Math.max(st,S[li]);B[li]=Math.max(score,B[li]);if(!cur)fixPrev();
+ // Pedido 0: no se puede perder; si se acaban los movimientos, se regalan 5 más
+ if(L.p0){if(won()){busy=true;inPlay=false;ev('win',{l:-3,v:score,x:{ml:moves}});await p0Done();return}
+  if(moves<=0){moves+=5;toast('¡Te regalo 5 movimientos más!');sfx('boost');hud()}
+  if(!findMove()){await shuffle();await cascade()}busy=false;armHint();return}
+ if(won()){busy=true;inPlay=false;ev('win',{r:PR,l:li,v:score,x:{ml:moves,st:score>=L.stars[2]?3:score>=L.stars[1]?2:1}});await bonus();const st=score>=L.stars[2]?3:score>=L.stars[1]?2:1;const S=RS(PR),B=RB(PR),cur=PR===prog.round;const first=!S[li];const gain=earn(first?10+st*4:st);S[li]=Math.max(st,S[li]);B[li]=Math.max(score,B[li]);if(!cur)fixPrev();
   const goldNow=cur&&li===LEVELS.length-1&&first&&prog.golds<6&&prog.golds<=prog.round;if(goldNow)prog.golds++;
   save();push();await truck();
   {const key=PR+':'+li;if(cur&&li%10===9&&first&&!prog.spun.includes(key)){prog.spun.push(key);save();await wheel()}}
@@ -1098,7 +1119,7 @@ async function endTurn(){
    if(goldNow){const go=await goldShow(prog.golds-1);newRound();if(go)startLevel(0);else goMap();return}
    newRound();winModal(st,gain,true);return}
   winModal(st,gain);return}
- if(moves<=0){busy=true;if(L.weekly)weeklyModal();else{await angry();loseModal()}return}
+ if(moves<=0){busy=true;inPlay=false;ev(L.weekly?'reto':'lose',{r:L.weekly?null:PR,l:li,v:score,x:L.weekly?null:{left:Object.values(goals.collect).reduce((a,b)=>a+Math.max(0,b),0),ice:iceLeft()}});if(L.weekly)weeklyModal();else{await angry();loseModal()}return}
  if(!findMove()){await shuffle();await cascade()}
  busy=false;armHint();
 }
@@ -1317,7 +1338,8 @@ function armHint(){stopHint();hintT=setTimeout(()=>{if(busy)return;const m=findM
 function modal(html,binds){$('card').innerHTML=html;$('modal').classList.remove('hidden');for(const id in binds){const el=$(id);if(el)el.onclick=binds[id]}}
 const closeModal=()=>$('modal').classList.add('hidden');
 function show(id){$('map').classList.toggle('hidden',id!=='map');$('game').classList.toggle('hidden',id!=='game');window.scrollTo(0,0)}
-function goMap(to){setTimeout(runSpins,900);
+let inPlay=false;
+function goMap(to){setTimeout(runSpins,900);if(inPlay&&L&&!L.tut){ev('quit',{r:L.weekly||L.p0?null:PR,l:li,v:score,x:{ml:moves}});inPlay=false}evFlush();
  $('game').classList.remove('tut');board.querySelectorAll('.tmark').forEach(e=>e.remove());$('finger').style.display='none';
  closeModal();stopHint();busy=true;renderMap();show('map');
  closeSheet();
@@ -1327,6 +1349,7 @@ function goMap(to){setTimeout(runSpins,900);
 function play(){closeModal();busy=false;armHint()}
 function begin(){
  closeModal();if(L.weekly){prog.tries=Math.min(MAXT,prog.tries+1);save();push()}
+ ev('start',{r:L.weekly?null:L.p0?null:PR,l:li});inPlay=true;
  const st=new Map();for(let r=0;r<N;r++)for(let c=0;c<N;c++)st.set(G[r][c].id,r-N);
  busy=true;sync(st,(r,c)=>c*35+(N-1-r)*22);
  sfx('start');
@@ -1347,11 +1370,13 @@ function loseModal(){
 }
 function weeklyModal(){
  const rec=score>prog.weekBest,prev=prog.weekBest;
- const gain=earn(Math.min(12,Math.floor(score/800)));
+ // Premio para quien supera su mejor marca de siempre en el reto (no hace falta ganar el día)
+ const pb=score>(prog.retoRec||0)&&score>0,oldRec=prog.retoRec||0;if(pb)prog.retoRec=score;
+ const gain=earn(Math.min(12,Math.floor(score/800))+(pb&&oldRec?25:0));
  if(rec){prog.weekBest=score;confetti();sfx('win');vib([40,60,40,60,120])}else sfx('end');
  save();push();
  const left=MAXT-prog.tries;
- modal(`<h2>${rec?'¡Nuevo récord personal!':'Reto terminado'}</h2><p style="font-size:34px;color:var(--ink);margin:6px 0">${fmt(score)}</p><p>${rec?(prev?'Superas tu marca anterior de '+fmt(prev)+' puntos.':'Primera marca del día registrada.'):'Tu mejor marca de hoy sigue en '+fmt(prev)+' puntos.'}</p>${gain?`<div class="gain">${WHEAT}+${gain} espigas</div>`:''}${left>0?'':'<p>Has gastado los '+MAXT+' intentos de hoy. Mañana, un tablero nuevo.</p>'}<div class="row">${left>0?'<button class="btn" id="m-again">Volver a intentarlo (te quedan '+left+')</button>':''}<button class="btn${left>0?' ghost':''}" id="m-map">Ver clasificación</button></div>`,
+ modal(`<h2>${rec?'¡Nuevo récord personal!':'Reto terminado'}</h2>${pb&&oldRec?`<p class="pbr">🏅 ¡Tu mejor marca de siempre en el reto! +25 espigas</p>`:''}<p style="font-size:34px;color:var(--ink);margin:6px 0">${fmt(score)}</p><p>${rec?(prev?'Superas tu marca anterior de '+fmt(prev)+' puntos.':'Primera marca del día registrada.'):'Tu mejor marca de hoy sigue en '+fmt(prev)+' puntos.'}</p>${gain?`<div class="gain">${WHEAT}+${gain} espigas</div>`:''}${left>0?'':'<p>Has gastado los '+MAXT+' intentos de hoy. Mañana, un tablero nuevo.</p>'}<div class="row">${left>0?'<button class="btn" id="m-again">Volver a intentarlo (te quedan '+left+')</button>':''}<button class="btn${left>0?' ghost':''}" id="m-map">Ver clasificación</button></div>`,
  {'m-again':()=>startLevel('w'),'m-map':()=>goMap('rank')});
 }
 function startLevel(i){
@@ -1411,6 +1436,9 @@ function rainbowFx(f){
 const ANGRY=['¡¿Dónde está mi pedido?!','¡Llevo toda la mañana esperando!','¡Así no se puede trabajar!','¡Mis clientes se van sin pan!','¡Esto no es lo que pedí!'];
 // En Navidad se enfada el duende pastelero
 const XANGRY=['¡Los roscones no se hornean solos!','¡Papá Noel sigue esperando sus galletas!','¡Así no llegan los turrones a Nochebuena!','¡Se me está bajando el merengue!','¡Ni una galleta en el trineo!','¡Este año te dejo carbón en el horno!'];
+function imgReady(im,ms){return Promise.race([new Promise(r=>{if(im.complete&&im.naturalWidth)return r();im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true})}).then(()=>im.decode?im.decode().catch(()=>{}):0),sleep(ms)])}
+// Precarga de los dos personajes para que la primera aparición ya los tenga listos
+setTimeout(()=>['img/panadero.png','img/duende.png'].forEach(u=>{const i=new Image();i.src=u}),2500);
 async function angry(){
  if(RM)return;
  const lay=$('angryL'),bk=$('baker'),bub=$('angryB');let fast=false;const anims=[];
@@ -1418,7 +1446,8 @@ async function angry(){
  let loop=null;const stopLoop=()=>{if(loop){clearInterval(loop);loop=null}};
  const wait=ms=>new Promise(r=>{const t=setTimeout(r,ms);lay.onclick=()=>{fast=true;stopLoop();anims.forEach(a=>{try{a.finish()}catch(e){}});clearTimeout(t);r()}});
  const XA=xmasDeco(),AL=XA?XANGRY:ANGRY;$('angryT').textContent=AL[Math.random()*AL.length|0];bk.classList.toggle('elf',XA);bk.querySelector('.bk-img').src=XA?'img/duende.png':'img/panadero.png';
- if(XA){const bi=bk.querySelector('.bk-img');if(bi.decode)await Promise.race([bi.decode().catch(()=>{}),sleep(400)])}
+ // El personaje tiene que estar cargado antes de entrar: si no, se veía primero la cara roja sola
+ const bi=bk.querySelector('.bk-img');await imgReady(bi,1500);bk.classList.toggle('noimg',!(bi.complete&&bi.naturalWidth));
  bk.classList.remove('mad');lay.classList.remove('hidden');
  A(lay,[{opacity:0},{opacity:1}],{duration:200});sfx('bkin');
  await A(bk,[{transform:'translateY(110%)'},{transform:'translateY(-6%)',offset:.75},{transform:'translateY(0)'}],{duration:550,easing:'cubic-bezier(.2,.8,.3,1)'});
@@ -1459,14 +1488,14 @@ function skinCard(k,shop){const own=prog.skins.includes(k.id),on=prog.skin===k.i
  return `<div class="skin${on?' on':''}${own||shop?'':' lock'}${k.tier==='mit'?' mit':''}">${tier}<img src="${k.img}" alt="" loading="lazy"><b>${k.n}</b>${act}</div>`}
 function renderGarage(){$('garSkins').innerHTML=SKINS.filter(skinVisible).map(k=>skinCard(k,false)).join('');applySkin()}
 function useSkin(id){if(!prog.skins.includes(id))return;prog.skin=id;save();sfx('click');vib(15);applySkin();renderShop();if($('garSkins'))renderGarage();renderMap()}
-function buySkin(id){const k=skinOf(id);if(prog.skins.includes(id)||prog.wheat<k.p||(k.xmas&&!skinVisible(k)))return;prog.wheat-=k.p;prog.skins.push(id);prog.skin=id;save();push();sfx('boost');vib([20,40,20]);toast('¡Nuevo camión: '+k.n+'!');applySkin();renderShop();renderMap()}
+function buySkin(id){const k=skinOf(id);if(prog.skins.includes(id)||prog.wheat<k.p||(k.xmas&&!skinVisible(k)))return;ev('buy',{x:{i:id},v:k.p});prog.wheat-=k.p;prog.skins.push(id);prog.skin=id;save();push();sfx('boost');vib([20,40,20]);toast('¡Nuevo camión: '+k.n+'!');applySkin();renderShop();renderMap()}
 let shopTab='ayudas';
 const BNAME={spoon:'Cuchara',roll:'Amasador',plus:'+5 movimientos',bomb:'Horno',tray:'Bandeja arcoíris'};
 const BDESC={spoon:'Quita la pieza que elijas.',roll:'Limpia una fila entera.',plus:'Cinco movimientos más.',bomb:'Convierte la pieza que elijas en un Horno.',tray:'Pon una Bandeja arcoíris donde quieras.'};
 const BIX={spoon:0,roll:1,plus:2};
 const BICON={spoon:'<svg viewBox="0 0 48 48">'+$('ico-spoon').innerHTML+'</svg>',roll:'<svg viewBox="0 0 48 48">'+$('ico-roll').innerHTML+'</svg>',plus:'<span class="plus">+5</span>',bomb:'<span class="ic-bomb">'+sym(0)+'</span>',tray:sym(6)};
 const WHEAT='<svg class="wh" viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg>';
-const avail=b=>(boosts[b]||0)+(L&&(L.weekly||L.tut)?0:(prog.inv[b]||0));
+const avail=b=>(boosts[b]||0)+(L&&(L.weekly||L.tut||L.p0)?0:(prog.inv[b]||0));
 function use1(b){if(boosts[b]>0)boosts[b]--;else{prog.inv[b]=Math.max(0,(prog.inv[b]||0)-1);save();push()}}
 function earn(n){if(n<=0)return 0;prog.wheat=Math.min(100000,prog.wheat+n);save();return n}
 function renderShop(){
@@ -1479,7 +1508,7 @@ function renderShop(){
 }
 function buy(b){
  if(prog.wheat<PRICE[b])return false;
- prog.wheat-=PRICE[b];prog.inv[b]=(prog.inv[b]||0)+1;save();push();sfx('boost');vib(20);renderShop();return true;
+ ev('buy',{x:{i:b},v:PRICE[b]});prog.wheat-=PRICE[b];prog.inv[b]=(prog.inv[b]||0)+1;save();push();sfx('boost');vib(20);renderShop();return true;
 }
 document.querySelectorAll('.stabs button').forEach(b=>b.onclick=()=>{shopTab=b.dataset.stab;sfx('click');renderShop()});
 $('shopSkins').addEventListener('click',e=>{const b=e.target.closest('[data-skin]');if(b&&!b.disabled){buySkin(b.dataset.skin);return}const u=e.target.closest('[data-use]');if(u)useSkin(u.dataset.use)});
@@ -1618,16 +1647,21 @@ function lv(i,r=VR){
  const d=Math.min(r,6),b=vary(LEVELS[i],i,r),L={...b};
  // Cada vuelta: -2 % de movimientos, +4 % de pedido y +3 % de meta (tope en la 7.ª vuelta)
  L.moves=Math.max(12,Math.round(b.moves*(1-.02*d)));
+ // Los cinco primeros pedidos, con 3 movimientos más: el principio era lo más difícil para quien empieza
+ if(i<5)L.moves+=3;
  if(b.collect){L.collect={};for(const t in b.collect)L.collect[t]=Math.ceil(b.collect[t]*(1+.04*d))}
  if(b.target)L.target=Math.ceil(b.target*(1+.03*d)/100)*100;
  // Estrellas calibradas por vuelta con el simulador: 2★ ≈ 90 % y 3★ ≈ 70 % de las partidas ganadas
  const st=STARS_T[d][i];let s2=st[0]*100,s3=st[1]*100;if(L.target){s2=Math.max(s2,L.target+100);s3=Math.max(s3,s2+200)}
+ // Desde el pedido 10, las 3★ piden un 10 % más: el 87 % de los pedidos acababan con 3★
+ if(i>=9)s3=Math.round(s3*1.1/100)*100;
  L.stars=[L.target||b.stars[0],s2,Math.max(s3,s2+100)];
  return L;
 }
 // ---------- Pantalla de inicio: tarjeta del siguiente pedido, accesos y paneles ----------
 const SHEETS={reto:'Reto del día',tienda:'Tienda del obrador',ranking:'Clasificación',rango:'Tu rango',ajustes:'Ajustes',garaje:'Garaje'};
 function openSheet(v){
+ ev('sheet',{x:{v}});
  $('sheetT').textContent=SHEETS[v]||'';document.querySelectorAll('#sheet .view').forEach(e=>e.classList.toggle('on',e.dataset.view===v));
  $('sheet').classList.remove('hidden');$('sheet').querySelector('.sheet-card').scrollTop=0;
  if(v==='tienda')renderShop();
@@ -1658,10 +1692,14 @@ function renderHome(){
  $('rankChip').textContent=rankName();$('wheatTop').textContent=fmt(prog.wheat);
  const left=MAXT-prog.tries;$('tReto').textContent=left>0?(left===1?'1 intento hoy':left+' intentos hoy'):'Vuelve mañana';
  $('tShop').textContent=fmt(prog.wheat)+' espigas';
+ // Aviso cuando ya se puede comprar un camión que no se tiene (una vez por camión con toast; la etiqueta se queda)
+ {const can=SKINS.filter(k=>k.p&&!prog.skins.includes(k.id)&&skinVisible(k)&&prog.wheat>=k.p).sort((a,b)=>b.p-a.p);$('shopDot').hidden=!can.length;
+  if(can.length&&!$('map').classList.contains('hidden')){let seen=[];try{seen=JSON.parse(localStorage.getItem('obrador-afford')||'[]')}catch(e){}
+   const nw=can.find(k=>!seen.includes(k.id));if(nw){seen.push(nw.id);try{localStorage.setItem('obrador-afford',JSON.stringify(seen))}catch(e){}setTimeout(()=>toast('Ya puedes comprar el camión '+nw.n+' en la Tienda'),1200)}}}
  const me=(weekDocs||[]).findIndex(d=>d.id===uid);$('tRank').textContent=me>=0?'Vas '+(me+1)+'.º hoy':'Hoy';
  const p=pending();$('newRoundHome').classList.toggle('hidden',!p);
  if(p)$('newRoundHome').textContent=prog.golds>=6&&prog.round>=prog.golds?'Empezar otra vuelta':'Nueva vuelta disponible: empieza como '+RANKS[Math.min(prog.golds,6)];
- $('tutBtn').classList.toggle('hidden',!!prog.tutDone);
+ $('tutBtn').classList.toggle('hidden',!isNew()||TP0);
 }
 function renderVitrina(){
  {const th=Math.min(prog.golds,6);document.body.dataset.th=th;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor}
@@ -1725,6 +1763,10 @@ const TUT=[
 ];
 let ti=0,fingerA=null;
 const tutStep=()=>TUT[ti]||{};
+let TP0=false;  // el tutorial se juega como «Pedido 0» (obligatorio para quien empieza)
+// Jugador nuevo: sin tutorial hecho y sin ningún progreso (aquí o traído del servidor desde otro móvil)
+const hasProgress=()=>prog.stars.some(v=>v>0)||prog.round>0||prog.golds>0||(prog.hist||[]).some(Boolean)||prog.weekBest>0;
+const isNew=()=>!prog.tutDone&&!hasProgress();
 function tutOK(r1,c1,r2,c2){const m=tutStep().mv;if(!m)return false;return(r1===m[0]&&c1===m[1]&&r2===m[2]&&c2===m[3])||(r1===m[2]&&c1===m[3]&&r2===m[0]&&c2===m[1])}
 function tutMarks(){
  board.querySelectorAll('.tmark').forEach(e=>e.remove());if(fingerA){fingerA.cancel();fingerA=null}$('finger').style.display='none';
@@ -1741,8 +1783,9 @@ function tutText(title,html,btn){
 }
 function tutLoad(k){
  ti=k;const st=tutStep();
- if(st.info===1){modal(`<h2>${st.t}</h2><div class="tutpieces">${[0,1,2,3,4,5].map(sym).join('')}</div><p>${st.x}</p><div class="row"><button class="btn" id="m-go">Empezar</button><button class="btn ghost" id="m-map">Ahora no</button></div>`,{'m-go':()=>{closeModal();tutLoad(1)},'m-map':()=>goMap()});return}
- if(st.info===2){tutFinish();return}
+ if(st.info===1){if(TP0){tutLoad(1);return}modal(`<h2>${st.t}</h2><div class="tutpieces">${[0,1,2,3,4,5].map(sym).join('')}</div><p>${st.x}</p><div class="row"><button class="btn" id="m-go">Empezar</button><button class="btn ghost" id="m-map">Ahora no</button></div>`,{'m-go':()=>{closeModal();tutLoad(1)},'m-map':()=>goMap()});return}
+ if(st.info===2){if(TP0)p0Free();else tutFinish();return}
+ ev('tut',{v:k,x:TP0?{p0:1}:null});
  for(const el of els.values())el.remove();els.clear();
  R=mb(hash('obrador-tutorial-'+k));
  G=Array.from({length:N},(_,r)=>Array.from({length:N},(_,c)=>np([1,2,3,4,5][(r+2*c)%5])));
@@ -1760,21 +1803,38 @@ function tutSuccess(){
  const st=tutStep();sfx('special');vib(15);
  tutText('¡Bien hecho!',st.ok,ti>=TUT.length-2?'Terminar':'Siguiente');
 }
-function tutFinish(){
- const first=!prog.tutDone;prog.tutDone=true;const gain=first?earn(20):0;save();push();
+// Segunda parte del Pedido 0: tras aprender, el jugador termina un pedido fácil él solo
+function p0Free(){
+ TP0=false;$('game').classList.remove('tut');board.querySelectorAll('.tmark').forEach(e=>e.remove());$('finger').style.display='none';if(fingerA){fingerA.cancel();fingerA=null}
+ li=-3;L={p0:true,moves:15,types:[0,1,2,3,5],collect:{0:12},stars:[1,2,3]};R=Math.random;
+ moves=L.moves;score=0;goals={collect:{...L.collect}};boosts={spoon:1,roll:1,plus:1};mode=null;busy=true;stopHint();setSel(null);
+ for(const el of els.values())el.remove();els.clear();iceEls.flat().forEach(e=>e.remove());
+ ice=Array.from({length:N},()=>Array(N).fill(0));iceEls=ice.map((row,r)=>row.map((_,c)=>{const d=document.createElement('div');d.style.transform=tf(r,c);board.appendChild(d);return d}));renderIce();
+ do{G=Array.from({length:N},()=>Array(N).fill(null));
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){let t;do t=pick();while((c>=2&&G[r][c-1].t===t&&G[r][c-2].t===t)||(r>=2&&G[r-1][c].t===t&&G[r-2][c].t===t));G[r][c]=np(t)}
+ }while(!findMove());
+ $('lvlName').textContent='Pedido 0';hud();ev('p0free');
+ modal(`<h2>¡Ahora tú solo!</h2><div class="goals">${goalChips()}</div><p>Termina el Pedido 0 tú solo.</p><p>${goalText()}</p><p>Tienes una Cuchara, un Amasador y un +5 de regalo.</p><div class="row"><button class="btn" id="m-go">Terminar el pedido</button></div>`,{'m-go':begin});
+}
+async function p0Done(){
+ prog.tutDone=true;const gain=earn(30);save();push();ev('p0done');evFlush();
+ await truck();tutFinish(gain,true);
+}
+function tutFinish(g0,p0){
+ const first=!prog.tutDone;prog.tutDone=true;const gain=p0?g0:first?earn(20):0;save();push();
  $('game').classList.remove('tut');
- modal(`<h2>¡Ya sabes jugar!</h2><ul class="tutsum"><li><b>Pedidos:</b> completa el objetivo antes de quedarte sin movimientos. Más puntos, más estrellas.</li><li><b>Reparto:</b> al terminar, el camión se lleva la hornada y ganas espigas de trigo.</li><li><b>Tienda:</b> cambia espigas por cucharas, amasadores y +5 movimientos.</li><li><b>Reto del día:</b> el mismo tablero para todo el equipo, 3 intentos al día y ranking.</li><li><b>Oro:</b> cada 50 pedidos, al final de la ruta, ganas un producto de oro y subes de rango hasta MAESTRO OBRADOR.</li></ul>${gain?`<div class="gain">${WHEAT}+${gain} espigas por completar el tutorial</div>`:''}<div class="row"><button class="btn" id="m-go">Ir a los pedidos</button></div>`,{'m-go':()=>goMap()});
+ modal(`<h2>¡Ya sabes jugar!</h2><ul class="tutsum"><li><b>Pedidos:</b> completa el objetivo antes de quedarte sin movimientos. Más puntos, más estrellas.</li><li><b>Reparto:</b> al terminar, el camión se lleva la hornada y ganas espigas de trigo.</li><li><b>Tienda:</b> cambia espigas por cucharas, amasadores y +5 movimientos.</li><li><b>Reto del día:</b> el mismo tablero para todo el equipo, 3 intentos al día y ranking.</li><li><b>Oro:</b> cada 50 pedidos, al final de la ruta, ganas un producto de oro y subes de rango hasta MAESTRO OBRADOR.</li></ul>${gain?`<div class="gain">${WHEAT}+${gain} espigas por completar el ${p0?'Pedido 0':'tutorial'}</div>`:''}<div class="row"><button class="btn" id="m-go">Ir a los pedidos</button></div>`,{'m-go':()=>goMap()});
  confetti();sfx('win');
 }
-function startTutorial(){
- li=-2;L={tut:true,moves:99,types:ALL,collect:{},stars:[1,2,3]};score=0;goals={collect:{}};prevG=[];stopHint();
+function startTutorial(p0){
+ TP0=!!p0;li=-2;L={tut:true,moves:99,types:ALL,collect:{},stars:[1,2,3]};score=0;goals={collect:{}};prevG=[];stopHint();
  iceEls.flat().forEach(e=>e.remove());ice=Array.from({length:N},()=>Array(N).fill(0));
  iceEls=ice.map((row,r)=>row.map((_,c)=>{const d=document.createElement('div');d.style.transform=tf(r,c);board.appendChild(d);return d}));
  for(const el of els.values())el.remove();els.clear();G=Array.from({length:N},()=>Array(N).fill(null));
- $('lvlName').textContent='Tutorial';$('game').classList.add('tut');show('game');hud();tutLoad(0);
+ $('lvlName').textContent=TP0?'Pedido 0':'Tutorial';$('game').classList.add('tut');show('game');hud();tutLoad(0);
 }
 $('tutGo').onclick=()=>{if(ti>=TUT.length-2)tutLoad(TUT.length-1);else tutLoad(ti+1)};
-$('tutBtn').onclick=startTutorial;
+$('tutBtn').onclick=()=>startTutorial(false);
 // ---------- Mapa: ruta de reparto ----------
 const GAP=78,CH=62,ly=i=>118+i*GAP+Math.floor(i/10)*CH;
 const lx=i=>Math.max(16,Math.min(84,50+27*Math.sin(i*.82+.6)+9*Math.sin(i*2.07+1.3)));
@@ -1795,6 +1855,8 @@ function drawTrail(){
 <path d="${path(0,nx+1)}" stroke="#ffc145" stroke-width="6" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 6px #ffc145aa)"/>`;
 }
 const tro=new ResizeObserver(drawTrail);tro.observe($('levels'));
+// Vueltas jugadas antes de que se guardara el detalle de cada pedido: solo se sabe que se completaron
+const noDet=r=>r<prog.round&&!!prog.hist[r]&&prog.hist[r].b.every(v=>!v);
 function renderMap(){
  renderVitrina();
  if(VR>prog.round)VR=prog.round;const SS=RS();const tot=SS.reduce((a,b)=>a+b,0);renderRounds();
@@ -1805,14 +1867,14 @@ function renderMap(){
  const nx=LEVELS.findIndex((_,i)=>!SS[i]&&(i===0||SS[i-1]>0));
  const lv=$('levels');lv.style.height=(ly(LEVELS.length-1)+60)+'px';
  lv.innerHTML='<svg class="trail" aria-hidden="true"></svg>'+CHAPTERS.map((n,k)=>`<div class="chap" style="top:${ly(k*10)-70}px">${n}<small>${PN(k*10)}–${PN(k*10+9)}</small></div>`).join('')+LEVELS.map((_,i)=>{const s=SS[i],open=i===0||SS[i-1]>0,x=lx(i),side=x>50?'right:calc(100% + 12px)':'left:calc(100% + 12px)';
-  return `<button class="lv${s?' done':''}${i===nx?' next':''}" style="left:${x}%;top:${ly(i)}px" data-i="${i}" ${open?'':'disabled'} aria-label="Pedido ${PN(i)}">${PN(i)}<span class="st">${open?'★'.repeat(s)+'☆'.repeat(3-s):'···'}</span>${i===nx?`<span class="maptruck${x>50?'':' r'}" style="${side}"><i></i><i></i><i></i><img src="${skinSrc()}" alt=""></span>`:`<span class="deco" style="${side};animation-delay:-${i*.4}s;opacity:${open?1:.35}">${deco(i)}</span>`}</button>`}).join('');
+  return `<button class="lv${s?' done':''}${i===nx?' next':''}" style="left:${x}%;top:${ly(i)}px" data-i="${i}" ${open?'':'disabled'} aria-label="Pedido ${PN(i)}">${PN(i)}<span class="st">${open?(noDet(VR)?'✓':'★'.repeat(s)+'☆'.repeat(3-s)):'···'}</span>${i===nx?`<span class="maptruck${x>50?'':' r'}" style="${side}"><i></i><i></i><i></i><img src="${skinSrc()}" alt=""></span>`:`<span class="deco" style="${side};animation-delay:-${i*.4}s;opacity:${open?1:.35}">${deco(i)}</span>`}</button>`}).join('');
  drawTrail();
 }
 
 $('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)startLevel(+b.dataset.i)});
 // selector de vuelta: cada vuelta terminada se puede volver a jugar para mejorar estrellas
 function renderRounds(){const el=$('rounds');if(!el)return;el.hidden=prog.round<1;if(prog.round<1)return;
- el.innerHTML=Array.from({length:prog.round+1},(_,r)=>{const st=RS(r).reduce((a,b)=>a+b,0);return `<button class="rd${r===VR?' on':''}" data-r="${r}"><b>${PN(0,r)}–${PN(LEVELS.length-1,r)}</b><small>${r===prog.round?'Vuelta actual':st+' de '+LEVELS.length*3+' ★'}</small></button>`}).join('');
+ el.innerHTML=Array.from({length:prog.round+1},(_,r)=>{const st=RS(r).reduce((a,b)=>a+b,0);return `<button class="rd${r===VR?' on':''}" data-r="${r}"><b>${PN(0,r)}–${PN(LEVELS.length-1,r)}</b><small>${r===prog.round?'Vuelta actual':noDet(r)?'Completada':st+' de '+LEVELS.length*3+' ★'}</small></button>`}).join('');
  const on=el.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
 $('rounds').addEventListener('click',e=>{const b=e.target.closest('.rd');if(!b)return;const r=+b.dataset.r;if(r===VR)return;VR=r;sfx('click');renderMap()});
 $('reset').onclick=()=>modal('<h2>¿Reiniciar?</h2><p>Se borrarán las estrellas de todos los pedidos en este navegador.</p><div class="row"><button class="btn" id="m-yes">Sí, reiniciar</button><button class="btn ghost" id="m-no">Cancelar</button></div>',
@@ -1851,6 +1913,8 @@ function renderRank(){
   const pos=document.createElement('span');pos.className='pos';pos.textContent=i+1;
   const tk=document.createElement('img');tk.className='rtk';tk.alt='';tk.src=skinOf(d.id===uid?prog.skin:d.skin).img;
   const nm=document.createElement('span');nm.className='nm';nm.textContent=(String(d.name||'')||'Anónimo')+(d.id===uid?' (tú)':'');
+  // quien hizo el juego aparece en el reto, pero no puede ganarlo
+  if(tab==='week'&&d.staff){const f=document.createElement('small');f.className='fdc';f.textContent='fuera de concurso';nm.append(' ',f)}
   const val=document.createElement('span');val.className='val';val.textContent=tab==='week'?fmt(+v.week_best||0):((+v.golds||0)?(+v.golds)+' oro'+((+v.golds)>1?'s':'')+' · ':'')+'★ '+(+v.total_stars||0)+' · '+fmt(+v.total||0);
   li.append(pos,tk,nm,val);ol.append(li)})};
  draw();
@@ -1914,7 +1978,7 @@ async function loadRank(){
  if(!SB){rankMsg('La clasificación del equipo se activará pronto.');return}
  const get=q=>fetch(SB.u+'/rest/v1/leaderboard?'+q,{headers:hdr()}).then(r=>{if(!r.ok)throw 0;return r.json()});
  try{
-  const [w,a]=await Promise.all([get('select=id,name,week_best,skin&week=eq.'+encodeURIComponent(WK)+'&week_best=gt.0&order=week_best.desc&limit=20'),get('select=id,name,total,total_stars,golds,skin&rank=gt.0&order=rank.desc&limit=20')]);
+  const [w,a]=await Promise.all([get('select=id,name,week_best,skin,staff&week=eq.'+encodeURIComponent(WK)+'&week_best=gt.0&order=week_best.desc&limit=20'),get('select=id,name,total,total_stars,golds,skin&rank=gt.0&order=rank.desc&limit=20')]);
   weekDocs=Array.isArray(w)?w:[];allDocs=Array.isArray(a)?a:[];renderRank();if(!$('map').classList.contains('hidden'))renderHome();
  }catch(e){if(weekDocs===null)rankMsg('No se puede conectar con la clasificación. Puedes seguir jugando.')}
 }
@@ -1969,7 +2033,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.62';
+const APP_V='3.63';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
@@ -2148,9 +2212,15 @@ $('xclassic').onclick=()=>{XOFF=!XOFF;try{XOFF?localStorage.setItem('obrador-xma
  sfx('click');vib(15);toast(XOFF?'Juego clásico activado. Puedes volver a la Navidad cuando quieras.':'¡Feliz Navidad! Vuelve la decoración navideña.');xmasApply();try{renderMap()}catch(e){}};
 (function(){const v=document.querySelector('.ver');if(!v)return;let n=0,tm=0;
  v.addEventListener('click',()=>{n++;clearTimeout(tm);tm=setTimeout(()=>n=0,1500);if(n>=5){n=0;xmasSetPrev(!XPREV)}})})();
-const giftFlow=()=>{if(giftNow)setTimeout(()=>{const nuevo=!prog.tutDone&&!prog.stars.some(v=>v>0);
- modal(`<h2>${nuevo?'¡Bienvenido al obrador!':'¡Tienes un regalo!'}</h2><div class="giftrow">${['spoon','spoon','roll','plus'].map(b=>`<div class="ic">${BICON[b]}</div>`).join('')}</div><p>2 cucharas, 1 amasador y 1 +5 movimientos ya están en tu tienda para usarlos en los pedidos.${nuevo?' ¿Aprendes a jugar en dos minutos?':' Y hay un tutorial nuevo por si quieres repasar cómo funciona cada pieza.'}</p><div class="row"><button class="btn" id="m-go">${nuevo?'Empezar tutorial':'Ver tutorial'}</button><button class="btn ghost" id="m-no">${nuevo?'Ahora no':'Seguir'}</button></div>`,
- {'m-go':()=>{closeModal();startTutorial()},'m-no':closeModal})},400)};
+// Al abrir: quien empieza de cero va directo al Pedido 0. Antes se espera a la primera sincronización, para no
+// tratar como nuevo a alguien que ya juega en otro móvil.
+const giftFlow=()=>{ev('open',{v:matchMedia('(display-mode: standalone)').matches?1:0,x:{lang:document.documentElement.lang||'es',tv:IS_TV?1:0}});evFlush();
+ Promise.race([push(),sleep(2500)]).catch(()=>{}).then(()=>setTimeout(()=>{
+  if(isNew()){if(hasProgress())return;
+   modal(`<h2>¡Bienvenido al obrador!</h2><div class="giftrow">${['spoon','spoon','roll','plus'].map(b=>`<div class="ic">${BICON[b]}</div>`).join('')}</div><p>Tu primer encargo es el <b>Pedido 0</b>: aprenderás todos los movimientos y ayudas paso a paso, y luego lo terminarás tú solo. Tienes 2 cucharas, 1 amasador y 1 +5 movimientos de regalo en tu tienda.</p><div class="row"><button class="btn" id="m-go">Empezar el Pedido 0</button></div>`,
+    {'m-go':()=>{closeModal();startTutorial(true)}});return}
+  if(giftNow)modal(`<h2>¡Tienes un regalo!</h2><div class="giftrow">${['spoon','spoon','roll','plus'].map(b=>`<div class="ic">${BICON[b]}</div>`).join('')}</div><p>2 cucharas, 1 amasador y 1 +5 movimientos ya están en tu tienda para usarlos en los pedidos.</p><div class="row"><button class="btn" id="m-no">¡Gracias!</button></div>`,{'m-no':closeModal});
+ },300))};
 // sin nombre de jugador: se pide al abrir el juego, antes del regalo y del tutorial
 if(SB&&!me.name)setTimeout(()=>askName(giftFlow,giftFlow),500);else giftFlow();
 })();
