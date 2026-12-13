@@ -381,5 +381,6 @@ window.obrLang&&obrLang('ca',{
 'Completada':"Completada",
 'Termina el Pedido 0 tú solo.':"Acaba la Comanda 0 tu sol.",
 'Tienes una Cuchara, un Amasador y un +5 de regalo.':"Tens una Cullera, una Pastadora i un +5 de regal.",
-'fuera de concurso':"fora de concurs"
+'fuera de concurso':"fora de concurs",
+'Preparando el obrador…':"Preparant l'obrador…"
 });

@@ -407,5 +407,6 @@ window.obrLang&&obrLang('en',{
 'Completada':"Completed",
 'Termina el Pedido 0 tú solo.':"Finish Order 0 on your own.",
 'Tienes una Cuchara, un Amasador y un +5 de regalo.':"You get a free Spoon, Dough Mixer and +5.",
-'fuera de concurso':"not competing"
+'fuera de concurso':"not competing",
+'Preparando el obrador…':"Getting the bakery ready…"
 });
