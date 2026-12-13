@@ -83,7 +83,7 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 <script>
 (function(){var sp=document.getElementById('splash'),im=document.getElementById('splashImg'),t0=Date.now(),xm=false,off=false,gone=false;
  try{var n=Date.now();xm=(n>=Date.UTC(2026,11,13,17,0,0)&&n<Date.UTC(2027,0,6,23,0,0))||localStorage.getItem('obrador-xmas-prev')==='1';off=localStorage.getItem('obrador-xmas-off')==='1'}catch(e){}
- if(xm&&!off){im.src='img/portada-navidad.jpg';sp.className='splash xm'}else{im.src='img/portada.jpg';im.width=848;im.height=520;sp.className='splash plain'}
+ if(xm&&!off){im.src='img/portada-navidad.jpg';sp.className='splash xm'}else{im.src='img/portada.jpg';im.width=864;im.height=520;sp.className='splash plain'}
  function hide(){if(gone)return;gone=true;sp.classList.add('out');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},450)}
  function ready(){setTimeout(hide,Math.max(0,1600-(Date.now()-t0)))}
  if(document.readyState==='complete')ready();else window.addEventListener('load',ready);
@@ -726,7 +726,7 @@ body.tv .tvhelp{display:block}
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.68</p>
+<p class="sub ver">Juego interno del equipo · versión 3.69</p>
 </div>
 </div>
 </div>
@@ -2063,7 +2063,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.68';
+const APP_V='3.69';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
