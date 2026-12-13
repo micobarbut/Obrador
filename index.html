@@ -64,11 +64,11 @@ body[data-th="4"]{--bg:#e3cfb2;background-color:#e3cfb2;background-image:repeati
 body[data-th="5"]{--bg:#e9d8bf;background-color:#e9d8bf;background-image:radial-gradient(circle,#d5ba94 3px,transparent 3.5px),radial-gradient(circle,#ddc6a4 2px,transparent 2.5px);background-size:34px 34px,34px 34px;background-position:0 0,17px 17px}
 body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeating-linear-gradient(45deg,#e6bf6a66 0 2px,transparent 2px 30px),repeating-linear-gradient(-45deg,#e6bf6a66 0 2px,transparent 2px 30px);background-size:auto}
 .levels .lv{z-index:1}
-.splash{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fbf3e9;transition:opacity .4s ease;cursor:pointer}
+.splash{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fcf3ea;transition:opacity .4s ease;cursor:pointer}
 .splash.out{opacity:0;pointer-events:none}
-.splash img{display:block;width:min(94vw,560px);height:auto;animation:spIn .7s cubic-bezier(.3,1.5,.5,1) both}
+.splash img{display:block;width:min(100vw,600px);height:auto;animation:spIn .7s cubic-bezier(.3,1.5,.5,1) both}
 .splash.plain{background:#fef4e8}
-.sp-bar{width:min(52vw,220px);height:8px;margin-top:22px;border-radius:99px;background:#efe2cf;overflow:hidden}
+.sp-bar{width:min(52vw,220px);height:8px;margin-top:6px;border-radius:99px;background:#efe2cf;overflow:hidden}
 .sp-bar i{display:block;height:100%;width:40%;border-radius:99px;background:#c8323c;animation:spBar 1.1s ease-in-out infinite}
 .splash.plain .sp-bar i{background:#e0a23a}
 .sp-tx{margin:10px 0 0;font-size:14px;font-weight:600;color:#9a6a48}
@@ -79,11 +79,11 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 </head>
 <body>
 <!-- Pantalla de presentación: se pinta antes que el resto y se va sola cuando el juego ha cargado (o al tocarla) -->
-<div id="splash" class="splash" role="img" aria-label="Obrador"><img id="splashImg" alt="" width="864" height="520"><div class="sp-bar"><i></i></div><p class="sp-tx">Preparando el obrador…</p></div>
+<div id="splash" class="splash" role="img" aria-label="Obrador"><img id="splashImg" alt="" width="907" height="566"><div class="sp-bar"><i></i></div><p class="sp-tx">Preparando el obrador…</p></div>
 <script>
 (function(){var sp=document.getElementById('splash'),im=document.getElementById('splashImg'),t0=Date.now(),xm=false,off=false,gone=false;
  try{var n=Date.now();xm=(n>=Date.UTC(2026,11,13,17,0,0)&&n<Date.UTC(2027,0,6,23,0,0))||localStorage.getItem('obrador-xmas-prev')==='1';off=localStorage.getItem('obrador-xmas-off')==='1'}catch(e){}
- if(xm&&!off){im.src='img/portada-navidad.jpg';sp.className='splash xm'}else{im.src='img/portada.jpg';im.width=864;im.height=520;sp.className='splash plain'}
+ if(xm&&!off){im.src='img/portada-navidad.jpg';sp.className='splash xm'}else{im.src='img/portada.jpg';sp.className='splash plain'}
  function hide(){if(gone)return;gone=true;sp.classList.add('out');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},450)}
  function ready(){setTimeout(hide,Math.max(0,1600-(Date.now()-t0)))}
  if(document.readyState==='complete')ready();else window.addEventListener('load',ready);
@@ -726,7 +726,7 @@ body.tv .tvhelp{display:block}
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.69</p>
+<p class="sub ver">Juego interno del equipo · versión 3.70</p>
 </div>
 </div>
 </div>
@@ -2063,7 +2063,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.69';
+const APP_V='3.70';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
