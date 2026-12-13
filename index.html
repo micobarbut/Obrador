@@ -697,7 +697,7 @@ body.tv .tvhelp{display:block}
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.64</p>
+<p class="sub ver">Juego interno del equipo · versión 3.65</p>
 </div>
 </div>
 </div>
@@ -2033,7 +2033,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.64';
+const APP_V='3.65';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
@@ -2043,12 +2043,16 @@ async function checkVer(){
   const v=(await r.json()).v;if(!v||v===APP_V)return;
   let tried='';try{tried=sessionStorage.getItem('obr_upd')||''}catch(e){}
   $('updBar').dataset.v=v;
-  if(tried!==v&&!$('map').classList.contains('hidden')){updNow();return}
+  // solo recarga sola en el mapa y sin ninguna ventana abierta (ruleta, regalo, tienda…); en partida, el aviso
+  const idle=!$('map').classList.contains('hidden')&&['modal','wheelL','xgiftL','sheet','truckL'].every(id=>{const e=$(id);return !e||e.classList.contains('hidden')});
+  if(tried!==v&&idle){updNow();return}
   $('updBar').classList.remove('hidden');
  }catch(e){}
 }
 checkVer();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
+// También cada 5 minutos con la app abierta: quien la deja abierta (tele, ordenador) recibe las novedades sin cerrarla
+setInterval(()=>{if(!document.hidden)checkVer()},300000);
 document.querySelectorAll('.langs button').forEach(b=>{const on=b.dataset.lang===(window.LANG||'es');b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
 $('optChamp').onclick=()=>{closeSheet();showChamp(true)};
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{const l=b.dataset.lang;if(l===(window.LANG||'es'))return;try{localStorage.setItem('obrador-lang',l)}catch(e){}location.reload()});
