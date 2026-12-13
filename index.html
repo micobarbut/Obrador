@@ -432,7 +432,7 @@ body.tv .logo img{height:8vh;max-width:none}
 @keyframes tdot{50%{transform:scale(1.08)}}@media (prefers-reduced-motion:reduce){.tdot{animation:none}}
 /* Navidad: montón de nieve al pie (imagen, no degradados) */
 .tdot{z-index:3}
-.snowbank{display:none;position:fixed;left:0;right:0;bottom:0;height:50px;border-bottom:env(safe-area-inset-bottom,0px) solid #fff;z-index:4;pointer-events:none;background:url(img/nieve-pie.png) 0 0/334px 50px repeat-x}
+.snowbank{display:none;position:fixed;left:0;right:0;bottom:0;height:46px;z-index:4;pointer-events:none;background:url(img/nieve-pie.png) 0 100%/368px 46px repeat-x}
 body.xmas-on .snowbank{display:block}
 body.xmas-on .xclassic,body.xmas-on .xbox{bottom:calc(34px + env(safe-area-inset-bottom,0px))}body.xmas-on .xclassic.prev{bottom:calc(76px + env(safe-area-inset-bottom,0px))}body.xmas-on .xprev{bottom:calc(34px + env(safe-area-inset-bottom,0px))}
 body.tv .snowbank{height:7vh;background-size:auto 7vh}
@@ -726,7 +726,7 @@ body.tv .tvhelp{display:block}
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.67</p>
+<p class="sub ver">Juego interno del equipo · versión 3.68</p>
 </div>
 </div>
 </div>
@@ -2063,7 +2063,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.67';
+const APP_V='3.68';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
