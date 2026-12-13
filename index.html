@@ -184,6 +184,8 @@ body[data-th="6"]{--bg:#f2e3c4;background-color:#f2e3c4;background-image:repeati
 .skin b{font-size:15px;font-weight:700;line-height:1.15}.skin small{font-size:12px;color:#f6e2cb}
 .skin .tier{position:static;align-self:center;margin-bottom:2px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#fffaf2;color:var(--txt)}
 .skin .tier.t-esp{background:#ffd6e0}.skin .tier.t-pre{background:#cfe6ff}.skin .tier.t-leg{background:var(--gold)}
+.skin .tier.t-dia{background:#cfeeff;color:#1f4760}.skin .tier.t-arc{background:#f3d6ff;color:#5a2a7a}.skin .tier.t-gal{background:#3a2a7a;color:#fff}.skin .tier.t-shi{background:#fff2b8;color:#8a6a10}
+.skin.locked img{filter:grayscale(.85) brightness(.9);opacity:.7}.skin .lockb{font-size:12px}
 .skin .tier.t-mit{background:#c8323c;color:#fff;box-shadow:0 2px 0 #8e1f27}.skin.mit{box-shadow:0 0 0 3px #c8323c inset}
 .skin .buy,.skin .use{margin-top:4px;min-height:40px;width:100%;justify-content:center}
 .skin .use{border:0;border-radius:99px;background:#fffaf2;color:var(--txt);font-weight:700;font-size:15px;box-shadow:0 3px 0 #dcc3a2}
@@ -747,7 +749,7 @@ body.tv .tvhelp{display:block}
 <button id="optVib">Vibración: sí</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.72</p>
+<p class="sub ver">Juego interno del equipo · versión 3.73</p>
 </div>
 </div>
 </div>
@@ -899,7 +901,7 @@ const KEY=XPREV?'obrador-match3-xmasprev':'obrador-match3';
 // Quien prefiera el juego de siempre durante la Navidad: sin decoración ni piezas navideñas (la caja y la ruleta siguen)
 let XOFF=false;try{XOFF=localStorage.getItem('obrador-xmas-off')==='1'}catch(e){}
 const WEEKLY={moves:20,types:ALL,weekly:true,stars:[3000,5000,7000]};
-const SKIN_IDS=['clasico','rustico','lena','hojaldre','choco','fresa','donut','vintage','oro','navidad'];
+const SKIN_IDS=['clasico','rustico','lena','hojaldre','choco','fresa','donut','vintage','oro','navidad','diamante','arcoiris','galactico','shiny'];
 let prog={stars:LEVELS.map(()=>0),best:LEVELS.map(()=>0),week:WK,weekBest:0,day:TODAY,tries:0,wheat:30,inv:{spoon:0,roll:0,plus:0,bomb:0,tray:0},pend:[],prevStars:0,prevTotal:0,hist:[],golds:0,round:0,skins:['clasico'],skin:'clasico',spun:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s){LEVELS.forEach((_,i)=>{prog.stars[i]=Math.min(3,+(s.stars||[])[i]||0);prog.best[i]=+(s.best||[])[i]||0});if(s.week===WK)prog.weekBest=+s.weekBest||0;if(s.day===TODAY)prog.tries=Math.min(MAXT,+s.tries||0);prog.wheat=s.wheat===undefined?30:Math.max(0,+s.wheat||0);if(s.inv)['spoon','roll','plus'].forEach(b=>prog.inv[b]=Math.max(0,+s.inv[b]||0));prog.golds=Math.min(30,Math.max(0,+s.golds||0));prog.round=Math.max(0,+s.round||0);prog.gift1=!!s.gift1;prog.tutDone=!!s.tutDone;prog.retoRec=+s.retoRec||0;if(s.inv){prog.inv.bomb=Math.max(0,+s.inv.bomb||0);prog.inv.tray=Math.max(0,+s.inv.tray||0)}if(s.gift){prog.inv.bomb+=Math.max(0,+s.gift.bomb||0);prog.inv.tray+=Math.max(0,+s.gift.tray||0)}if(Array.isArray(s.skins))prog.skins=['clasico',...s.skins.filter(x=>x!=='clasico'&&SKIN_IDS.includes(x))];prog.skin=prog.skins.includes(s.skin)?s.skin:'clasico';if(Array.isArray(s.spun))prog.spun=s.spun.slice(-200);if(typeof s.seenWin==='string')prog.seenWin=s.seenWin;prog.prevStars=Math.max(0,+s.prevStars||0);prog.prevTotal=Math.max(0,+s.prevTotal||0);if(Array.isArray(s.hist))prog.hist=s.hist.slice(0,prog.round).map(h=>({s:LEVELS.map((_,i)=>Math.min(3,Math.max(0,+((h||{}).s||[])[i]||0))),b:LEVELS.map((_,i)=>Math.max(0,+((h||{}).b||[])[i]||0))}));
 // vueltas terminadas antes de guardar su detalle: mínimo seguro de 1 estrella por pedido
@@ -1524,22 +1526,28 @@ const SKINS=[
  {id:'donut',n:'Dónut glaseado',p:300,tier:'esp'},
  {id:'vintage',n:'Maestro pastelero',p:400,tier:'pre'},
  {id:'oro',n:'Trigo de oro',p:600,tier:'leg'},
- {id:'navidad',n:'Camión navideño',p:1000,tier:'mit',xmas:true}];  // solo se consigue durante la Navidad
+ {id:'navidad',n:'Camión navideño',p:1000,tier:'mit',xmas:true},  // solo se consigue durante la Navidad
+ // camiones de rareza: se desbloquean en la tienda al llegar a esa rareza de rango
+ {id:'diamante',n:'Camión de Diamante',p:1200,tier:'dia',req:1},
+ {id:'arcoiris',n:'Camión de Diamante arcoíris',p:1800,tier:'arc',req:2},
+ {id:'galactico',n:'Camión Galáctico',p:2500,tier:'gal',req:3},
+ {id:'shiny',n:'Camión Shiny',p:3500,tier:'shi',req:4}];
 SKINS.forEach(k=>{if(!k.img)k.img='img/skins/'+k.id+'.png'});
-const TIER={bas:'Básico',esp:'Especial',pre:'Premium',leg:'Legendario',mit:'Mítico'};
-const skinVisible=k=>{if(!k.xmas||prog.skins.includes(k.id))return true;try{return xmasOn()}catch(e){return false}};
+const TIER={bas:'Básico',esp:'Especial',pre:'Premium',leg:'Legendario',mit:'Mítico',dia:'Diamante',arc:'Diamante arcoíris',gal:'Galáctico',shi:'Shiny'};
+const skinUnlocked=k=>!k.req||(typeof rankSt==='function'&&rankSt().t>=k.req);
+const skinVisible=k=>{if(prog.skins.includes(k.id))return true;if(k.req)return skinUnlocked(k);if(!k.xmas)return true;try{return xmasOn()}catch(e){return false}};
 const skinOf=id=>SKINS.find(k=>k.id===id)||SKINS[0];
 const skinSrc=()=>skinOf(prog.skin).img;
 function applySkin(){const k=skinOf(prog.skin);let xs=false;try{xs=xmasDeco()}catch(e){}
  document.querySelectorAll('.skinImg,.tk-img').forEach(im=>{const src=xs&&im.classList.contains('tk-img')?'img/trineo.png':k.img;if(im.getAttribute('src')!==src)im.src=src});if($('tGarIc')){$('tGarIc').src=k.img;$('tGar').textContent=k.n}if($('garName'))$('garName').textContent=k.n}
 function skinCard(k,shop){const own=prog.skins.includes(k.id),on=prog.skin===k.id;
  const tier=k.tier?`<span class="tier t-${k.tier}">${TIER[k.tier]}</span>`:'';
- let act;if(shop)act=own?`<button class="use" data-use="${k.id}">${on?'En uso':'Usar'}</button>`:`<button class="buy" data-skin="${k.id}" ${prog.wheat<k.p?'disabled':''} aria-label="Comprar ${k.n} por ${k.p} espigas">${WHEAT}${k.p}</button>`;
+ let act;if(shop&&!own&&!skinUnlocked(k))act=`<button class="buy lockb" disabled aria-label="Se desbloquea al llegar a ${TIERS[k.req]}">🔒 ${TIERS[k.req]}</button>`;else if(shop)act=own?`<button class="use" data-use="${k.id}">${on?'En uso':'Usar'}</button>`:`<button class="buy" data-skin="${k.id}" ${prog.wheat<k.p?'disabled':''} aria-label="Comprar ${k.n} por ${k.p} espigas">${WHEAT}${k.p}</button>`;
  else act=own?`<button class="use" data-use="${k.id}">${on?'En uso':'Usar'}</button>`:`<button class="use" data-goshop="1">${WHEAT} ${k.p}</button>`;
- return `<div class="skin${on?' on':''}${own||shop?'':' lock'}${k.tier==='mit'?' mit':''}">${tier}<img src="${k.img}" alt="" loading="lazy"><b>${k.n}</b>${act}</div>`}
+ return `<div class="skin${on?' on':''}${own||shop?'':' lock'}${k.tier==='mit'?' mit':''}${k.req&&!own&&!skinUnlocked(k)?' locked':''}">${tier}<img src="${k.img}" alt="" loading="lazy"><b>${k.n}</b>${act}</div>`}
 function renderGarage(){$('garSkins').innerHTML=SKINS.filter(skinVisible).map(k=>skinCard(k,false)).join('');applySkin()}
 function useSkin(id){if(!prog.skins.includes(id))return;prog.skin=id;save();sfx('click');vib(15);applySkin();renderShop();if($('garSkins'))renderGarage();renderMap()}
-function buySkin(id){const k=skinOf(id);if(prog.skins.includes(id)||prog.wheat<k.p||(k.xmas&&!skinVisible(k)))return;ev('buy',{x:{i:id},v:k.p});prog.wheat-=k.p;prog.skins.push(id);prog.skin=id;save();push();sfx('boost');vib([20,40,20]);toast('¡Nuevo camión: '+k.n+'!');applySkin();renderShop();renderMap()}
+function buySkin(id){const k=skinOf(id);if(prog.skins.includes(id)||prog.wheat<k.p||(k.xmas&&!skinVisible(k))||!skinUnlocked(k))return;ev('buy',{x:{i:id},v:k.p});prog.wheat-=k.p;prog.skins.push(id);prog.skin=id;save();push();sfx('boost');vib([20,40,20]);toast('¡Nuevo camión: '+k.n+'!');applySkin();renderShop();renderMap()}
 let shopTab='ayudas';
 const BNAME={spoon:'Cuchara',roll:'Amasador',plus:'+5 movimientos',bomb:'Horno',tray:'Bandeja arcoíris'};
 const BDESC={spoon:'Quita la pieza que elijas.',roll:'Limpia una fila entera.',plus:'Cinco movimientos más.',bomb:'Convierte la pieza que elijas en un Horno.',tray:'Pon una Bandeja arcoíris donde quieras.'};
@@ -1554,7 +1562,7 @@ function renderShop(){
  document.querySelectorAll('.stabs button').forEach(x=>x.classList.toggle('on',x.dataset.stab===shopTab));
  $('shopItems').hidden=shopTab!=='ayudas';$('shopSkins').hidden=shopTab!=='camiones';
  $('shopSub').textContent=shopTab==='ayudas'?'Gana espigas completando pedidos y jugando el reto del día. Los objetos se usan en los pedidos, no en el reto.':'Tu camión reparte todos tus pedidos. Al comprar uno, se pone en uso; cámbialo cuando quieras en el Garaje.';
- $('shopSkins').innerHTML=SKINS.filter(k=>k.p&&skinVisible(k)).map(k=>skinCard(k,true)).join('');if($('wheatTop')){$('wheatTop').textContent=fmt(prog.wheat);$('tShop').textContent=fmt(prog.wheat)+' espigas'}
+ $('shopSkins').innerHTML=SKINS.filter(k=>k.p&&(skinVisible(k)||k.req)).map(k=>skinCard(k,true)).join('');if($('wheatTop')){$('wheatTop').textContent=fmt(prog.wheat);$('tShop').textContent=fmt(prog.wheat)+' espigas'}
  $('shopItems').innerHTML=BOOSTS.map(b=>`<div class="item"><div class="ic">${BICON[b]}</div><div class="tx"><b>${BNAME[b]}</b><span>${BDESC[b]}</span><small>Tienes ${prog.inv[b]||0}</small></div><button class="buy" data-buy="${b}" ${prog.wheat<PRICE[b]?'disabled':''} aria-label="Comprar ${BNAME[b]} por ${PRICE[b]} espigas">${WHEAT}${PRICE[b]}</button></div>`).join('');
 }
 function buy(b){
@@ -2098,7 +2106,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.72';
+const APP_V='3.73';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){

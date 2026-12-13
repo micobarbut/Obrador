@@ -532,5 +532,10 @@ window.obrLang&&obrLang('en',{
 '¡Rareza Oro completa! Empieza la siguiente vuelta para subir los rangos en Diamante.':"Gold rarity complete! Start the next round to climb the ranks in Diamond.",
 '¡Rareza Diamante completa! Empieza la siguiente vuelta para subir los rangos en Diamante arcoíris.':"Diamond rarity complete! Start the next round to climb the ranks in Rainbow Diamond.",
 '¡Rareza Diamante arcoíris completa! Empieza la siguiente vuelta para subir los rangos en Galáctico.':"Rainbow Diamond rarity complete! Start the next round to climb the ranks in Galactic.",
-'¡Rareza Galáctico completa! Empieza la siguiente vuelta para subir los rangos en Shiny.':"Galactic rarity complete! Start the next round to climb the ranks in Shiny."
+'¡Rareza Galáctico completa! Empieza la siguiente vuelta para subir los rangos en Shiny.':"Galactic rarity complete! Start the next round to climb the ranks in Shiny.",
+'Camión de Diamante arcoíris':"Rainbow Diamond Truck",
+'Camión de Diamante':"Diamond Truck",
+'Camión Galáctico':"Galactic Truck",
+'Camión Shiny':"Shiny Truck",
+'Se desbloquea al llegar a ':"Unlocks when you reach "
 });

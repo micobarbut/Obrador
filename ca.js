@@ -500,5 +500,10 @@ window.obrLang&&obrLang('ca',{
 '¡Rareza Oro completa! Empieza la siguiente vuelta para subir los rangos en Diamante.':"Raresa Or completa! Comença la següent volta per pujar els rangs en Diamant.",
 '¡Rareza Diamante completa! Empieza la siguiente vuelta para subir los rangos en Diamante arcoíris.':"Raresa Diamant completa! Comença la següent volta per pujar els rangs en Diamant irisat.",
 '¡Rareza Diamante arcoíris completa! Empieza la siguiente vuelta para subir los rangos en Galáctico.':"Raresa Diamant irisat completa! Comença la següent volta per pujar els rangs en Galàctic.",
-'¡Rareza Galáctico completa! Empieza la siguiente vuelta para subir los rangos en Shiny.':"Raresa Galàctic completa! Comença la següent volta per pujar els rangs en Shiny."
+'¡Rareza Galáctico completa! Empieza la siguiente vuelta para subir los rangos en Shiny.':"Raresa Galàctic completa! Comença la següent volta per pujar els rangs en Shiny.",
+'Camión de Diamante arcoíris':"Camió de Diamant irisat",
+'Camión de Diamante':"Camió de Diamant",
+'Camión Galáctico':"Camió Galàctic",
+'Camión Shiny':"Camió Shiny",
+'Se desbloquea al llegar a ':"Es desbloqueja en arribar a "
 });
