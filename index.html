@@ -669,18 +669,18 @@ body.wide #game .boosts .bo i{top:calc(1*var(--u));right:calc(1.2*var(--u));left
 body.wide #game .tip{font-size:calc(1.6*var(--u))}
 body.tv .tvhelp{display:block}
 /* móvil en horizontal: tablero a casi todo el alto y columnas laterales en px para que se lean */
-body.wide.ph{--u:1vh;--side:clamp(118px,calc((100vw - 82vh)/2 - 26px),220px);--box:44px;--g:6px}
-@supports (height:1dvh){body.wide.ph{--u:1dvh;--side:clamp(118px,calc((100vw - 82dvh)/2 - 26px),220px)}}
+body.wide.ph{--u:1vh;--side:clamp(112px,calc((100vw - 82vh)/2 - 40px),168px);--box:40px;--g:6px}
+@supports (height:1dvh){body.wide.ph{--u:1dvh;--side:clamp(112px,calc((100vw - 82dvh)/2 - 40px),168px)}}
 body.wide.ph #game.screen{padding:calc(3*var(--u)) max(8px,env(safe-area-inset-right)) calc(3*var(--u)) max(8px,env(safe-area-inset-left))}
 body.wide.ph #game .tvL,body.wide.ph #game .tvR{padding-top:calc(5*var(--u) + var(--g))}
-body.wide.ph #game .top>*{height:36px;min-height:36px;font-size:14px;border-radius:12px}
+body.wide.ph #game .top>*{height:34px;min-height:34px;font-size:13px;border-radius:12px}
 body.wide.ph #game .top>#back{padding:0 12px;margin-bottom:var(--g)}
 body.wide.ph #game .top .moves b{font-size:22px}body.wide.ph #game .top .moves span{font-size:12px}
 body.wide.ph #game .goal{gap:8px;padding:0 10px;border-radius:12px}
-body.wide.ph #game .goal svg{width:30px;height:30px}body.wide.ph #game .goal b{font-size:18px}
+body.wide.ph #game .goal svg{width:28px;height:28px}body.wide.ph #game .goal b{font-size:17px}
 body.wide.ph #game .boosts .bo{border-radius:12px;gap:8px;padding:0 30px 0 8px}
-body.wide.ph #game .boosts .bo svg,body.wide.ph #game .boosts .bo .plus{width:30px;height:30px;font-size:20px}
-body.wide.ph #game .boosts .bo::after{font-size:12px}
+body.wide.ph #game .boosts .bo svg,body.wide.ph #game .boosts .bo .plus{width:28px;height:28px;font-size:18px}
+body.wide.ph #game .boosts .bo::after{font-size:11px}
 body.wide.ph #game .boosts .bo i{top:4px;right:5px;font-size:11px;min-width:20px;height:20px}
 body.wide.ph #game .boosts .bo .fr{right:5px;bottom:3px;font-size:9px;padding:1px 5px}
 body.wide.ph #game .boosts .bo-bomb svg{border-width:3px;box-shadow:0 0 0 2px #ffe066}
@@ -689,6 +689,20 @@ body.wide.ph #game .score .bar em{font-size:16px}body.wide.ph #game #score{font-
 body.wide.ph #game .copy{display:none}
 /* el pie de nieve, más bajo para no tapar la última fila del tablero */
 body.xmas-on.wide.ph .snowbank{display:block;height:24px;background-size:auto 24px}
+/* tablet en horizontal: columnas laterales más estrechas y discretas para que la atención vaya al tablero */
+body.wide:not(.tv):not(.ph){--side:calc(16*var(--u));--box:calc(6.4*var(--u));--g:calc(1*var(--u))}
+body.wide:not(.tv):not(.ph) #game .top>*{height:calc(5*var(--u));min-height:calc(5*var(--u));font-size:calc(1.8*var(--u));border-radius:calc(1.2*var(--u))}
+body.wide:not(.tv):not(.ph) #game .top>#back{padding:0 calc(1.6*var(--u));margin-bottom:calc(7*var(--u))}
+body.wide:not(.tv):not(.ph) #game .top .moves b{font-size:calc(3.6*var(--u))}body.wide:not(.tv):not(.ph) #game .top .moves span{font-size:calc(1.4*var(--u))}
+body.wide:not(.tv):not(.ph) #game .goal{gap:calc(1*var(--u));padding:0 calc(1.2*var(--u));border-radius:calc(1.2*var(--u))}
+body.wide:not(.tv):not(.ph) #game .goal svg{width:calc(4.2*var(--u));height:calc(4.2*var(--u))}body.wide:not(.tv):not(.ph) #game .goal b{font-size:calc(2.6*var(--u))}
+body.wide:not(.tv):not(.ph) #game .boosts .bo{border-radius:calc(1.2*var(--u));gap:calc(1*var(--u));padding:0 calc(3.2*var(--u)) 0 calc(1*var(--u))}
+body.wide:not(.tv):not(.ph) #game .boosts .bo svg,body.wide:not(.tv):not(.ph) #game .boosts .bo .plus{width:calc(4.2*var(--u));height:calc(4.2*var(--u));font-size:calc(2.6*var(--u))}
+body.wide:not(.tv):not(.ph) #game .boosts .bo::after{font-size:calc(1.45*var(--u))}
+body.wide:not(.tv):not(.ph) #game .boosts .bo i{top:calc(.7*var(--u));right:calc(.8*var(--u));font-size:calc(1.3*var(--u));min-width:calc(2.2*var(--u));height:calc(2.2*var(--u))}
+body.wide:not(.tv):not(.ph) #game .boosts .bo .fr{right:calc(.6*var(--u));bottom:calc(.6*var(--u));font-size:calc(1.1*var(--u))}
+body.wide:not(.tv):not(.ph) #game .boosts .bo-bomb svg{border-width:calc(.35*var(--u))}
+body.wide:not(.tv):not(.ph) #game .tip{font-size:calc(1.4*var(--u))}
 /* fuera de la tele, la partida en columnas deja ver el fondo y la nieve igual que en vertical */
 body.wide:not(.tv) #game.screen{background:none}
 body.wide.ph #game .tutbox{font-size:12px;padding:8px}
@@ -781,7 +795,7 @@ body.wide.ph #game .tutbox{font-size:12px;padding:8px}
 <button id="optBig">Tablero grande: automático</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.75</p>
+<p class="sub ver">Juego interno del equipo · versión 3.76</p>
 </div>
 </div>
 </div>
@@ -2142,7 +2156,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.75';
+const APP_V='3.76';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
