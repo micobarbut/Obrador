@@ -668,6 +668,26 @@ body.wide #game .boosts .bo-bomb svg{box-sizing:border-box;border:calc(.45*var(-
 body.wide #game .boosts .bo i{top:calc(1*var(--u));right:calc(1.2*var(--u));left:auto;transform:none;font-size:calc(1.6*var(--u));min-width:calc(2.6*var(--u));height:calc(2.6*var(--u))}
 body.wide #game .tip{font-size:calc(1.6*var(--u))}
 body.tv .tvhelp{display:block}
+/* móvil en horizontal: tablero a casi todo el alto y columnas laterales en px para que se lean */
+body.wide.ph{--u:1vh;--side:clamp(118px,calc((100vw - 82vh)/2 - 26px),220px);--box:44px;--g:6px}
+@supports (height:1dvh){body.wide.ph{--u:1dvh;--side:clamp(118px,calc((100vw - 82dvh)/2 - 26px),220px)}}
+body.wide.ph #game.screen{padding:calc(3*var(--u)) max(8px,env(safe-area-inset-right)) calc(3*var(--u)) max(8px,env(safe-area-inset-left))}
+body.wide.ph #game .tvL,body.wide.ph #game .tvR{padding-top:calc(5*var(--u) + var(--g))}
+body.wide.ph #game .top>*{height:36px;min-height:36px;font-size:14px;border-radius:12px}
+body.wide.ph #game .top>#back{padding:0 12px;margin-bottom:var(--g)}
+body.wide.ph #game .top .moves b{font-size:22px}body.wide.ph #game .top .moves span{font-size:12px}
+body.wide.ph #game .goal{gap:8px;padding:0 10px;border-radius:12px}
+body.wide.ph #game .goal svg{width:30px;height:30px}body.wide.ph #game .goal b{font-size:18px}
+body.wide.ph #game .boosts .bo{border-radius:12px;gap:8px;padding:0 30px 0 8px}
+body.wide.ph #game .boosts .bo svg,body.wide.ph #game .boosts .bo .plus{width:30px;height:30px;font-size:20px}
+body.wide.ph #game .boosts .bo::after{font-size:12px}
+body.wide.ph #game .boosts .bo i{top:4px;right:5px;font-size:11px;min-width:20px;height:20px}
+body.wide.ph #game .boosts .bo .fr{right:5px;bottom:3px;font-size:9px;padding:1px 5px}
+body.wide.ph #game .boosts .bo-bomb svg{border-width:3px;box-shadow:0 0 0 2px #ffe066}
+body.wide.ph #game .tip{font-size:12px;min-height:0}
+body.wide.ph #game .score .bar em{font-size:16px}body.wide.ph #game #score{font-size:11px}
+body.wide.ph #game .copy,body.wide.ph .snowbank{display:none}
+body.wide.ph #game .tutbox{font-size:12px;padding:8px}
 .tvhelp{display:none;margin:10px 0 0;padding:8px 12px;border-radius:12px;background:#fffaf2;color:var(--txt);font-size:14px;line-height:1.35;box-shadow:0 3px 0 #dcc3a2;max-width:460px;justify-self:end;grid-column:1}
 @keyframes pulse{50%{box-shadow:inset 0 0 0 3px var(--pink),0 0 18px 4px var(--pink)}}
 .tray.shake{animation:shake .38s}
@@ -2235,9 +2255,10 @@ function wideSet(on){if(on===WIDE.on)return;WIDE.on=on;document.body.classList.t
 // «Tablero grande»: automático en tablets (pantalla táctil con el lado corto de 700 px o más), o a mano en Ajustes
 const TABLET=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)>=700;
 const bigOn=()=>!IS_TV&&(OPT.big==='on'||(OPT.big!=='off'&&TABLET));
+// Móvil en horizontal (poca altura): el tablero no cabía en vertical, así que también se reparte en tres columnas, con medidas compactas
 function layout(){const big=bigOn();document.body.classList.toggle('big',big);
- const land=innerWidth>=900&&innerHeight>=560&&innerWidth>=innerHeight*1.3;
- wideSet(IS_TV||(big&&land))}
+ const land=innerWidth>=900&&innerHeight>=560&&innerWidth>=innerHeight*1.3,ph=!IS_TV&&innerHeight<560&&innerWidth>innerHeight*1.2;
+ document.body.classList.toggle('ph',ph);wideSet(IS_TV||ph||(big&&land))}
 layout();addEventListener('resize',()=>{clearTimeout(layout.t);layout.t=setTimeout(layout,150)});addEventListener('orientationchange',()=>setTimeout(layout,300));
 if(IS_TV)setTimeout(()=>{const b=$('nextGo');if(b)b.focus()},1200);
 // ---------- Modo Navidad: del domingo 13 de diciembre de 2026 a las 18:00 hasta el 6 de enero incluido (hora peninsular) ----------
