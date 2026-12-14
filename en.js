@@ -225,6 +225,7 @@ window.obrLang&&obrLang('en',{
 'Vibración: sí':'Vibration: on','Vibración: no':'Vibration: off',
 'Sonido: ':'Sound: ',
 'Vibración: ':'Vibration: ',
+'Tablero grande: automático':'Large board: auto','Tablero grande: sí':'Large board: on','Tablero grande: no':'Large board: off',
 'Tu camión reparte todos tus pedidos. Al comprar uno, se pone en uso; cámbialo cuando quieras en el Garaje.':'Your truck delivers all your orders. When you buy one it goes straight into use; switch it any time in the Garage.',
 'Elige el camión que reparte tus pedidos. Consigue más en la tienda.':'Choose the truck that delivers your orders. Get more in the shop.',
 'Has completado un capítulo. Gira la ruleta y llévate un regalo.':'You’ve completed a chapter. Spin the wheel and take home a gift.',

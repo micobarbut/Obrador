@@ -215,6 +215,7 @@ window.obrLang&&obrLang('ca',{
 'Anónimo':'Anònim',
 'Sonido: ':'So: ',
 'Vibración: ':'Vibració: ',
+'Tablero grande: automático':'Tauler gran: automàtic','Tablero grande: sí':'Tauler gran: sí','Tablero grande: no':'Tauler gran: no',
 'Idioma: Castellano':'Idioma: Català',
 'Tu camión reparte todos tus pedidos. Al comprar uno, se pone en uso; cámbialo cuando quieras en el Garaje.':'El teu camió reparteix totes les comandes. Quan en compres un, es posa en ús; canvia’l quan vulguis al Garatge.',
 'Elige el camión que reparte tus pedidos. Consigue más en la tienda.':'Tria el camió que reparteix les teves comandes. Aconsegueix-ne més a la botiga.',
