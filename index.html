@@ -686,7 +686,11 @@ body.wide.ph #game .boosts .bo .fr{right:5px;bottom:3px;font-size:9px;padding:1p
 body.wide.ph #game .boosts .bo-bomb svg{border-width:3px;box-shadow:0 0 0 2px #ffe066}
 body.wide.ph #game .tip{font-size:12px;min-height:0}
 body.wide.ph #game .score .bar em{font-size:16px}body.wide.ph #game #score{font-size:11px}
-body.wide.ph #game .copy,body.wide.ph .snowbank{display:none}
+body.wide.ph #game .copy{display:none}
+/* el pie de nieve, más bajo para no tapar la última fila del tablero */
+body.xmas-on.wide.ph .snowbank{display:block;height:24px;background-size:auto 24px}
+/* fuera de la tele, la partida en columnas deja ver el fondo y la nieve igual que en vertical */
+body.wide:not(.tv) #game.screen{background:none}
 body.wide.ph #game .tutbox{font-size:12px;padding:8px}
 .tvhelp{display:none;margin:10px 0 0;padding:8px 12px;border-radius:12px;background:#fffaf2;color:var(--txt);font-size:14px;line-height:1.35;box-shadow:0 3px 0 #dcc3a2;max-width:460px;justify-self:end;grid-column:1}
 @keyframes pulse{50%{box-shadow:inset 0 0 0 3px var(--pink),0 0 18px 4px var(--pink)}}
@@ -777,7 +781,7 @@ body.wide.ph #game .tutbox{font-size:12px;padding:8px}
 <button id="optBig">Tablero grande: automático</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.74</p>
+<p class="sub ver">Juego interno del equipo · versión 3.75</p>
 </div>
 </div>
 </div>
@@ -2138,7 +2142,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.74';
+const APP_V='3.75';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
