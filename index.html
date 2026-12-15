@@ -795,7 +795,7 @@ body.wide.ph #game .tutbox{font-size:12px;padding:8px}
 <button id="optBig">Tablero grande: automático</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.76</p>
+<p class="sub ver">Juego interno del equipo · versión 3.77</p>
 </div>
 </div>
 </div>
@@ -1319,7 +1319,7 @@ function onGesture(){
 ['touchstart','touchend','pointerdown','pointerup','click','keydown'].forEach(ev=>document.addEventListener(ev,onGesture,{capture:true,passive:true}));
 function audioAway(){acAway=true;clearTimeout(acT);if(AC&&AC.state==='running'){try{AC.suspend().catch(()=>{})}catch(e){}}}
 function audioBack(){if(document.hidden)return;acAway=false;acTry=0;wake();setTimeout(checkClock,400)}
-document.addEventListener('visibilitychange',()=>{document.hidden?audioAway():audioBack()});
+document.addEventListener('visibilitychange',()=>{document.hidden?audioAway():audioBack();if(!document.hidden)fxReset()});
 window.addEventListener('pagehide',audioAway);
 window.addEventListener('pageshow',audioBack);
 window.addEventListener('focus',audioBack);
@@ -1407,7 +1407,13 @@ const fxc=$('fxc'),fctx=fxc.getContext('2d'),RM=matchMedia('(prefers-reduced-mot
 const LITE=/web0s|webos|smart-?tv|netcast|tizen|hbbtv|bravia|aftb|aftt|crkey/i.test(navigator.userAgent),FXK=LITE?.35:1;  // televisor: efectos más ligeros
 const PC=['#f6a62e','#c98a4a','#8a6cf0','#e3a055','#6b3519','#ff6fa8'],SPR=['#ff5d73','#ffc145','#5ad1ff','#8ef06b','#b78cff','#ffffff'];
 let parts=[],raf=0;
-function fit(){const d=devicePixelRatio||1;fxc.width=Math.round(fxc.clientWidth*d);fxc.height=Math.round(fxc.clientHeight*d);fctx.setTransform(d,0,0,d,0,0)}
+// Lienzo de efectos. En iPad grande (13") Safari dejaba restos de explosiones: el borrado parcial no llegaba a toda la superficie.
+// Ahora se limita la resolución, se borra cada fotograma en píxeles reales sin transformación y, al acabar los efectos, el lienzo se reinicia entero.
+let FXD=1;
+function fit(){let d=Math.min(2,devicePixelRatio||1);const w=fxc.clientWidth,h=fxc.clientHeight;if(w*h*d*d>2.4e6)d=Math.max(1,Math.sqrt(2.4e6/(w*h||1)));FXD=d;
+ fxc.width=Math.round(w*d);fxc.height=Math.round(h*d);fctx.setTransform(d,0,0,d,0,0)}
+function fxClear(){fctx.setTransform(1,0,0,1,0,0);fctx.globalAlpha=1;fctx.shadowBlur=0;fctx.clearRect(0,0,fxc.width,fxc.height);fctx.setTransform(FXD,0,0,FXD,0,0)}
+function fxReset(){parts=[];if(typeof bolts!=='undefined')bolts=[];if(raf){cancelAnimationFrame(raf);raf=0}fit()}  // reasignar el tamaño vacía el lienzo del todo
 const fro=new ResizeObserver(fit);fro.observe(board);
 function burst(r,c,t,n){
  if(RM)return;const s=fxc.clientWidth/N;if(!s)return;const x=(c+.5)*s,y=(r+.5)*s;n=Math.ceil(n*FXK);
@@ -1417,11 +1423,12 @@ function burst(r,c,t,n){
  if(!raf)raf=requestAnimationFrame(tick);
 }
 function tick(){
- fctx.clearRect(0,0,fxc.clientWidth,fxc.clientHeight);parts=parts.filter(p=>p.l>0);
+ fxClear();parts=parts.filter(p=>p.l>0);
  for(const p of parts){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.l-=p.d;fctx.save();fctx.globalAlpha=Math.max(0,p.l);fctx.translate(p.x,p.y);fctx.rotate(p.rot);fctx.fillStyle=p.col;fctx.fillRect(-p.z,-p.z/2,p.z*2,p.z);fctx.restore()}
  bolts=bolts.filter(b=>b.l>0);
  for(const b of bolts){b.l-=b.d;fctx.save();fctx.globalAlpha=Math.max(0,b.l);fctx.strokeStyle=b.col;fctx.lineWidth=3;fctx.lineJoin='round';fctx.shadowColor=b.col;fctx.shadowBlur=LITE?0:10;fctx.beginPath();b.pts.forEach(([x,y],i)=>i?fctx.lineTo(x,y):fctx.moveTo(x,y));fctx.stroke();fctx.lineWidth=1.2;fctx.strokeStyle='#fff';fctx.stroke();fctx.restore()}
  raf=(parts.length||bolts.length)?requestAnimationFrame(tick):0;
+ if(!raf)fit();
 }
 function popScore(r,c,g){const d=document.createElement('div');d.className='pscore';d.textContent='+'+fmt(g);d.style.left=(c+.5)*12.5+'%';d.style.top=(r+.5)*12.5+'%';board.appendChild(d);setTimeout(()=>d.remove(),950)}
 function shake(){const t=$('tray');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}
@@ -1483,6 +1490,7 @@ function weeklyModal(){
  {'m-again':()=>startLevel('w'),'m-map':()=>goMap('rank')});
 }
 function startLevel(i){
+ fxReset();
  closeSheet();
  $('game').classList.remove('tut');board.querySelectorAll('.tmark').forEach(e=>e.remove());$('finger').style.display='none';
  const wk=i==='w';
@@ -2156,7 +2164,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.76';
+const APP_V='3.77';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
