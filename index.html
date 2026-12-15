@@ -373,6 +373,9 @@ body[data-tier="3"]::before{background:rgba(70,40,140,.14)}body[data-tier="4"]::
 .rank{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .rank li{display:grid;grid-template-columns:30px 44px 1fr auto;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:8px 12px;min-height:46px}
 .rank li.me{outline:2px solid var(--gold)}
+/* tu posición cuando quedas fuera del top 50: fija al pie de la lista */
+.rank li.out{position:sticky;bottom:8px;z-index:2;margin-top:10px;box-shadow:0 -6px 16px rgba(60,30,10,.25)}
+.rank li.out .pos{width:auto;min-width:30px;padding:0 6px;border-radius:15px;font-size:13px}
 .rank .empty{grid-column:1/-1}
 .rtk{width:44px;height:32px;object-fit:contain;transform:scaleX(-1)}
 .rank .pos{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#a36a43;font-size:15px}
@@ -795,7 +798,7 @@ body.wide.ph #game .tutbox{font-size:12px;padding:8px}
 <button id="optBig">Tablero grande: automático</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.77</p>
+<p class="sub ver">Juego interno del equipo · versión 3.78</p>
 </div>
 </div>
 </div>
@@ -961,7 +964,7 @@ let giftNow=false;if(!prog.gift1){prog.inv.spoon+=2;prog.inv.roll+=1;prog.inv.pl
 // Reinicio puntual del reto para todo el equipo: cambia este valor para volver a dar los intentos de hoy
 const RESET_ID='2026-12-07a';
 try{if(localStorage.getItem('obrador-reset')!==RESET_ID){prog.tries=0;prog.weekBest=0;localStorage.setItem('obrador-reset',RESET_ID);save()}}catch(e){}
-let prevG=[],tab='week',weekDocs=null,allDocs=null,wq=Promise.resolve();
+let prevG=[],tab='week',weekDocs=null,allDocs=null,weekMe=null,allMe=null,wq=Promise.resolve();
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const CFG=window.OBRADOR_CFG||{},SB=CFG.supabaseUrl&&CFG.supabaseKey?{u:String(CFG.supabaseUrl).replace(/\/$/,''),k:CFG.supabaseKey}:null;
 const uuid=()=>(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
@@ -2040,8 +2043,9 @@ function renderRank(){
  if(docs===null){rankMsg('Cargando clasificación…');return}
  if(!docs.length){rankMsg(tab==='week'?'Nadie ha jugado el reto de hoy. Estrena tú la tabla.':'Todavía no hay puntuaciones.');return}
  const ol=$('rank');
- const draw=()=>{ol.textContent='';docs.forEach((d,i)=>{const v=d,li=document.createElement('li');if(d.id===uid)li.className='me';
-  const pos=document.createElement('span');pos.className='pos';pos.textContent=i+1;
+ const extra=tab==='week'?weekMe:allMe;
+ const draw=()=>{ol.textContent='';const rows=docs.map((d,i)=>[d,i+1]);if(extra)rows.push([extra.d,extra.pos,true]);rows.forEach(([d,n,out])=>{const v=d,li=document.createElement('li');if(d.id===uid)li.className=out?'me out':'me';
+  const pos=document.createElement('span');pos.className='pos';pos.textContent=n;
   const tk=document.createElement('img');tk.className='rtk';tk.alt='';tk.src=skinOf(d.id===uid?prog.skin:d.skin).img;
   const nm=document.createElement('span');nm.className='nm';nm.textContent=(String(d.name||'')||'Anónimo')+(d.id===uid?' (tú)':'');
   // quien hizo el juego aparece en el reto, pero no puede ganarlo
@@ -2109,8 +2113,16 @@ async function loadRank(){
  if(!SB){rankMsg('La clasificación del equipo se activará pronto.');return}
  const get=q=>fetch(SB.u+'/rest/v1/leaderboard?'+q,{headers:hdr()}).then(r=>{if(!r.ok)throw 0;return r.json()});
  try{
-  const [w,a]=await Promise.all([get('select=id,name,week_best,skin,staff&week=eq.'+encodeURIComponent(WK)+'&week_best=gt.0&order=week_best.desc&limit=20'),get('select=id,name,total,total_stars,golds,skin&rank=gt.0&order=rank.desc&limit=20')]);
-  weekDocs=Array.isArray(w)?w:[];allDocs=Array.isArray(a)?a:[];renderRank();if(!$('map').classList.contains('hidden'))renderHome();
+  const [w,a]=await Promise.all([get('select=id,name,week_best,skin,staff&week=eq.'+encodeURIComponent(WK)+'&week_best=gt.0&order=week_best.desc&limit=50'),get('select=id,name,total,total_stars,golds,skin&rank=gt.0&order=rank.desc&limit=50')]);
+  weekDocs=Array.isArray(w)?w:[];allDocs=Array.isArray(a)?a:[];
+  // fuera del top 50: se busca la fila propia y se cuenta cuántos van por delante para mostrar «tu posición» fija abajo
+  const cnt=q=>fetch(SB.u+'/rest/v1/leaderboard?select=id&'+q,{headers:Object.assign({},hdr(),{Prefer:'count=exact',Range:'0-0'})}).then(r=>{if(!r.ok)throw 0;const m=/\/(\d+)/.exec(r.headers.get('content-range')||'');return m?+m[1]:null});
+  weekMe=null;allMe=null;
+  if(uid){const jobs=[];
+   if(!weekDocs.some(d=>d.id===uid))jobs.push(get('select=id,name,week_best,skin,staff&id=eq.'+encodeURIComponent(uid)+'&week=eq.'+encodeURIComponent(WK)+'&week_best=gt.0').then(async r=>{const d=Array.isArray(r)&&r[0];if(!d)return;const n=await cnt('week=eq.'+encodeURIComponent(WK)+'&week_best=gt.'+(+d.week_best||0));if(n!=null)weekMe={pos:n+1,d}}).catch(()=>{}));
+   if(!allDocs.some(d=>d.id===uid))jobs.push(get('select=id,name,total,total_stars,golds,skin,rank&id=eq.'+encodeURIComponent(uid)+'&rank=gt.0').then(async r=>{const d=Array.isArray(r)&&r[0];if(!d)return;const n=await cnt('rank=gt.'+(+d.rank||0));if(n!=null)allMe={pos:n+1,d}}).catch(()=>{}));
+   await Promise.all(jobs)}
+  renderRank();if(!$('map').classList.contains('hidden'))renderHome();
  }catch(e){if(weekDocs===null)rankMsg('No se puede conectar con la clasificación. Puedes seguir jugando.')}
 }
 // ---------- Premio al ganador del reto del día: una tirada en la ruleta ----------
@@ -2164,7 +2176,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.77';
+const APP_V='3.78';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
