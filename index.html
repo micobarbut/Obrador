@@ -798,7 +798,7 @@ body.wide.ph #game .tutbox{font-size:12px;padding:8px}
 <button id="optBig">Tablero grande: automático</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.78</p>
+<p class="sub ver">Juego interno del equipo · versión 3.79</p>
 </div>
 </div>
 </div>
@@ -2176,7 +2176,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.78';
+const APP_V='3.79';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
@@ -2326,9 +2326,11 @@ function snow(on){
  if(!on){cancelAnimationFrame(snowRAF);snowRAF=0;if(snowCv){snowCv.remove();snowCv=null}return}
  if(snowCv)return;const cv=snowCv=document.createElement('canvas');cv.id='snow';cv.setAttribute('aria-hidden','true');document.body.insertBefore(cv,document.body.firstChild);
  const cx=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,DPR=1;
- const fit=()=>{DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)};fit();addEventListener('resize',fit);
+ // Ahorro de batería: el lienzo de la nieve va a resolución normal (no retina): los copos son borrosos igualmente
+ const fit=()=>{DPR=1;W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)};fit();addEventListener('resize',fit);
  const n=LITE?34:calm?28:95,F=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:3+Math.random()*4.2,k:Math.random()<.4,v:.25+Math.random()*.6,w:Math.random()*6.28,a:.75+Math.random()*.25}));
- let last=0;const tick=t=>{snowRAF=requestAnimationFrame(tick);if(LITE&&t-last<60)return;const k=Math.min(3,(t-(last||t))/16.7||1);last=t;
+ // y se pinta a 30 imágenes por segundo en el mapa y a 15 durante un pedido (detrás del tablero apenas se ve)
+ let last=0;const tick=t=>{snowRAF=requestAnimationFrame(tick);const inGame=!$('game').classList.contains('hidden'),gap=LITE||inGame?66:33;if(t-last<gap-2)return;const k=Math.min(4,(t-(last||t))/16.7||1);last=t;
   if(document.hidden)return;cx.clearRect(0,0,W,H);
   for(const f of F){f.y+=f.v*k*(calm?.5:1);f.w+=.012*k;f.x+=Math.sin(f.w)*.35*k;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}if(f.x<-6)f.x=W+6;if(f.x>W+6)f.x=-6;
    cx.globalAlpha=f.a;
