@@ -804,7 +804,7 @@ body.wide.ph #game .tutbox{font-size:12px;padding:8px}
 <button id="optBig">Tablero grande: automático</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.80</p>
+<p class="sub ver">Juego interno del equipo · versión 3.81</p>
 </div>
 </div>
 </div>
@@ -868,7 +868,14 @@ let R=Math.random;const rnd=n=>R()*n|0;
 const mb=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const hash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0};
 function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear();return y+'-W'+String(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0')}
-const _d=new Date(),TODAY=_d.getFullYear()+'-'+String(_d.getMonth()+1).padStart(2,'0')+'-'+String(_d.getDate()).padStart(2,'0'),MAXT=3;
+// ── Hora del servidor ──
+// La fecha del reto, sus intentos y la caja de Navidad van con la hora del servidor (peninsular), no con el reloj del
+// móvil: así no se pueden conseguir intentos o cajas extra cambiando la fecha del teléfono.
+let CLK=0;try{CLK=+localStorage.getItem('obrador-clk')||0}catch(e){}
+const now=()=>Date.now()+CLK;
+function madDay(ms){try{const f=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(ms)),g=t=>f.find(x=>x.type===t).value;return g('year')+'-'+g('month')+'-'+g('day')}
+ catch(e){const d=new Date(ms+3600000);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')}}
+const TODAY=madDay(now()),MAXT=3;
 const WK=TODAY; // el reto es diario: la clave del reto es la fecha de hoy
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('es-ES');
@@ -996,7 +1003,13 @@ let evBusy=false;
 function evFlush(){if(XPREV||!SB||evBusy||!EVQ.length)return;evBusy=true;const batch=EVQ.slice(0,50);
  rpc('log_events',{p_id:me.id,p_secret:me.secret,p_dev:DEV,evs:batch}).then(()=>{EVQ=EVQ.slice(batch.length);try{localStorage.setItem('obrador-evq',JSON.stringify(EVQ))}catch(e){}})
   .catch(()=>{}).finally(()=>{evBusy=false})}
-setInterval(evFlush,20000);document.addEventListener('visibilitychange',()=>{if(document.hidden)evFlush()});
+setInterval(evFlush,20000);
+// Diferencia entre el reloj del móvil y el del servidor; si cambia el día que toca, se recarga (nunca en mitad de un pedido)
+function syncClock(){if(!SB)return;const t0=Date.now();rpc('server_now',{}).then(ms=>{const t1=Date.now();if(typeof ms!=='number'||t1-t0>8000)return;
+ const off=Math.round(ms-(t0+t1)/2),nc=Math.abs(off)<60000?0:off;if(Math.abs(nc-CLK)<60000)return;
+ CLK=nc;try{localStorage.setItem('obrador-clk',String(nc))}catch(e){}
+ if(madDay(now())!==TODAY){const go=()=>{if($('game').classList.contains('hidden'))location.reload();else setTimeout(go,5000)};go()}}).catch(()=>{})}
+setTimeout(syncClock,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncClock()});document.addEventListener('visibilitychange',()=>{if(document.hidden)evFlush()});
 const INVK=['spoon','roll','plus','bomb','tray'];
 let syncP=null,syncAgain=false;
 function push(){
@@ -2001,7 +2014,7 @@ function renderMap(){
  renderVitrina();
  if(VR>prog.round)VR=prog.round;const SS=RS();const tot=SS.reduce((a,b)=>a+b,0);renderRounds();
  $('total').textContent=`${tot} de ${LEVELS.length*3} ★`;renderHome();
- {const d=new Date().toLocaleDateString(window.LOCALE||'es-ES',{weekday:'long',day:'numeric',month:'long'});$('wkLabel').textContent=d[0].toUpperCase()+d.slice(1)}renderShop();$('wkBest').textContent=prog.weekBest?fmt(prog.weekBest)+' puntos':'sin jugar';
+ {const d=new Date(now()).toLocaleDateString(window.LOCALE||'es-ES',{weekday:'long',day:'numeric',month:'long'});$('wkLabel').textContent=d[0].toUpperCase()+d.slice(1)}renderShop();$('wkBest').textContent=prog.weekBest?fmt(prog.weekBest)+' puntos':'sin jugar';
  const left=MAXT-prog.tries;$('wkTries').textContent=left+' de '+MAXT;$('wkDots').innerHTML=Array.from({length:MAXT},(_,i)=>`<i class="${i<prog.tries?'used':''}"></i>`).join('');
  $('playWeek').disabled=left<=0;$('playWeek').textContent=left>0?'Jugar reto':'Vuelve mañana';
  const nx=LEVELS.findIndex((_,i)=>!SS[i]&&(i===0||SS[i-1]>0));
@@ -2146,7 +2159,7 @@ function claimDaily(){if(XPREV||!SB||!me.id||!me.secret||me.taken)return;
 let champDone=false;
 async function showChamp(force){
  if(!SB||(!force&&prog.seenWin===TODAY)){champDone=true;runSpins();return}
- const y=new Date(_d.getFullYear(),_d.getMonth(),_d.getDate()-1),YD=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+ const YD=madDay(Date.parse(TODAY+'T12:00:00Z')-864e5);  // ayer (hora del servidor)
  let w=null;try{w=await rpc('daily_winner',{p_day:YD})}catch(e){champDone=true;runSpins();return}
  prog.seenWin=TODAY;save();
  if(!w||!w.name){champDone=true;if(force)toast('Ayer nadie jugó el reto');runSpins();return}
@@ -2190,7 +2203,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.80';
+const APP_V='3.81';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
@@ -2316,7 +2329,7 @@ if(IS_TV)setTimeout(()=>{const b=$('nextGo');if(b)b.focus()},1200);
 // ---------- Modo Navidad: del domingo 13 de diciembre de 2026 a las 18:00 hasta el 6 de enero incluido (hora peninsular) ----------
 // Vista previa privada: abrir con ?navidad=ver (salir con ?navidad=no) o tocar 5 veces el texto de la versión en Ajustes.
 const XMAS=Date.UTC(2026,11,13,17,0,0),XMAS_END=Date.UTC(2027,0,6,23,0,0);
-const xmasLive=()=>{const n=Date.now();return n>=XMAS&&n<XMAS_END};
+const xmasLive=()=>{const n=now();return n>=XMAS&&n<XMAS_END};
 const xmasOn=()=>XPREV||xmasLive();
 const xmasDeco=()=>xmasOn()&&!XOFF;
 function xmasPrevBadge(){let b=$('xprev');
@@ -2370,7 +2383,7 @@ const XPRIZE=[
  {k:'tray',n:'Bandeja arcoíris',t:'Guárdala y úsala en el pedido que quieras.',w:9},
  {k:'skin',id:'oro',n:'Trigo de oro',w:2}];
 const XCOL=['#f6a3a3','#bfe3b0','#ffe2a8','#f9c6d2','#cfe7f3'];
-const xKey=()=>{const d=new Date();return 'x'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+const xKey=()=>{const d=madDay(now());return 'x'+d.slice(5,7)+d.slice(8,10)};
 const xReady=()=>xmasDeco()&&!prog.spun.includes(xKey());  // en el juego clásico no hay caja
 function xPick(){const tot=XPRIZE.reduce((a,p)=>a+p.w,0);let r=Math.random()*tot;for(let i=0;i<XPRIZE.length;i++){r-=XPRIZE[i].w;if(r<0)return i}return 0}
 let xBoxSt='';
@@ -2395,7 +2408,7 @@ let xAuto=false;
 setInterval(()=>{if(xAuto||!xReady()||$('map').classList.contains('hidden'))return;
  const busy=['modal','wheelL','champL','truckL','xgiftL','sheet'].some(id=>{const e=$(id);return e&&!e.classList.contains('hidden')});
  if(busy)return;xAuto=true;setTimeout(()=>{if(xReady()&&!$('map').classList.contains('hidden'))xGift()},600)},1500);
-(function xmasTick(){const el=$('xmas');xmasApply();const left=XMAS-Date.now();
+(function xmasTick(){const el=$('xmas');xmasApply();const left=XMAS-now();
  if(el){if(left<=0){el.hidden=true}else{
   el.hidden=false;const t=Math.floor(left/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sec=t%60,z=v=>String(v).padStart(2,'0');
   $('xmasCd').textContent=(d?d+' d ':'')+z(h)+':'+z(m)+':'+z(sec)}}
