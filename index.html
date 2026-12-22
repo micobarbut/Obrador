@@ -373,6 +373,12 @@ body[data-tier="3"]::before{background:rgba(70,40,140,.14)}body[data-tier="4"]::
 .rank{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .rank li{display:grid;grid-template-columns:30px 44px 1fr auto;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:8px 12px;min-height:46px}
 .rank li.me{outline:2px solid var(--gold)}
+.rank li.two{grid-template-columns:30px 44px minmax(0,1fr) auto;padding:7px 12px}
+.rinfo{min-width:0;display:flex;flex-direction:column;gap:3px}.rinfo .nm{font-weight:700}
+.rsub{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;white-space:nowrap}
+.rsc{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-variant-numeric:tabular-nums;white-space:nowrap}.rsc b{font-size:15px}.rsc small{font-size:12px;font-weight:600;opacity:.85}
+.rtier{display:inline-flex;align-items:center;gap:3px;flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:1px 8px 1px 3px;border-radius:99px;background:rgba(255,255,255,.16);font-size:12px;font-weight:700}
+.rtier svg{width:17px;height:17px}.rtier.m0 svg{filter:sepia(1) saturate(3.2) hue-rotate(-6deg) brightness(1.12)}
 /* tu posición cuando quedas fuera del top 50: fija al pie de la lista */
 .rank li.out{position:sticky;bottom:8px;z-index:2;margin-top:10px;box-shadow:0 -6px 16px rgba(60,30,10,.25)}
 .rank li.out .pos{width:auto;min-width:30px;padding:0 6px;border-radius:15px;font-size:13px}
@@ -798,7 +804,7 @@ body.wide.ph #game .tutbox{font-size:12px;padding:8px}
 <button id="optBig">Tablero grande: automático</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.79</p>
+<p class="sub ver">Juego interno del equipo · versión 3.80</p>
 </div>
 </div>
 </div>
@@ -2050,8 +2056,16 @@ function renderRank(){
   const nm=document.createElement('span');nm.className='nm';nm.textContent=(String(d.name||'')||'Anónimo')+(d.id===uid?' (tú)':'');
   // quien hizo el juego aparece en el reto, pero no puede ganarlo
   if(tab==='week'&&d.staff){const f=document.createElement('small');f.className='fdc';f.textContent='fuera de concurso';nm.append(' ',f)}
-  const val=document.createElement('span');val.className='val';val.textContent=tab==='week'?fmt(+v.week_best||0):((+v.golds||0)?((+v.golds)<=6?(+v.golds)+' oro'+((+v.golds)>1?'s':''):TIERS[Math.min(4,Math.floor(((+v.golds)-1)/6))]+' '+(((+v.golds)-1)%6+1)+'/6')+' · ':'')+'★ '+(+v.total_stars||0)+' · '+fmt(+v.total||0);
-  li.append(pos,tk,nm,val);ol.append(li)})};
+  if(tab==='week'){const val=document.createElement('span');val.className='val';val.textContent=fmt(+v.week_best||0);li.append(pos,tk,nm,val);ol.append(li);return}
+  // General: nombre arriba entero y, debajo, la rareza en una pastilla y las estrellas y puntos
+  li.classList.add('two');const g=+v.golds||0,box=document.createElement('div');box.className='rinfo';
+  const sub=document.createElement('div');sub.className='rsub';
+  if(g){const t=g<=6?0:Math.min(4,Math.floor((g-1)/6)),n=g<=6?g:(g-1)%6+1,tag=document.createElement('span');tag.className='rtier m'+t;
+   tag.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#p0"/></svg>';tag.append(g<=6?n+' oro'+(n>1?'s':''):TIERS[t]+' '+n+'/6');sub.append(tag)}
+  box.append(nm);if(g)box.append(sub);
+  // a la derecha, los puntos y debajo las estrellas
+  const sc=document.createElement('div');sc.className='rsc';const pts=document.createElement('b');pts.textContent=fmt(+v.total||0);const st=document.createElement('small');st.textContent='★ '+(+v.total_stars||0);sc.append(pts,st);
+  li.append(pos,tk,box,sc);ol.append(li)})};
  draw();
 }
 document.querySelectorAll('.tabs button[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('.tabs button[data-tab]').forEach(x=>x.classList.toggle('on',x===b));renderRank()});
@@ -2176,7 +2190,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.79';
+const APP_V='3.80';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
