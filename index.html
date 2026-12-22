@@ -468,6 +468,16 @@ body.tv .logo img{height:8vh;max-width:none}
 body.xmas-on .snowbank{display:block}
 body.xmas-on .xclassic,body.xmas-on .xbox{bottom:calc(34px + env(safe-area-inset-bottom,0px))}body.xmas-on .xclassic.prev{bottom:calc(76px + env(safe-area-inset-bottom,0px))}body.xmas-on .xprev{bottom:calc(34px + env(safe-area-inset-bottom,0px))}
 body.tv .snowbank{height:7vh;background-size:auto 7vh}
+.chip.streak{gap:4px;padding:0 12px;flex:none}.chip.streak b{font-size:16px}
+.ch-rf{margin:8px 0 0;font-size:14px;font-weight:600}
+.gbox{width:110px;height:auto;filter:drop-shadow(0 4px 0 rgba(122,74,43,.2))}
+.ic.gw{display:flex;align-items:center;gap:4px;width:auto;padding:0 10px}.ic.gw svg{width:22px;height:22px}
+.fbk{display:flex;gap:8px;margin:6px 0 8px}.fbk button{flex:1;padding:10px;border-radius:12px;border:2px solid #dcc3a2;background:#fffaf2;color:var(--txt);font:700 14px/1 inherit;font-family:inherit;cursor:pointer}.fbk button.on{border-color:#e0a23a;background:#ffe9b8}
+.fbt{min-height:110px;resize:vertical;width:100%;box-sizing:border-box;font:15px/1.35 inherit;font-family:inherit}
+.inbox{max-height:58vh;overflow:auto;display:grid;gap:8px;text-align:left;margin:6px 0}.ibx{background:#fffaf2;color:#6b3f22;border-radius:12px;padding:10px 12px;box-shadow:0 2px 0 #dcc3a2}
+.ibh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ibh small{opacity:.7;font-size:11px;white-space:nowrap}.ibx p{margin:6px 0;white-space:pre-wrap;word-break:break-word;font-size:14px}.ibok{color:#2f7d4f;font-weight:700}
+.btn.small{padding:6px 12px;font-size:13px;min-height:0}
+.news{display:grid;gap:8px;text-align:left;max-height:58vh;overflow:auto;margin:6px 0}.nw{background:#fffaf2;color:#6b3f22;border-radius:12px;padding:9px 12px;box-shadow:0 2px 0 #dcc3a2}.nw p,.ibx p{color:#6b3f22!important;opacity:1}.nw b{font-size:15px}.nw p{margin:3px 0 0;font-size:13.5px;line-height:1.35}
 .xclassic{position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;align-items:center;gap:6px;margin:0;padding:9px 14px;border:0;border-radius:999px;background:#fffaf0;color:var(--txt);font:700 13px/1 inherit;font-family:inherit;box-shadow:0 3px 0 #dcc3a2,0 6px 14px rgba(122,74,43,.15);cursor:pointer}
 .xclassic.prev{bottom:calc(56px + env(safe-area-inset-bottom,0px))}
 body.tv .xclassic{font-size:2vh;left:2vh;bottom:2vh}
@@ -522,6 +532,7 @@ body.tv .xprev{font-size:2vh;left:1.5vh;bottom:1.5vh}
 <div class="xmas" id="xmas" hidden><span class="xm-ic" aria-hidden="true">🎅🏻</span><div class="xm-tx"><b>Papá Noel está llegando...</b><span class="xm-cd" id="xmasCd" translate="no">0 d 00:00:00</span></div><span class="xm-sn" aria-hidden="true">❄</span></div>
 <div class="statrow">
 <button class="chip stat" id="chipRank" aria-label="Tu rango y productos de oro"><svg class="ci goldf" viewBox="0 0 100 100" aria-hidden="true"><use href="#p0"/></svg><span id="rankChip">Aprendiz</span></button>
+<button class="chip stat streak" id="chipStreak" hidden aria-label="Racha de días seguidos jugando"><span aria-hidden="true">🔥</span><b id="streakN">0</b></button>
 <button class="chip stat" id="chipWheat" aria-label="Espigas: abrir la tienda"><svg class="wh" viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg><b id="wheatTop">0</b></button>
 </div>
 <section class="nextcard">
@@ -798,13 +809,16 @@ body.wide.ph #game .tutbox{font-size:12px;padding:8px}
 <button id="recover">Usar mi jugador en este móvil</button>
 <button id="tutBtn2">Ver el tutorial</button>
 <button id="optChamp">Ver el ganador de ayer</button>
+<button id="optNews">Novedades</button>
+<button id="optFb">Sugerencias y errores</button>
+<button id="optInbox" hidden>Buzón del equipo</button>
 <div class="langrow"><span class="langlbl">Idioma</span><div class="langs" role="radiogroup" aria-label="Idioma"><button data-lang="es" role="radio"><i class="flag"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg></i><span translate="no">Castellano</span></button><button data-lang="ca" role="radio"><i class="flag"><svg viewBox="0 0 27 18" preserveAspectRatio="none" aria-hidden="true"><rect width="27" height="18" fill="#fcdd09"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#da121a" stroke-width="2"/></svg></i><span translate="no">Català</span></button><button data-lang="en" role="radio"><i class="flag"><svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukc)" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg></i><span translate="no">English</span></button></div></div>
 <button id="optSnd">Sonido: sí</button>
 <button id="optVib">Vibración: sí</button>
 <button id="optBig">Tablero grande: automático</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.81</p>
+<p class="sub ver">Juego interno del equipo · versión 3.82</p>
 </div>
 </div>
 </div>
@@ -814,7 +828,7 @@ body.wide.ph #game .tutbox{font-size:12px;padding:8px}
 <div class="wh-card champ"><small class="ch-k">Reto del día de ayer</small><h2 id="chT">¡Tenemos ganador!</h2>
 <div class="ch-stage"><div class="ch-grp"><img class="ch-tk" id="chTk" src="img/camion.png" alt=""><img class="ch-cup" src="img/trofeo.png" alt="" width="37" height="41"></div></div>
 <b class="ch-name" id="chName" translate="no"></b><span class="ch-pts"><b id="chPts">0</b> puntos</span>
-<p class="ch-me hidden" id="chMe">¡Eres tú! Te espera una tirada en la ruleta.</p>
+<p class="ch-me hidden" id="chMe">¡Eres tú! Te espera una tirada en la ruleta.</p><p class="ch-rf" id="chRf" hidden></p>
 <div class="row"><button class="btn" id="chGo">¡A por el reto de hoy!</button><button class="btn ghost" id="chX">Cerrar</button></div></div></div>
 <div class="snowbank" aria-hidden="true"></div>
 <div id="xgiftL" class="xgiftL hidden" role="dialog" aria-modal="true" aria-labelledby="xgT"><div class="xg-in"><h2 id="xgT">¡Tu regalo de Navidad!</h2><button class="xg-box" id="xgBox" type="button" aria-label="Abrir la caja de regalo"><img src="img/caja.png" alt="" width="300" height="266"></button><p>Toca la caja para abrirla</p><button class="btn ghost" id="xgLater" type="button">Más tarde</button></div></div>
@@ -1044,6 +1058,7 @@ async function doSync(){
  if(Array.isArray(r.hist))r.hist.forEach((h,k)=>{if(k>=prog.round||!h)return;const m=prog.hist[k]||(prog.hist[k]={s:LEVELS.map(()=>1),b:LEVELS.map(()=>0)});LEVELS.forEach((_,i)=>{m.s[i]=Math.max(m.s[i],Math.min(3,+(h.s||[])[i]||0));m.b[i]=Math.max(m.b[i],+(h.b||[])[i]||0)})});
  while(prog.hist.length<prog.round)prog.hist.push({s:LEVELS.map(()=>1),b:LEVELS.map(()=>0)});
  prog.golds=Math.max(prog.golds,Math.min(30,+r.golds||0));
+ if(r.seen&&!seenChecked){seenChecked=true;setTimeout(()=>welcomeBack(r.seen),1200)}
  prog.prevStars=Math.max(prog.prevStars,+r.prev_stars||0);prog.prevTotal=Math.max(prog.prevTotal,+r.prev_total||0);
  if(r.week===WK)prog.weekBest=Math.max(prog.weekBest,+r.week_best||0);
  if(r.day===TODAY)prog.tries=Math.max(prog.tries,Math.min(MAXT,+r.tries||0));
@@ -1236,7 +1251,7 @@ async function endTurn(){
  if(L.p0){if(won()){busy=true;inPlay=false;ev('win',{l:-3,v:score,x:{ml:moves}});await p0Done();return}
   if(moves<=0){moves+=5;toast('¡Te regalo 5 movimientos más!');sfx('boost');hud()}
   if(!findMove()){await shuffle();await cascade()}busy=false;armHint();return}
- if(won()){busy=true;inPlay=false;ev('win',{r:PR,l:li,v:score,x:{ml:moves,st:score>=L.stars[2]?3:score>=L.stars[1]?2:1}});await bonus();const st=score>=L.stars[2]?3:score>=L.stars[1]?2:1;const S=RS(PR),B=RB(PR),cur=PR===prog.round;const first=!S[li];const gain=earn(first?10+st*4:st);S[li]=Math.max(st,S[li]);B[li]=Math.max(score,B[li]);if(!cur)fixPrev();
+ if(won()){streakTick();busy=true;inPlay=false;ev('win',{r:PR,l:li,v:score,x:{ml:moves,st:score>=L.stars[2]?3:score>=L.stars[1]?2:1}});await bonus();const st=score>=L.stars[2]?3:score>=L.stars[1]?2:1;const S=RS(PR),B=RB(PR),cur=PR===prog.round;const first=!S[li];const gain=earn(first?10+st*4:st);S[li]=Math.max(st,S[li]);B[li]=Math.max(score,B[li]);if(!cur)fixPrev();
   const goldNow=cur&&li===LEVELS.length-1&&first&&prog.golds<30&&prog.golds<=prog.round;if(goldNow)prog.golds++;
   save();push();await truck();
   {const key=PR+':'+li;if(cur&&li%10===9&&first&&!prog.spun.includes(key)){prog.spun.push(key);save();await wheel()}}
@@ -1244,7 +1259,7 @@ async function endTurn(){
    if(goldNow){const go=await goldShow(prog.golds-1);newRound();if(go)startLevel(0);else goMap();return}
    newRound();winModal(st,gain,true);return}
   winModal(st,gain);return}
- if(moves<=0){busy=true;inPlay=false;ev(L.weekly?'reto':'lose',{r:L.weekly?null:PR,l:li,v:score,x:L.weekly?null:{left:Object.values(goals.collect).reduce((a,b)=>a+Math.max(0,b),0),ice:iceLeft()}});if(L.weekly)weeklyModal();else{await angry();loseModal()}return}
+ if(moves<=0){if(L.weekly)streakTick();busy=true;inPlay=false;ev(L.weekly?'reto':'lose',{r:L.weekly?null:PR,l:li,v:score,x:L.weekly?null:{left:Object.values(goals.collect).reduce((a,b)=>a+Math.max(0,b),0),ice:iceLeft()}});if(L.weekly)weeklyModal();else{await angry();loseModal()}return}
  if(!findMove()){await shuffle();await cascade()}
  busy=false;armHint();
 }
@@ -1863,6 +1878,69 @@ function renderVitrina(){
  const p=pending();$('newRound').classList.toggle('hidden',!p);
  if(p)$('newRound').textContent=prog.golds>=30&&prog.round>=prog.golds?'Empezar otra vuelta':'Empezar nueva vuelta como '+nextRankName();
 }
+// ---------- Racha, regalo de vuelta, sorteo del reto, buzón y novedades ----------
+// Las marcas van en prog.spun (se sincroniza entre móviles): rAAAAMMDD día jugado · bAAAAMMDD regalo de vuelta ·
+// sAAAAMMDD sorteo cobrado · fAAAAMMDD caja por sugerencia
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dk=(c,d)=>c+d.replace(/-/g,'');
+const dayAdd=(d,n)=>madDay(Date.parse(d+'T12:00:00Z')+n*864e5);
+const STREAK=[10,20,30,40,50,60,0];  // el 7.º día, caja especial
+function streakLen(){let n=0,d=TODAY;if(!prog.spun.includes(dk('r',d)))d=dayAdd(d,-1);while(prog.spun.includes(dk('r',d))&&n<400){n++;d=dayAdd(d,-1)}return n}
+function streakShow(){const n=streakLen(),c=$('chipStreak');if(!c)return;c.hidden=n<1;$('streakN').textContent=n;c.title=n+(n===1?' día seguido':' días seguidos')}
+function giftBox(t,txt,w,items){if(w)earn(w);(items||[]).forEach(k=>prog.inv[k]=(prog.inv[k]||0)+1);save();push();renderShop();renderMap();
+ modal(`<h2>${t}</h2><div class="giftrow"><img class="gbox" src="img/caja.png" alt=""></div><p>${txt}</p><div class="giftrow">${w?`<div class="ic gw">${WHEAT}<b>+${w}</b></div>`:''}${(items||[]).map(b=>`<div class="ic">${b==='bomb'?sym(0):b==='tray'?sym(6):BICON[b]}</div>`).join('')}</div><div class="row"><button class="btn" id="m-ok">¡Genial!</button></div>`,{'m-ok':closeModal});sfx('boost');vib([20,40,20])}
+function streakTick(){if(XPREV)return;const k=dk('r',TODAY);if(prog.spun.includes(k))return;prog.spun.push(k);save();push();
+ const n=streakLen(),i=(n-1)%7;streakShow();ev('streak',{v:n});
+ setTimeout(()=>{if(i===6)giftBox('🔥 ¡'+n+' días seguidos!','Una semana entera jugando cada día. Aquí tienes una caja especial.',100,['bomb','tray']);
+  else{toast('🔥 Racha de '+n+(n===1?' día':' días')+': +'+earn(STREAK[i])+' espigas');push()}},900)}
+let POPHOLD=0;
+const idleMap=()=>!POPHOLD&&!$('splash')&&!$('map').classList.contains('hidden')&&['modal','wheelL','champL','xgiftL','truckL','sheet'].every(id=>{const e=$(id);return !e||e.classList.contains('hidden')});
+let seenChecked=false;
+function welcomeBack(seen){const t=Date.parse(seen);if(!t||XPREV||!hasProgress()||isNew())return;
+ if(now()-t<3*864e5||prog.spun.includes(dk('b',TODAY)))return;
+ const go=()=>{if(idleMap())doIt();else setTimeout(go,1500)};
+ const doIt=()=>{if(prog.spun.includes(dk('b',TODAY)))return;prog.spun.push(dk('b',TODAY));ev('back',{v:Math.floor((now()-t)/864e5)});
+  giftBox('¡Qué alegría verte de vuelta!','Te echábamos de menos en el obrador. Un regalo para volver con fuerza:',50,['spoon','plus'])};go()}
+// Sorteo: entre todos los que jugaron el reto de ayer sale uno al azar, que se lleva una tirada en la ruleta
+async function raffleCheck(YD){if(!SB||XPREV||!me.id)return null;let r=null;try{r=await rpc('daily_raffle',{p_day:YD})}catch(e){return null}return r&&r.name?r:null}
+async function raffleClaim(YD,r){if(!r||r.id!==me.id||prog.spun.includes(dk('s',YD)))return;prog.spun.push(dk('s',YD));save();push();ev('raffle');
+ await wheel({t:'¡Te ha tocado el sorteo del reto!',s:'Entre todos los que jugaron el reto de ayer ha salido tu nombre. Tu premio: una tirada en la ruleta.'})}
+// Sugerencias y errores: llegan al buzón del equipo; la primera de cada día tiene caja, y si se aprovecha, una caja grande
+function fbOpen(){closeSheet();if(!me.name){toast('Ponte un nombre primero en Ajustes');return}
+ modal(`<h2>Sugerencias y errores</h2><p>Cuéntanos qué mejorarías o qué ha fallado. Lo lee directamente quien hace el juego.</p><div class="fbk" role="radiogroup"><button class="on" data-k="idea" role="radio" aria-checked="true">💡 Sugerencia</button><button data-k="bug" role="radio" aria-checked="false">🐞 Error</button></div><textarea class="field fbt" id="fbTxt" maxlength="2000" placeholder="Escribe aquí (mínimo 10 letras)"></textarea><p class="err" id="fbErr"></p><p class="sub">🎁 Tu primera sugerencia o error de cada día tiene caja de regalo. Si la usamos para mejorar el juego, te llegará una caja grande.</p><div class="row"><button class="btn" id="m-send">Enviar</button><button class="btn ghost" id="m-no">Cancelar</button></div>`,
+ {'m-no':closeModal,'m-send':async()=>{const v=$('fbTxt').value.trim(),k=document.querySelector('.fbk .on').dataset.k;if(v.length<10){$('fbErr').textContent='Escribe un poco más, por favor.';return}
+  $('m-send').disabled=true;let r=null;try{r=await rpc('submit_feedback',{p_id:me.id,p_secret:me.secret,p_kind:k,p_body:v,p_ver:APP_V,p_ua:navigator.userAgent})}catch(e){}
+  if(!r||r.error){$('m-send').disabled=false;$('fbErr').textContent=r&&r.error==='limit'?'Ya has enviado muchas hoy. Prueba mañana.':'No se ha podido enviar. Revisa la conexión.';return}
+  ev('feedback',{x:{k}});closeModal();
+  if(!prog.spun.includes(dk('f',TODAY))){prog.spun.push(dk('f',TODAY));setTimeout(()=>giftBox('¡Gracias por ayudarnos!','Tu mensaje ha llegado. Aquí tienes tu caja:',30,['spoon']),300)}else toast('¡Gracias! Tu mensaje ha llegado.')}});
+ document.querySelectorAll('.fbk button').forEach(b=>b.onclick=()=>document.querySelectorAll('.fbk button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)}));
+ setTimeout(()=>{try{$('fbTxt').focus()}catch(e){}},200)}
+async function fbRewards(){if(!SB||XPREV||!me.name)return;let n=0;try{n=await rpc('claim_feedback_rewards',{p_id:me.id,p_secret:me.secret})}catch(e){return}
+ if(+n>0){const go=()=>{if(idleMap())giftBox('🎁 ¡Tu idea nos ha servido!','Hemos usado tu sugerencia o aviso de error para mejorar el juego. ¡Gracias!',150*n,['bomb','tray']);else setTimeout(go,1500)};go()}}
+// Buzón del equipo: solo lo ve quien hace el juego
+let INBOX=null;
+async function inboxLoad(){if(!SB||!me.name)return;try{INBOX=await rpc('list_feedback',{p_id:me.id,p_secret:me.secret})}catch(e){INBOX=null}
+ const b=$('optInbox');if(b){b.hidden=!Array.isArray(INBOX);if(Array.isArray(INBOX)){const n=INBOX.filter(f=>!f.rewarded).length;b.textContent='Buzón del equipo ('+INBOX.length+')'}}}
+function inboxOpen(){closeSheet();if(!Array.isArray(INBOX))return;
+ const fmtD=d=>{try{return new Date(d).toLocaleString(window.LOCALE||'es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return d}};
+ modal(`<h2>Buzón del equipo</h2><div class="inbox">${INBOX.length?INBOX.map(f=>`<div class="ibx"><div class="ibh"><b>${f.kind==='bug'?'🐞':'💡'} ${esc(f.name||'')}</b><small>${fmtD(f.at)} · v${esc(f.ver||'')}</small></div><p>${esc(f.body)}</p>${f.rewarded?'<small class="ibok">🎁 Premiada</small>':`<button class="btn small" data-rw="${f.id}">🎁 Premiar</button>`}</div>`).join(''):'<p>Todavía no hay mensajes.</p>'}</div><div class="row"><button class="btn" id="m-ok">Cerrar</button></div>`,{'m-ok':closeModal});
+ document.querySelectorAll('[data-rw]').forEach(b=>b.onclick=async()=>{b.disabled=true;let ok=false;try{ok=await rpc('reward_feedback',{p_id:me.id,p_secret:me.secret,p_fid:+b.dataset.rw})}catch(e){}
+  if(ok){const f=INBOX.find(x=>x.id==b.dataset.rw);if(f)f.rewarded=true;b.outerHTML='<small class="ibok">🎁 Premiada</small>';toast('Le llegará una caja grande la próxima vez que abra el juego')}else{b.disabled=false;toast('No se ha podido premiar')}})}
+// Novedades: se enseñan una vez por cada versión de la lista
+const NEWS_V='2026-12-22';
+function newsOpen(){closeSheet();ev('sheet',{x:{v:'news'}});
+ modal(`<h2>Novedades del obrador</h2><div class="news">
+ <div class="nw"><b>🔥 Racha diaria</b><p>Juega al menos un pedido o el reto cada día y gana espigas que van subiendo. El 7.º día seguido, caja especial.</p></div>
+ <div class="nw"><b>🎁 Regalo de vuelta</b><p>Si pasas 3 días o más sin jugar, al volver te espera una caja de regalo.</p></div>
+ <div class="nw"><b>🎟️ Sorteo del reto</b><p>Cada día, entre todos los que jugaron el reto del día anterior, sale uno al azar que se lleva una tirada en la ruleta. ¡No hace falta ganar!</p></div>
+ <div class="nw"><b>💬 Sugerencias y errores</b><p>Desde Ajustes puedes enviarnos ideas o avisarnos de fallos. Tienen caja de regalo, y si las usamos, una caja grande.</p></div>
+ <div class="nw"><b>💎 Rarezas de rango</b><p>Al completar el Oro empiezas de nuevo los rangos en Diamante, Diamante arcoíris, Galáctico y Shiny, cada una con su camión.</p></div>
+ <div class="nw"><b>🎄 Navidad</b><p>Hasta el 6 de enero: piezas navideñas, caja de regalo diaria con ruleta y el Camión navideño. Si lo prefieres, puedes jugar al clásico.</p></div>
+ </div><div class="row"><button class="btn" id="m-ok">¡A jugar!</button></div>`,{'m-ok':closeModal});
+ try{localStorage.setItem('obrador-news',NEWS_V)}catch(e){}}
+function newsAuto(){let seen='';try{seen=localStorage.getItem('obrador-news')||''}catch(e){}if(seen===NEWS_V||isNew()||XPREV)return;
+ if(!hasProgress()){try{localStorage.setItem('obrador-news',NEWS_V)}catch(e){}return}
+ const go=()=>{if(idleMap())newsOpen();else setTimeout(go,1500)};setTimeout(go,2500)}
 // ---------- Vueltas terminadas: se pueden volver a jugar ----------
 let VR=0,PR=0;                                   // vuelta que se mira en el mapa / vuelta del pedido en juego
 const RS=(r=VR)=>r===prog.round?prog.stars:(prog.hist[r]||{s:[]}).s;
@@ -2156,21 +2234,25 @@ async function loadRank(){
 function claimDaily(){if(XPREV||!SB||!me.id||!me.secret||me.taken)return;
  rpc('claim_daily_spins',{p_id:me.id,p_secret:me.secret,p_today:TODAY}).then(r=>{if(Array.isArray(r)&&r.length){r.forEach(d=>{if(!prog.pend.includes(d))prog.pend.push(d)});save();runSpins()}}).catch(()=>{})}
 // ---------- Pantalla con el ganador del reto de ayer (una vez al día, al abrir) ----------
-let champDone=false;
+let champDone=false,RF_CHK='';
 async function showChamp(force){
- if(!SB||(!force&&prog.seenWin===TODAY)){champDone=true;runSpins();return}
+ if(SB&&!force&&prog.seenWin===TODAY){champDone=true;const yd=madDay(Date.parse(TODAY+'T12:00:00Z')-864e5);
+  (async()=>{if(!prog.spun.includes(dk('s',yd))&&RF_CHK!==yd){const r=await raffleCheck(yd);if(r)RF_CHK=yd;if(r&&r.id===me.id){await new Promise(ok=>{const g=()=>{if(idleMap())ok();else setTimeout(g,1000)};g()});await raffleClaim(yd,r)}}runSpins()})();return}
+ if(!SB){champDone=true;runSpins();return}
  const YD=madDay(Date.parse(TODAY+'T12:00:00Z')-864e5);  // ayer (hora del servidor)
  let w=null;try{w=await rpc('daily_winner',{p_day:YD})}catch(e){champDone=true;runSpins();return}
  prog.seenWin=TODAY;save();
- if(!w||!w.name){champDone=true;if(force)toast('Ayer nadie jugó el reto');runSpins();return}
+ const rf=await raffleCheck(YD);
+ if(!w||!w.name){champDone=true;if(force)toast('Ayer nadie jugó el reto');(async()=>{if(rf&&rf.id===me.id)await raffleClaim(YD,rf);runSpins()})();return}
  const go=()=>{if(!$('map').classList.contains('hidden')&&$('modal').classList.contains('hidden')&&$('wheelL').classList.contains('hidden'))open();else setTimeout(go,800)};
  const open=()=>{closeSheet();
   $('chName').textContent=w.name;$('chPts').textContent=fmt(+w.score||0);$('chTk').src=skinOf(w.skin).img;
   $('chMe').classList.toggle('hidden',!(me&&w.id===me.id));
+  {const e=$('chRf');if(e){e.hidden=!rf;if(rf)e.innerHTML='🎟️ Sorteo entre todos los que jugaron: <b></b>',e.querySelector('b').textContent=rf.name+(rf.id===me.id?' (¡tú!)':'')}}
   $('champL').classList.remove('hidden');sfx('win');vib([30,60,30]);
   if(!RM){const c=$('champL').querySelector('.champ');for(let i=0;i<26;i++){const f=document.createElement('i');f.className='confeti';f.style.left=Math.random()*100+'%';f.style.background=['#ff6f91','#ffc145','#9fd8f5','#c9b2ff','#ffb07a'][i%5];c.appendChild(f);
    f.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${260+Math.random()*200}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:1400+Math.random()*900,delay:Math.random()*400,easing:'cubic-bezier(.3,.6,.6,1)'}).finished.then(()=>f.remove(),()=>f.remove())}}};
- const close=()=>{$('champL').classList.add('hidden');champDone=true;setTimeout(runSpins,300)};
+ const close=()=>{$('champL').classList.add('hidden');champDone=true;POPHOLD++;setTimeout(async()=>{try{await raffleClaim(YD,rf)}finally{POPHOLD--}runSpins()},300)};
  $('chX').onclick=close;$('chGo').onclick=()=>{close();if(!prog.pend.length)openSheet('reto')};
  go();
 }
@@ -2203,7 +2285,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.81';
+const APP_V='3.82';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
@@ -2225,6 +2307,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()
 setInterval(()=>{if(!document.hidden)checkVer()},300000);
 document.querySelectorAll('.langs button').forEach(b=>{const on=b.dataset.lang===(window.LANG||'es');b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
 $('optChamp').onclick=()=>{closeSheet();showChamp(true)};
+$('optNews').onclick=newsOpen;$('optFb').onclick=fbOpen;$('optInbox').onclick=inboxOpen;
+setTimeout(()=>{streakShow();newsAuto();fbRewards();inboxLoad()},3000);
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{const l=b.dataset.lang;if(l===(window.LANG||'es'))return;try{localStorage.setItem('obrador-lang',l)}catch(e){}location.reload()});
 $('sndBtn').onclick=()=>{OPT.snd=!OPT.snd;saveOpt();optUI();if(OPT.snd){onGesture();sfx('click')}else audioAway()};
 $('optSnd').onclick=()=>{OPT.snd=!OPT.snd;saveOpt();optUI();if(OPT.snd){onGesture();sfx('click')}else audioAway()};
@@ -2283,6 +2367,7 @@ document.addEventListener('keydown',e=>{
  const k=RKEY[e.keyCode];if(!k)return;
  if(k==='BACK'&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')&&e.keyCode===8)return;
  if(e.target.tagName==='INPUT'&&(k==='L'||k==='R'))return;
+ if(e.target.tagName==='TEXTAREA'&&k!=='BACK')return;
  document.body.classList.add('kb');
  const inGame=kLayer()===$('game');
  if(k==='BACK'){e.preventDefault();
