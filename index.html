@@ -395,7 +395,7 @@ body[data-tier="3"]::before{background:rgba(70,40,140,.14)}body[data-tier="4"]::
 .chips{display:flex;align-items:center;gap:6px}
 .chip{display:flex;align-items:center;gap:5px;min-height:40px;border:0;border-radius:99px;background:var(--card);padding:4px 12px 4px 6px;font-size:14px;font-weight:600;box-shadow:0 3px 0 #9a6a48;max-width:150px}
 .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip b{color:var(--gold);font-size:16px}
-.chip .ci{width:28px;height:28px;flex:none}
+.chip .ci{width:28px;height:28px;flex:none}.ci>svg{width:100%;height:100%;display:block;overflow:visible}#rankIco.goldf>svg{filter:sepia(1) saturate(3.2) hue-rotate(-6deg) brightness(1.12) contrast(1.05)}#rankIco.goldf:not(.m1):not(.m2):not(.m3):not(.m4){filter:drop-shadow(0 0 4px #ffd76a)}#rankIco.m1>svg{filter:grayscale(1) brightness(1.45) contrast(1.35) sepia(.35) hue-rotate(155deg) saturate(2.4)!important}#rankIco.m1{filter:drop-shadow(0 0 4px #7fe3ff)}#rankIco.m2>svg{animation:rbw2 4s linear infinite!important;filter:grayscale(1) brightness(1.3) contrast(1.3) sepia(1) saturate(5)!important}#rankIco.m2{filter:drop-shadow(0 0 3px #fff)}@keyframes rbw2{to{filter:grayscale(1) brightness(1.3) contrast(1.3) sepia(1) saturate(5) hue-rotate(360deg)}}#rankIco.m3>svg{filter:grayscale(1) brightness(.95) contrast(1.4) sepia(1) hue-rotate(215deg) saturate(3.5)!important}#rankIco.m3{filter:drop-shadow(0 0 4px #9b7bff)}#rankIco.m4>svg{filter:hue-rotate(150deg) saturate(1.7) brightness(1.08)!important}#rankIco.m4{filter:drop-shadow(0 0 4px #ff9be0)}@media (prefers-reduced-motion:reduce){#rankIco.m2>svg{animation:none!important}}
 .statrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 4px}
 .chip.stat{max-width:none;min-height:50px;padding:6px 16px 6px 8px;font-size:16px}.chip.stat .ci{width:36px;height:36px}.chip.stat span{white-space:normal;line-height:1.1;text-align:left}
 #chipWheat b{font-size:20px}
@@ -531,7 +531,7 @@ body.tv .xprev{font-size:2vh;left:1.5vh;bottom:1.5vh}
 <button class="xbox" id="xbox" type="button" hidden><img src="img/caja.png" alt="" width="300" height="266"><span id="xboxT">¡Tu regalo de hoy!</span></button>
 <div class="xmas" id="xmas" hidden><span class="xm-ic" aria-hidden="true">🎅🏻</span><div class="xm-tx"><b>Papá Noel está llegando...</b><span class="xm-cd" id="xmasCd" translate="no">0 d 00:00:00</span></div><span class="xm-sn" aria-hidden="true">❄</span></div>
 <div class="statrow">
-<button class="chip stat" id="chipRank" aria-label="Tu rango y productos de oro"><svg class="ci goldf" viewBox="0 0 100 100" aria-hidden="true"><use href="#p0"/></svg><span id="rankChip">Aprendiz</span></button>
+<button class="chip stat" id="chipRank" aria-label="Tu rango y productos de oro"><span class="ci" id="rankIco" aria-hidden="true"></span><span id="rankChip">Aprendiz</span></button>
 <button class="chip stat streak" id="chipStreak" hidden aria-label="Racha de días seguidos jugando"><span aria-hidden="true">🔥</span><b id="streakN">0</b></button>
 <button class="chip stat" id="chipWheat" aria-label="Espigas: abrir la tienda"><svg class="wh" viewBox="0 0 24 24" aria-hidden="true"><use href="#wheatI"/></svg><b id="wheatTop">0</b></button>
 </div>
@@ -818,7 +818,7 @@ body.wide.ph #game .tutbox{font-size:12px;padding:8px}
 <button id="optBig">Tablero grande: automático</button>
 <button id="reset">Reiniciar progreso</button>
 </div>
-<p class="sub ver">Juego interno del equipo · versión 3.82</p>
+<p class="sub ver">Juego interno del equipo · versión 3.83</p>
 </div>
 </div>
 </div>
@@ -1854,7 +1854,7 @@ function renderHome(){
  $('nextName').textContent='Pedido '+PN(nx,prog.round);$('nextGoal').textContent=shortGoal(L2);
  $('nextGo').textContent=prog.stars[nx]?'Mejorar estrellas':'Jugar';$('nextGo').onclick=()=>{VR=prog.round;startLevel(nx)};
  // en la etiqueta de arriba, solo el rango (una línea); la rareza la dice el material del icono
- {const st=rankSt();$('rankChip').textContent=RANKS[st.i];$('chipRank').title=rankName();const ci=document.querySelector('#chipRank .ci');if(ci)ci.setAttribute('class','ci goldf '+tierCls())}$('wheatTop').textContent=fmt(prog.wheat);
+ {const st=rankSt();$('rankChip').textContent=RANKS[st.i];$('chipRank').title=rankName();const ci=$('rankIco');if(ci){const has=prog.golds>0,mat=st.n?st.t:Math.max(0,st.t-1),t=GOLD_ORDER[st.n?st.n-1:has?5:0];ci.className='ci'+(has?' goldf'+(mat?' m'+mat:''):'');ci.innerHTML=sym(t)}}$('wheatTop').textContent=fmt(prog.wheat);
  const left=MAXT-prog.tries;$('tReto').textContent=left>0?(left===1?'1 intento hoy':left+' intentos hoy'):'Vuelve mañana';
  $('tShop').textContent=fmt(prog.wheat)+' espigas';
  // Aviso cuando ya se puede comprar un camión que no se tiene (una vez por camión con toast; la etiqueta se queda)
@@ -2285,7 +2285,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 // Comprobación de versión: al abrir o volver a la app, pregunta al servidor si hay versión nueva.
 // En el menú recarga sola (una vez por versión); en plena partida muestra un aviso para actualizar.
-const APP_V='3.82';
+const APP_V='3.83';
 function updNow(){try{sessionStorage.setItem('obr_upd',$('updBar').dataset.v||'')}catch(e){}location.reload()}
 $('updBtn').onclick=updNow;
 async function checkVer(){
